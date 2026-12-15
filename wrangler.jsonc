@@ -3,6 +3,9 @@
   "name": "tavern-cards-web",
   "account_id": "1a9fd3ee96b546ea0c1536b43bcbe7e9",
   "compatibility_date": "2026-11-18",
+  "routes": [
+    { "pattern": "tavern.countryquiz.app", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public"
   },
