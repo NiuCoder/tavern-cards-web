@@ -40,6 +40,9 @@
       <button id="btn-log-toggle" type="button" class="ui-header-btn hidden lg:inline-flex">
         <span aria-hidden="true">📜</span><span data-i18n="btn_log">战报</span>
       </button>
+      <button id="btn-feedback" type="button" class="ui-header-btn hidden lg:inline-flex" aria-haspopup="dialog" aria-controls="feedback-modal" data-i18n-title="btn_feedback_title" title="反馈 Bug 或改进建议">
+        <span aria-hidden="true">💬</span><span data-i18n="btn_feedback">反馈</span>
+      </button>
       <button id="btn-concede" type="button" class="ui-header-btn hidden lg:inline-flex hover:!bg-red-900/75" data-i18n-title="btn_concede_title" title="认输本局">
         <span aria-hidden="true">🏳️</span><span data-i18n="btn_concede">认输</span>
       </button>
@@ -64,6 +67,9 @@
           </button>
           <button type="button" role="menuitem" data-menu-action="log" class="ui-menu-item">
             <span>📜</span><span data-i18n="btn_log">战报</span>
+          </button>
+          <button type="button" role="menuitem" data-menu-action="feedback" class="ui-menu-item">
+            <span>💬</span><span data-i18n="btn_feedback">反馈</span>
           </button>
           <button type="button" role="menuitem" data-menu-action="sound" class="ui-menu-item md:hidden">
             <span id="menu-sound-icon">🔊</span><span data-i18n="btn_sound">切换音效</span>
@@ -550,6 +556,53 @@
   <!-- 弹窗 7：触屏/点击高清卡牌完整详情预览（不裁字、Esc 或点背景关闭） -->
   <div id="card-detail-modal" class="hidden fixed inset-0 z-[85] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div id="card-detail-content" class="max-w-xs w-full"></div>
+  </div>
+
+  <!-- 弹窗 8：用户反馈（Bug 反馈 / 改进建议，预填 GitHub Issue + 一键复制诊断报告） -->
+  <div id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <div class="ui-panel max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-4 border-b border-stone-800 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h2 id="feedback-modal-title" class="ui-modal-title truncate" data-i18n="feedback_title">💬 问题反馈与改进建议</h2>
+          <p class="ui-helper-text mt-0.5" data-i18n="feedback_subtitle">发现 Bug、平衡问题或有新想法？填写后可一键提交至 GitHub 或复制诊断信息。</p>
+        </div>
+        <button id="btn-close-feedback" type="button" class="ui-btn-ghost shrink-0" data-i18n="close">关闭</button>
+      </div>
+
+      <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-4">
+        <div>
+          <div class="text-xs font-semibold text-stone-300 mb-2" data-i18n="feedback_type_label">反馈类型</div>
+          <div id="feedback-type-group" class="grid grid-cols-3 gap-2">
+            <button type="button" data-fb-type="bug" class="feedback-type-btn is-active" data-i18n="feedback_type_bug">🐛 Bug 反馈</button>
+            <button type="button" data-fb-type="feature" class="feedback-type-btn" data-i18n="feedback_type_feature">💡 玩法建议</button>
+            <button type="button" data-fb-type="ui" class="feedback-type-btn" data-i18n="feedback_type_ui">🎨 界面/音效</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="feedback-title-input" class="block text-xs font-semibold text-stone-300 mb-1.5" data-i18n="feedback_summary_label">一句话标题（选填）</label>
+          <input id="feedback-title-input" type="text" maxlength="100" class="feedback-input" data-i18n-placeholder="feedback_summary_ph" placeholder="例如：第 3 回合使用寒冰箭时目标高亮异常" />
+        </div>
+
+        <div>
+          <label for="feedback-desc-input" class="block text-xs font-semibold text-stone-300 mb-1.5" data-i18n="feedback_desc_label">详细描述 / 复现步骤</label>
+          <textarea id="feedback-desc-input" rows="4" maxlength="1500" class="feedback-input resize-y" data-i18n-placeholder="feedback_desc_ph" placeholder="请描述遇到的问题、触发前后的操作，或你希望新增的功能与体验建议..."></textarea>
+        </div>
+
+        <div>
+          <label class="flex items-center gap-2 text-xs text-stone-300 font-semibold cursor-pointer mb-2">
+            <input id="feedback-include-env" type="checkbox" checked class="accent-amber-500 w-4 h-4" />
+            <span data-i18n="feedback_include_env">附带当前对局与设备视口信息（便于快速定位复现）</span>
+          </label>
+          <div id="feedback-env-preview" class="feedback-env-box"></div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-6 py-3.5 border-t border-stone-800 bg-stone-950/60 shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+        <button id="btn-feedback-copy" type="button" class="ui-btn-secondary !min-h-[42px]" data-i18n="feedback_copy">📋 复制诊断报告</button>
+        <button id="btn-feedback-github" type="button" class="ui-btn-primary !min-h-[42px] !px-5 !text-sm" data-i18n="feedback_github">🚀 前往 GitHub 提交</button>
+      </div>
+    </div>
   </div>
 
   <!-- 新手引导：固定标题 + 可滚正文 + 固定操作栏 + 窄屏可收起，无全屏遮罩 -->

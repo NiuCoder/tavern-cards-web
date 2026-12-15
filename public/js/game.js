@@ -582,7 +582,7 @@
       if (cardId && CARD_ARTS[cardId]) {
         return `
           <div class="w-full h-full relative overflow-hidden bg-stone-950">
-            <img src="${CARD_ARTS[cardId]}" alt="" draggable="false" decoding="async" class="w-full h-full object-cover block pointer-events-none select-none" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" />
+            <img src="${CARD_ARTS[cardId]}" alt="" draggable="false" decoding="async" class="card-art-img pointer-events-none select-none" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden w-full h-full">${vectorFallback}</div>
             <div class="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white/15 to-transparent pointer-events-none"></div>
           </div>
@@ -999,7 +999,7 @@
         you: '你', lang_btn: 'EN', lang_title: '切换到 English',
         game_title: '炉石酒馆：奥术纪元', page_title: '炉石酒馆：奥术纪元 2.0 - 策略卡牌对战',
         btn_tutorial: '引导', btn_tutorial_title: '新手引导', btn_new_game: '换职/新局', btn_concede: '认输', btn_concede_title: '认输本局', btn_concede_confirm: '确认认输？',
-        btn_deck_builder: '组牌工坊', btn_codex: '图鉴规则', btn_log: '战报', btn_sound: '切换音效', btn_more: '更多',
+        btn_deck_builder: '组牌工坊', btn_codex: '图鉴规则', btn_log: '战报', btn_feedback: '反馈', btn_feedback_title: '反馈 Bug 或改进建议', btn_sound: '切换音效', btn_more: '更多',
         log_drawer_title: '📜 酒馆战况记录', log_close: '收起', enemy_hand_title: '敌方手牌数',
         prop_brazier: '拨弄酒馆火盆', prop_gem: '轻敲奥术水晶', prop_mug: '畅饮炉石麦酒',
         score_wins: '胜场', dungeon_stage: '地下城第 {n} 层', enemy_deck: '敌方牌库', turn_badge: '第 {n} 回合', dungeon_badge: '🏰 地下城 {n}/3', dungeon_suffix: ' · 地下城第 {n}/3 关【{boss}】',
@@ -1078,13 +1078,30 @@
         audio_title: '🔊 音效与氛围', audio_bgm: '酒馆配乐', audio_sfx: '战斗音效', audio_hearth: '壁炉柴火氛围',
         audio_mute: '全部静音', audio_unmute: '取消静音',
         turn_banner_player: '你的回合', turn_banner_enemy: '{boss} 的回合', turn_banner_sub: '第 {n} 回合 · 运筹帷幄',
-        ai_reveal_label: '对手打出'
+        ai_reveal_label: '对手打出',
+        feedback_title: '💬 问题反馈与改进建议',
+        feedback_subtitle: '发现 Bug、平衡问题或有新想法？填写后可一键提交至 GitHub 或复制诊断信息。',
+        feedback_type_label: '反馈类型',
+        feedback_type_bug: '🐛 Bug 反馈',
+        feedback_type_feature: '💡 玩法建议',
+        feedback_type_ui: '🎨 界面/音效',
+        feedback_summary_label: '一句话标题（选填）',
+        feedback_summary_ph: '例如：第 3 回合使用寒冰箭时目标高亮异常',
+        feedback_desc_label: '详细描述 / 复现步骤',
+        feedback_desc_ph: '请描述遇到的问题、触发前后的操作，或你希望新增的功能与体验建议...',
+        feedback_include_env: '附带当前对局与设备视口信息（便于快速定位复现）',
+        feedback_copy: '📋 复制诊断报告',
+        feedback_github: '🚀 前往 GitHub 提交',
+        feedback_empty_warn: '请先填写一点问题描述或建议内容哦',
+        feedback_copied: '✅ 反馈与诊断内容已复制到剪贴板！',
+        feedback_copy_fail: '复制失败，请手动选中文本框内容复制',
+        feedback_opened_gh: '🚀 已打开预填好的 GitHub Issue 页面'
       },
       en: {
         you: 'You', lang_btn: '中文', lang_title: 'Switch to 中文',
         game_title: 'Tavern Cards: Arcane Era', page_title: 'Tavern Cards: Arcane Era - Card Battle',
         btn_tutorial: 'Guide', btn_tutorial_title: 'Beginner Guide', btn_new_game: 'New Game', btn_concede: 'Concede', btn_concede_title: 'Concede this match', btn_concede_confirm: 'Confirm Concede?',
-        btn_deck_builder: 'Deck Builder', btn_codex: 'Codex & Rules', btn_log: 'Battle Log', btn_sound: 'Toggle sound', btn_more: 'More',
+        btn_deck_builder: 'Deck Builder', btn_codex: 'Codex & Rules', btn_log: 'Battle Log', btn_feedback: 'Feedback', btn_feedback_title: 'Report a bug or suggest an improvement', btn_sound: 'Toggle sound', btn_more: 'More',
         log_drawer_title: '📜 Battle Log', log_close: 'Hide', enemy_hand_title: 'Enemy hand size',
         prop_brazier: 'Poke tavern brazier', prop_gem: 'Tap arcane crystal', prop_mug: 'Drink tavern ale',
         score_wins: 'Wins', dungeon_stage: 'Dungeon Floor {n}', enemy_deck: 'Enemy Deck', turn_badge: 'Turn {n}', dungeon_badge: '🏰 Dungeon {n}/3', dungeon_suffix: ' · Dungeon Floor {n}/3 【{boss}】',
@@ -1163,7 +1180,24 @@
         audio_title: '🔊 Sound & Ambiance', audio_bgm: 'Tavern Music', audio_sfx: 'Sound Effects', audio_hearth: 'Hearth Crackle',
         audio_mute: 'Mute All', audio_unmute: 'Unmute',
         turn_banner_player: 'Your Turn', turn_banner_enemy: "{boss}'s Turn", turn_banner_sub: 'Turn {n} · Make your move',
-        ai_reveal_label: 'Opponent Played'
+        ai_reveal_label: 'Opponent Played',
+        feedback_title: '💬 Feedback & Bug Report',
+        feedback_subtitle: 'Spotted a bug, balance issue, or idea? Open a pre-filled GitHub Issue or copy the diagnostic report.',
+        feedback_type_label: 'Category',
+        feedback_type_bug: '🐛 Bug Report',
+        feedback_type_feature: '💡 Suggestion',
+        feedback_type_ui: '🎨 UI / Audio',
+        feedback_summary_label: 'Short Title (optional)',
+        feedback_summary_ph: 'e.g., Frostbolt target highlight glitch on Turn 3',
+        feedback_desc_label: 'Details / Steps to Reproduce',
+        feedback_desc_ph: 'Describe what happened, steps to reproduce, or any feature/UI/audio ideas...',
+        feedback_include_env: 'Include current match & viewport diagnostics (helps reproduce faster)',
+        feedback_copy: '📋 Copy Report',
+        feedback_github: '🚀 Open GitHub Issue',
+        feedback_empty_warn: 'Please enter a short description or suggestion first',
+        feedback_copied: '✅ Feedback report copied to clipboard!',
+        feedback_copy_fail: 'Copy failed — please select and copy the text manually',
+        feedback_opened_gh: '🚀 Opened pre-filled GitHub Issue tab'
       }
     };
     function t(key, vars) {
@@ -1339,6 +1373,10 @@
       document.querySelectorAll('[data-i18n-title]').forEach(el => {
         const key = el.getAttribute('data-i18n-title');
         el.title = t(key);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.placeholder = t(key);
       });
       const langBtn = document.getElementById('btn-lang-toggle');
       if (langBtn) {
@@ -1705,7 +1743,7 @@
             <span class="w-8 h-8 rounded-full mana-crystal-orb border-2 border-sky-100 text-white font-black text-base flex items-center justify-center">${costVal}</span>
             <span class="text-xs font-bold text-amber-200">${rarityName}</span>
           </div>
-          <div class="h-28 ${getCardArtWindowClass(tpl)} shadow-inner">${tpl.art}</div>
+          <div class="h-40 ${getCardArtWindowClass(tpl)} shadow-inner">${tpl.art}</div>
           <div class="hs-ribbon py-1 px-2 rounded my-2 text-center font-fantasy font-black text-amber-100 text-sm">${tpl.name}</div>
           <div class="hs-parchment rounded-lg p-3 text-xs sm:text-sm font-semibold text-center leading-relaxed min-h-[72px] flex items-center justify-center">
             <div>${formatCardDesc(tpl, sp, true)}</div>
@@ -4114,7 +4152,7 @@
 
       const isCompactH = window.innerHeight <= 620;
       const isUltraCompactH = window.innerHeight <= 440;
-      const cardW = isUltraCompactH ? 78 : isCompactH ? 86 : (window.innerWidth >= 640 ? 116 : 96);
+      const cardW = isUltraCompactH ? 82 : isCompactH ? 94 : (window.innerWidth >= 640 ? 122 : 102);
       const availW = Math.max(260, (row.parentElement ? row.parentElement.clientWidth : window.innerWidth) - 24);
       let overlapPx = 6;
       if (total > 1) {
@@ -4144,25 +4182,23 @@
         el.style.transform = `translateY(${yOff}px) rotate(${deg}deg)`;
         el.style.zIndex = String(10 + idx);
         if (idx > 0) el.style.marginLeft = `${-overlapPx}px`;
-        el.className = `hand-card hs-card-frame ${getCardRarityClass(tpl)} card-grid-shell card-grid-hand relative rounded-xl border-2 p-1 sm:p-1.5 cursor-pointer shrink-0 ${canAfford ? 'ready-glow' : ''} ${isSelected ? 'card-selected' : ''}`;
+        el.className = `hand-card hs-card-frame ${getCardRarityClass(tpl)} card-grid-hand relative rounded-xl border-2 cursor-pointer shrink-0 ${canAfford ? 'ready-glow' : ''} ${isSelected ? 'card-selected' : ''}`;
 
         el.innerHTML = `
           ${getDragonCrestHtml(tpl, true)}
-          <div class="flex items-center justify-between relative z-10">
-            <span class="w-5 h-5 rounded-full mana-crystal-orb border border-sky-100 ${discounted ? 'text-emerald-300' : 'text-white'} font-black text-[11px] flex items-center justify-center shrink-0">${card.cost}</span>
-            <span class="w-2.5 h-2.5 rounded-full ${rarityGem[tpl.rarity] || 'bg-stone-300'} border border-black/60 shadow shrink-0"></span>
-          </div>
+          <span class="absolute -top-1.5 -left-1.5 z-20 w-6 h-6 rounded-full mana-crystal-orb border-2 border-sky-100 ${discounted ? 'text-emerald-300' : 'text-white'} font-black text-xs flex items-center justify-center shadow-lg">${card.cost}</span>
+          <span class="absolute top-1.5 right-1.5 z-20 w-2.5 h-2.5 rounded-full ${rarityGem[tpl.rarity] || 'bg-stone-300'} border border-black/70 shadow"></span>
           <div class="h-full ${getCardArtWindowClass(tpl)} shadow-inner">${tpl.art}</div>
-          <div class="hs-ribbon px-1 rounded text-[9px] sm:text-[10px] font-bold text-amber-100 flex items-center justify-center truncate leading-tight">${tpl.name}</div>
-          <div class="hs-parchment card-desc-box rounded px-1 py-0.5 text-[8.5px] sm:text-[9.5px] font-semibold leading-tight">
-            <div class="line-clamp-3">${formatCardDesc(tpl, sp, true)}</div>
+          <div class="hs-ribbon px-1 rounded text-[9.5px] sm:text-[10.5px] font-bold text-amber-100 flex items-center justify-center truncate leading-tight">${tpl.name}</div>
+          <div class="hand-card-lower">
+            <div class="hs-parchment hand-card-desc rounded font-semibold">
+              <div class="hand-card-desc-text">${formatCardDesc(tpl, sp, true)}</div>
+            </div>
+            <div class="hand-card-type-row">${getCardTypeLabel(tpl)}</div>
           </div>
-          <div class="flex items-center justify-between text-[10px] font-black">
-            ${tpl.type !== 'spell' ? `<span class="w-5 h-5 rounded-full atk-sword-orb text-stone-950 flex items-center justify-center border border-amber-950 shrink-0">${tpl.atk}</span>` : '<span class="w-5 h-5 opacity-0 shrink-0">0</span>'}
-            <span class="text-[8px] sm:text-[9px] text-amber-200/85 truncate">${getCardTypeLabel(tpl)}</span>
-            ${tpl.type === 'minion' ? `<span class="w-5 h-5 rounded-full hp-blood-orb text-white flex items-center justify-center border border-red-950 shrink-0">${tpl.hp}</span>` : tpl.type === 'weapon' ? `<span class="w-5 h-5 rounded-full bg-stone-600 text-white flex items-center justify-center border border-stone-300 shrink-0">${tpl.durability}</span>` : '<span class="w-5 h-5 opacity-0 shrink-0">0</span>'}
-          </div>
-          ${isSelected && (!Game.pendingAction || Game.pendingAction.validTargets.length === 0) ? `<div class="absolute -top-5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-500 text-stone-950 font-black text-[9.5px] whitespace-nowrap shadow-lg border border-white">${t('hand_tap_play')}</div>` : ''}
+          ${tpl.type !== 'spell' ? `<span class="absolute -bottom-1.5 -left-1.5 z-20 w-6 h-6 rounded-full atk-sword-orb text-stone-950 font-black text-[11px] flex items-center justify-center border-2 border-amber-950 shadow-lg">${tpl.atk}</span>` : ''}
+          ${tpl.type === 'minion' ? `<span class="absolute -bottom-1.5 -right-1.5 z-20 w-6 h-6 rounded-full hp-blood-orb text-white font-black text-[11px] flex items-center justify-center border-2 border-red-950 shadow-lg">${tpl.hp}</span>` : tpl.type === 'weapon' ? `<span class="absolute -bottom-1.5 -right-1.5 z-20 w-6 h-6 rounded-full bg-stone-600 text-white font-black text-[11px] flex items-center justify-center border-2 border-stone-300 shadow-lg">${tpl.durability}</span>` : ''}
+          ${isSelected && (!Game.pendingAction || Game.pendingAction.validTargets.length === 0) ? `<div class="absolute -top-5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-500 text-stone-950 font-black text-[9.5px] whitespace-nowrap shadow-lg border border-white z-30">${t('hand_tap_play')}</div>` : ''}
         `;
 
         el.addEventListener('mouseenter', () => {
@@ -4441,8 +4477,8 @@
           return;
         }
 
-        // 3. 最上层可取消弹窗（组牌工坊 / 图鉴 / 换职新局）
-        const cancelableModals = ['deckbuilder-modal', 'codex-modal', 'newgame-modal'];
+        // 3. 最上层可取消弹窗（反馈 / 组牌工坊 / 图鉴 / 换职新局）
+        const cancelableModals = ['feedback-modal', 'deckbuilder-modal', 'codex-modal', 'newgame-modal'];
         for (let i = Game.modalStack.length - 1; i >= 0; i--) {
           const mid = Game.modalStack[i];
           if (cancelableModals.includes(mid)) {
@@ -4669,6 +4705,127 @@
         closeMoreMenu();
         toggleLogDrawer();
       });
+
+      // 用户反馈弹窗（支持分类切换、自动采集环境与对局诊断、复制报告与预填 GitHub Issue）
+      const FEEDBACK_REPO_URL = 'https://github.com/NiuCoder/tavern-cards-web/issues/new';
+      let feedbackType = 'bug';
+      const collectFeedbackEnv = () => {
+        const mode = window.location.protocol === 'file:' ? 'standalone-file' : (window.location.host || 'web');
+        const dpr = typeof window.devicePixelRatio === 'number' ? Number(window.devicePixelRatio.toFixed(2)) : 1;
+        const pHand = Game.player ? Game.player.hand.length : 0;
+        const pBoard = Game.player ? Game.player.board.length : 0;
+        const eBoard = Game.enemy ? Game.enemy.board.length : 0;
+        const diffLabel = Game.difficulty === 'dungeon' ? `dungeon (floor ${Game.dungeonStage + 1}/3)` : Game.difficulty;
+        return [
+          `Host: ${mode}`,
+          `Hero: ${Game.heroClass} | Mode: ${diffLabel} | Turn: ${Game.turnNumber} | Phase: ${Game.phase}`,
+          `State: hand=${pHand}, playerBoard=${pBoard}, enemyBoard=${eBoard} | Lang: ${currentLang}`,
+          `Viewport: ${window.innerWidth}x${window.innerHeight} (DPR ${dpr})`,
+          `UA: ${(navigator.userAgent || '').slice(0, 140)}`
+        ].join('\n');
+      };
+      const syncFeedbackEnvPreview = () => {
+        const box = document.getElementById('feedback-env-preview');
+        const chk = document.getElementById('feedback-include-env');
+        if (!box) return;
+        const include = !chk || chk.checked;
+        box.textContent = collectFeedbackEnv();
+        box.classList.toggle('opacity-45', !include);
+      };
+      const buildFeedbackPayload = () => {
+        const titleInput = document.getElementById('feedback-title-input');
+        const descInput = document.getElementById('feedback-desc-input');
+        const includeChk = document.getElementById('feedback-include-env');
+        const rawTitle = (titleInput ? titleInput.value : '').trim();
+        const rawDesc = (descInput ? descInput.value : '').trim();
+        const typeMeta = {
+          bug: { tag: '[Bug]', label: 'bug', fallbackZh: '游戏问题反馈', fallbackEn: 'Bug report' },
+          feature: { tag: '[Suggestion]', label: 'enhancement', fallbackZh: '玩法/功能建议', fallbackEn: 'Feature suggestion' },
+          ui: { tag: '[UI/Audio]', label: 'enhancement', fallbackZh: '界面与音效建议', fallbackEn: 'UI / Audio feedback' }
+        }[feedbackType] || { tag: '[Feedback]', label: '', fallbackZh: '用户反馈', fallbackEn: 'Feedback' };
+        const fallbackTitle = currentLang === 'en' ? typeMeta.fallbackEn : typeMeta.fallbackZh;
+        const summary = rawTitle || (rawDesc ? rawDesc.split(/\r?\n/)[0].slice(0, 50) : fallbackTitle);
+        const fullTitle = `${typeMeta.tag} ${summary}`;
+        const sections = [
+          `### ${currentLang === 'en' ? 'Description' : '详细描述'}`,
+          rawDesc || (currentLang === 'en' ? '(No description provided)' : '（未填写详细描述）')
+        ];
+        if (!includeChk || includeChk.checked) {
+          sections.push('', `### ${currentLang === 'en' ? 'Diagnostics' : '环境与对局信息'}`, '```text', collectFeedbackEnv(), '```');
+        }
+        return {
+          hasContent: Boolean(rawTitle || rawDesc),
+          title: fullTitle,
+          label: typeMeta.label,
+          body: sections.join('\n')
+        };
+      };
+      const openFeedbackModal = () => {
+        closeAudioPopover();
+        closeMoreMenu();
+        syncFeedbackEnvPreview();
+        pushModal('feedback-modal');
+      };
+      const feedbackBtn = document.getElementById('btn-feedback');
+      if (feedbackBtn) feedbackBtn.addEventListener('click', openFeedbackModal);
+      const closeFeedbackBtn = document.getElementById('btn-close-feedback');
+      if (closeFeedbackBtn) closeFeedbackBtn.addEventListener('click', () => popModal('feedback-modal'));
+      const includeEnvChk = document.getElementById('feedback-include-env');
+      if (includeEnvChk) includeEnvChk.addEventListener('change', syncFeedbackEnvPreview);
+      document.querySelectorAll('[data-fb-type]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          feedbackType = btn.dataset.fbType || 'bug';
+          document.querySelectorAll('[data-fb-type]').forEach(b => {
+            b.classList.toggle('is-active', b.dataset.fbType === feedbackType);
+          });
+        });
+      });
+      const copyFeedbackBtn = document.getElementById('btn-feedback-copy');
+      if (copyFeedbackBtn) {
+        copyFeedbackBtn.addEventListener('click', async () => {
+          const payload = buildFeedbackPayload();
+          const text = `${payload.title}\n\n${payload.body}`;
+          try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            SoundFX.manaGem();
+            showSpeechToast(t('feedback_copied'));
+          } catch (err) {
+            SoundFX.errorWarn();
+            showSpeechToast(t('feedback_copy_fail'));
+          }
+        });
+      }
+      const githubFeedbackBtn = document.getElementById('btn-feedback-github');
+      if (githubFeedbackBtn) {
+        githubFeedbackBtn.addEventListener('click', () => {
+          const payload = buildFeedbackPayload();
+          if (!payload.hasContent) {
+            SoundFX.errorWarn();
+            showSpeechToast(t('feedback_empty_warn'));
+            const descEl = document.getElementById('feedback-desc-input');
+            if (descEl) descEl.focus();
+            return;
+          }
+          const params = new URLSearchParams();
+          params.set('title', payload.title);
+          if (payload.label) params.set('labels', payload.label);
+          params.set('body', payload.body.slice(0, 3500));
+          window.open(`${FEEDBACK_REPO_URL}?${params.toString()}`, '_blank', 'noopener,noreferrer');
+          SoundFX.cardDraw();
+          showSpeechToast(t('feedback_opened_gh'));
+        });
+      }
       document.getElementById('btn-close-log').addEventListener('click', () => {
         logDrawer.className = 'hidden';
       });
@@ -4732,6 +4889,7 @@
             if (act === 'deck') { closeMoreMenu(); openDeckBuilder(); }
             else if (act === 'codex') { closeMoreMenu(); pushModal('codex-modal'); }
             else if (act === 'log') { closeMoreMenu(); toggleLogDrawer(); }
+            else if (act === 'feedback') { openFeedbackModal(); }
             else if (act === 'sound') { toggleAudioPopover(); }
             else if (act === 'lang') { setLanguage(currentLang === 'en' ? 'zh' : 'en'); closeMoreMenu(); }
             else if (act === 'concede') { triggerConcedeClick(); }

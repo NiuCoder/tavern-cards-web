@@ -446,6 +446,14 @@ body[data-board-theme="dungeon-2"] .tavern-board {
   position: relative;
 }
 
+.card-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
 .card-art-minion {
   border-radius: 46% 46% 10px 10px / 24% 24% 10px 10px;
   border: 1.5px solid rgba(217, 119, 6, 0.75);
@@ -496,70 +504,118 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 
 .card-grid-mulligan {
   --card-r1: 24px;
-  --card-r2: 64px;
+  --card-r2: 80px;
   --card-r3: 24px;
   --card-r5: 24px;
   --card-gap: 4px;
   width: 136px;
-  height: 234px;
+  height: 246px;
 }
 
 @media (min-width: 640px) {
   .card-grid-mulligan {
-    --card-r2: 72px;
-    width: 146px;
-    height: 244px;
+    --card-r2: 96px;
+    width: 148px;
+    height: 266px;
   }
 }
 
 .card-grid-discover {
   --card-r1: 30px;
-  --card-r2: 96px;
+  --card-r2: 132px;
   --card-r3: 28px;
   --card-r5: 28px;
   --card-gap: 6px;
-  min-height: 286px;
+  min-height: 320px;
 }
 
 .card-grid-catalog {
   --card-r1: 24px;
-  --card-r2: 56px;
+  --card-r2: 108px;
   --card-r3: 22px;
   --card-r5: 22px;
   --card-gap: 4px;
-  min-height: 236px;
+  min-height: 282px;
 }
 
 .card-grid-catalog .card-desc-box {
   font-size: 10px;
-  line-height: 1.24;
+  line-height: 1.28;
 }
 
+/* 手牌卡片：四角悬浮法力/攻血球，3 行紧凑布局（大插画 + 名称 + 充足描述与底栏） */
 .card-grid-hand {
-  --card-r1: 20px;
-  --card-r2: 40px;
-  --card-r3: 18px;
-  --card-r5: 20px;
-  --card-gap: 2px;
-  width: 96px;
-  height: 146px;
+  display: grid;
+  grid-template-rows: 72px 18px 1fr;
+  gap: 2px;
+  align-items: stretch;
+  width: 102px;
+  height: 160px;
+  padding: 4px;
 }
 
 @media (min-width: 640px) {
   .card-grid-hand {
-    --card-r1: 22px;
-    --card-r2: 48px;
-    --card-r3: 20px;
-    --card-r5: 22px;
-    --card-gap: 3px;
-    width: 116px;
-    height: 168px;
+    grid-template-rows: 90px 20px 1fr;
+    gap: 3px;
+    width: 122px;
+    height: 184px;
+    padding: 5px;
   }
+}
+
+.hand-card-lower {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 2px;
+}
+
+.hand-card-desc {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  text-align: center;
+  padding: 2px 4px;
+  overflow: hidden;
+  font-size: 8.5px;
+  line-height: 1.26;
+}
+
+@media (min-width: 640px) {
+  .hand-card-desc {
+    padding: 3px 5px;
+    font-size: 9.5px;
+    line-height: 1.28;
+  }
+}
+
+.hand-card-desc-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.hand-card-type-row {
+  flex-shrink: 0;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8.5px;
+  line-height: 1;
+  font-weight: 800;
+  color: rgba(253, 230, 138, 0.88);
+  letter-spacing: 0.02em;
 }
 
 .card-desc-box {
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
   text-align: center;
   overflow: hidden;
@@ -645,14 +701,14 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 
 /* ============ 手牌区与丝滑上浮（只改显示层，不引发整盘跳动） ============ */
 #player-hand-section {
-  height: 158px;
+  height: 174px;
   position: relative;
   z-index: 30;
 }
 
 @media (min-width: 640px) {
   #player-hand-section {
-    height: 178px;
+    height: 198px;
   }
 }
 
@@ -665,8 +721,8 @@ body[data-board-theme="dungeon-2"] .tavern-board {
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
-  padding: 28px 16px 6px;
-  margin-top: -28px;
+  padding: 30px 18px 10px;
+  margin-top: -30px;
   pointer-events: none;
 }
 
@@ -1038,8 +1094,8 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 
   .card-grid-mulligan {
     width: 128px;
-    height: 222px;
-    --card-r2: 56px;
+    height: 234px;
+    --card-r2: 72px;
   }
 
   .minion-token {
@@ -1062,8 +1118,8 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 
   .card-grid-mulligan {
     width: 144px;
-    height: 224px;
-    --card-r2: 56px;
+    height: 238px;
+    --card-r2: 76px;
   }
 }
 
@@ -1151,24 +1207,36 @@ body[data-board-theme="dungeon-2"] .tavern-board {
   }
 
   #player-hand-section {
-    height: 128px !important;
+    height: 132px !important;
     padding-top: 0 !important;
     padding-bottom: 2px !important;
   }
 
   #player-hand-row {
-    padding: 20px 10px 4px;
+    padding: 20px 10px 6px;
     margin-top: -20px;
   }
 
   .card-grid-hand {
-    --card-r1: 18px;
-    --card-r2: 30px;
-    --card-r3: 16px;
-    --card-r5: 18px;
-    --card-gap: 2px;
-    width: 86px;
-    height: 118px;
+    grid-template-rows: 52px 16px 1fr;
+    gap: 2px;
+    width: 94px;
+    height: 124px;
+    padding: 4px;
+  }
+
+  .hand-card-desc {
+    padding: 2px 3px;
+    font-size: 8px;
+    line-height: 1.24;
+  }
+
+  .hand-card-desc-text {
+    -webkit-line-clamp: 3;
+  }
+
+  .hand-card-type-row {
+    display: none;
   }
 
   .hand-card:hover {
@@ -1180,8 +1248,8 @@ body[data-board-theme="dungeon-2"] .tavern-board {
   }
 
   .card-grid-mulligan {
-    height: 206px;
-    --card-r2: 50px;
+    height: 218px;
+    --card-r2: 68px;
   }
 
   .tutorial-panel-card {
@@ -1238,28 +1306,40 @@ body[data-board-theme="dungeon-2"] .tavern-board {
   }
 
   #player-hand-section {
-    height: 100px !important;
+    height: 102px !important;
   }
 
   #player-hand-row {
-    padding: 14px 8px 2px;
+    padding: 14px 8px 4px;
     margin-top: -14px;
   }
 
   .card-grid-hand {
-    --card-r1: 16px;
-    --card-r2: 24px;
-    --card-r3: 15px;
-    --card-r5: 16px;
-    --card-gap: 1px;
-    width: 78px;
-    height: 94px;
+    grid-template-rows: 42px 15px 1fr;
+    gap: 1.5px;
+    width: 82px;
+    height: 96px;
+    padding: 3px;
+  }
+
+  .hand-card-desc {
+    padding: 1px 3px;
+    font-size: 7.5px;
+    line-height: 1.18;
+  }
+
+  .hand-card-desc-text {
+    -webkit-line-clamp: 2;
+  }
+
+  .hand-card-type-row {
+    display: none;
   }
 
   .card-grid-mulligan {
     width: 132px;
-    height: 186px;
-    --card-r2: 40px;
+    height: 194px;
+    --card-r2: 54px;
   }
 
   .tutorial-panel-card {
@@ -1427,6 +1507,74 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 .audio-switch[aria-checked="true"] .audio-switch-thumb {
   transform: translateX(18px);
 }
+
+/* ============ 用户反馈弹窗表单控件 ============ */
+.feedback-type-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(41, 37, 36, 0.85);
+  color: #d6d3d1;
+  border: 1px solid rgba(120, 113, 108, 0.55);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.feedback-type-btn:hover {
+  background: #3a3431;
+  color: #fef3c7;
+}
+
+.feedback-type-btn.is-active {
+  background: rgba(146, 64, 14, 0.72);
+  color: #fef3c7;
+  border: 2px solid #fbbf24;
+}
+
+.feedback-input {
+  width: 100%;
+  border-radius: 10px;
+  background: #14110f;
+  border: 1px solid rgba(120, 113, 108, 0.65);
+  color: #f5f5f4;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.feedback-input::placeholder {
+  color: #78716c;
+}
+
+.feedback-input:focus {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+}
+
+.feedback-env-box {
+  border-radius: 10px;
+  background: rgba(12, 10, 9, 0.85);
+  border: 1px solid rgba(68, 64, 60, 0.8);
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #a8a29e;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+}
   </style>
 </head>
 <body class="h-[100dvh] w-full flex flex-col overflow-hidden">
@@ -1459,6 +1607,9 @@ body[data-board-theme="dungeon-2"] .tavern-board {
       <button id="btn-log-toggle" type="button" class="ui-header-btn hidden lg:inline-flex">
         <span aria-hidden="true">📜</span><span data-i18n="btn_log">战报</span>
       </button>
+      <button id="btn-feedback" type="button" class="ui-header-btn hidden lg:inline-flex" aria-haspopup="dialog" aria-controls="feedback-modal" data-i18n-title="btn_feedback_title" title="反馈 Bug 或改进建议">
+        <span aria-hidden="true">💬</span><span data-i18n="btn_feedback">反馈</span>
+      </button>
       <button id="btn-concede" type="button" class="ui-header-btn hidden lg:inline-flex hover:!bg-red-900/75" data-i18n-title="btn_concede_title" title="认输本局">
         <span aria-hidden="true">🏳️</span><span data-i18n="btn_concede">认输</span>
       </button>
@@ -1483,6 +1634,9 @@ body[data-board-theme="dungeon-2"] .tavern-board {
           </button>
           <button type="button" role="menuitem" data-menu-action="log" class="ui-menu-item">
             <span>📜</span><span data-i18n="btn_log">战报</span>
+          </button>
+          <button type="button" role="menuitem" data-menu-action="feedback" class="ui-menu-item">
+            <span>💬</span><span data-i18n="btn_feedback">反馈</span>
           </button>
           <button type="button" role="menuitem" data-menu-action="sound" class="ui-menu-item md:hidden">
             <span id="menu-sound-icon">🔊</span><span data-i18n="btn_sound">切换音效</span>
@@ -1969,6 +2123,53 @@ body[data-board-theme="dungeon-2"] .tavern-board {
   <!-- 弹窗 7：触屏/点击高清卡牌完整详情预览（不裁字、Esc 或点背景关闭） -->
   <div id="card-detail-modal" class="hidden fixed inset-0 z-[85] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div id="card-detail-content" class="max-w-xs w-full"></div>
+  </div>
+
+  <!-- 弹窗 8：用户反馈（Bug 反馈 / 改进建议，预填 GitHub Issue + 一键复制诊断报告） -->
+  <div id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <div class="ui-panel max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-4 border-b border-stone-800 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h2 id="feedback-modal-title" class="ui-modal-title truncate" data-i18n="feedback_title">💬 问题反馈与改进建议</h2>
+          <p class="ui-helper-text mt-0.5" data-i18n="feedback_subtitle">发现 Bug、平衡问题或有新想法？填写后可一键提交至 GitHub 或复制诊断信息。</p>
+        </div>
+        <button id="btn-close-feedback" type="button" class="ui-btn-ghost shrink-0" data-i18n="close">关闭</button>
+      </div>
+
+      <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-4">
+        <div>
+          <div class="text-xs font-semibold text-stone-300 mb-2" data-i18n="feedback_type_label">反馈类型</div>
+          <div id="feedback-type-group" class="grid grid-cols-3 gap-2">
+            <button type="button" data-fb-type="bug" class="feedback-type-btn is-active" data-i18n="feedback_type_bug">🐛 Bug 反馈</button>
+            <button type="button" data-fb-type="feature" class="feedback-type-btn" data-i18n="feedback_type_feature">💡 玩法建议</button>
+            <button type="button" data-fb-type="ui" class="feedback-type-btn" data-i18n="feedback_type_ui">🎨 界面/音效</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="feedback-title-input" class="block text-xs font-semibold text-stone-300 mb-1.5" data-i18n="feedback_summary_label">一句话标题（选填）</label>
+          <input id="feedback-title-input" type="text" maxlength="100" class="feedback-input" data-i18n-placeholder="feedback_summary_ph" placeholder="例如：第 3 回合使用寒冰箭时目标高亮异常" />
+        </div>
+
+        <div>
+          <label for="feedback-desc-input" class="block text-xs font-semibold text-stone-300 mb-1.5" data-i18n="feedback_desc_label">详细描述 / 复现步骤</label>
+          <textarea id="feedback-desc-input" rows="4" maxlength="1500" class="feedback-input resize-y" data-i18n-placeholder="feedback_desc_ph" placeholder="请描述遇到的问题、触发前后的操作，或你希望新增的功能与体验建议..."></textarea>
+        </div>
+
+        <div>
+          <label class="flex items-center gap-2 text-xs text-stone-300 font-semibold cursor-pointer mb-2">
+            <input id="feedback-include-env" type="checkbox" checked class="accent-amber-500 w-4 h-4" />
+            <span data-i18n="feedback_include_env">附带当前对局与设备视口信息（便于快速定位复现）</span>
+          </label>
+          <div id="feedback-env-preview" class="feedback-env-box"></div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-6 py-3.5 border-t border-stone-800 bg-stone-950/60 shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+        <button id="btn-feedback-copy" type="button" class="ui-btn-secondary !min-h-[42px]" data-i18n="feedback_copy">📋 复制诊断报告</button>
+        <button id="btn-feedback-github" type="button" class="ui-btn-primary !min-h-[42px] !px-5 !text-sm" data-i18n="feedback_github">🚀 前往 GitHub 提交</button>
+      </div>
+    </div>
   </div>
 
   <!-- 新手引导：固定标题 + 可滚正文 + 固定操作栏 + 窄屏可收起，无全屏遮罩 -->
@@ -4224,7 +4425,7 @@ body[data-board-theme="dungeon-2"] .tavern-board {
       if (cardId && CARD_ARTS[cardId]) {
         return `
           <div class="w-full h-full relative overflow-hidden bg-stone-950">
-            <img src="${CARD_ARTS[cardId]}" alt="" draggable="false" decoding="async" class="w-full h-full object-cover block pointer-events-none select-none" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" />
+            <img src="${CARD_ARTS[cardId]}" alt="" draggable="false" decoding="async" class="card-art-img pointer-events-none select-none" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden w-full h-full">${vectorFallback}</div>
             <div class="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white/15 to-transparent pointer-events-none"></div>
           </div>
@@ -4641,7 +4842,7 @@ body[data-board-theme="dungeon-2"] .tavern-board {
         you: '你', lang_btn: 'EN', lang_title: '切换到 English',
         game_title: '炉石酒馆：奥术纪元', page_title: '炉石酒馆：奥术纪元 2.0 - 策略卡牌对战',
         btn_tutorial: '引导', btn_tutorial_title: '新手引导', btn_new_game: '换职/新局', btn_concede: '认输', btn_concede_title: '认输本局', btn_concede_confirm: '确认认输？',
-        btn_deck_builder: '组牌工坊', btn_codex: '图鉴规则', btn_log: '战报', btn_sound: '切换音效', btn_more: '更多',
+        btn_deck_builder: '组牌工坊', btn_codex: '图鉴规则', btn_log: '战报', btn_feedback: '反馈', btn_feedback_title: '反馈 Bug 或改进建议', btn_sound: '切换音效', btn_more: '更多',
         log_drawer_title: '📜 酒馆战况记录', log_close: '收起', enemy_hand_title: '敌方手牌数',
         prop_brazier: '拨弄酒馆火盆', prop_gem: '轻敲奥术水晶', prop_mug: '畅饮炉石麦酒',
         score_wins: '胜场', dungeon_stage: '地下城第 {n} 层', enemy_deck: '敌方牌库', turn_badge: '第 {n} 回合', dungeon_badge: '🏰 地下城 {n}/3', dungeon_suffix: ' · 地下城第 {n}/3 关【{boss}】',
@@ -4720,13 +4921,30 @@ body[data-board-theme="dungeon-2"] .tavern-board {
         audio_title: '🔊 音效与氛围', audio_bgm: '酒馆配乐', audio_sfx: '战斗音效', audio_hearth: '壁炉柴火氛围',
         audio_mute: '全部静音', audio_unmute: '取消静音',
         turn_banner_player: '你的回合', turn_banner_enemy: '{boss} 的回合', turn_banner_sub: '第 {n} 回合 · 运筹帷幄',
-        ai_reveal_label: '对手打出'
+        ai_reveal_label: '对手打出',
+        feedback_title: '💬 问题反馈与改进建议',
+        feedback_subtitle: '发现 Bug、平衡问题或有新想法？填写后可一键提交至 GitHub 或复制诊断信息。',
+        feedback_type_label: '反馈类型',
+        feedback_type_bug: '🐛 Bug 反馈',
+        feedback_type_feature: '💡 玩法建议',
+        feedback_type_ui: '🎨 界面/音效',
+        feedback_summary_label: '一句话标题（选填）',
+        feedback_summary_ph: '例如：第 3 回合使用寒冰箭时目标高亮异常',
+        feedback_desc_label: '详细描述 / 复现步骤',
+        feedback_desc_ph: '请描述遇到的问题、触发前后的操作，或你希望新增的功能与体验建议...',
+        feedback_include_env: '附带当前对局与设备视口信息（便于快速定位复现）',
+        feedback_copy: '📋 复制诊断报告',
+        feedback_github: '🚀 前往 GitHub 提交',
+        feedback_empty_warn: '请先填写一点问题描述或建议内容哦',
+        feedback_copied: '✅ 反馈与诊断内容已复制到剪贴板！',
+        feedback_copy_fail: '复制失败，请手动选中文本框内容复制',
+        feedback_opened_gh: '🚀 已打开预填好的 GitHub Issue 页面'
       },
       en: {
         you: 'You', lang_btn: '中文', lang_title: 'Switch to 中文',
         game_title: 'Tavern Cards: Arcane Era', page_title: 'Tavern Cards: Arcane Era - Card Battle',
         btn_tutorial: 'Guide', btn_tutorial_title: 'Beginner Guide', btn_new_game: 'New Game', btn_concede: 'Concede', btn_concede_title: 'Concede this match', btn_concede_confirm: 'Confirm Concede?',
-        btn_deck_builder: 'Deck Builder', btn_codex: 'Codex & Rules', btn_log: 'Battle Log', btn_sound: 'Toggle sound', btn_more: 'More',
+        btn_deck_builder: 'Deck Builder', btn_codex: 'Codex & Rules', btn_log: 'Battle Log', btn_feedback: 'Feedback', btn_feedback_title: 'Report a bug or suggest an improvement', btn_sound: 'Toggle sound', btn_more: 'More',
         log_drawer_title: '📜 Battle Log', log_close: 'Hide', enemy_hand_title: 'Enemy hand size',
         prop_brazier: 'Poke tavern brazier', prop_gem: 'Tap arcane crystal', prop_mug: 'Drink tavern ale',
         score_wins: 'Wins', dungeon_stage: 'Dungeon Floor {n}', enemy_deck: 'Enemy Deck', turn_badge: 'Turn {n}', dungeon_badge: '🏰 Dungeon {n}/3', dungeon_suffix: ' · Dungeon Floor {n}/3 【{boss}】',
@@ -4805,7 +5023,24 @@ body[data-board-theme="dungeon-2"] .tavern-board {
         audio_title: '🔊 Sound & Ambiance', audio_bgm: 'Tavern Music', audio_sfx: 'Sound Effects', audio_hearth: 'Hearth Crackle',
         audio_mute: 'Mute All', audio_unmute: 'Unmute',
         turn_banner_player: 'Your Turn', turn_banner_enemy: "{boss}'s Turn", turn_banner_sub: 'Turn {n} · Make your move',
-        ai_reveal_label: 'Opponent Played'
+        ai_reveal_label: 'Opponent Played',
+        feedback_title: '💬 Feedback & Bug Report',
+        feedback_subtitle: 'Spotted a bug, balance issue, or idea? Open a pre-filled GitHub Issue or copy the diagnostic report.',
+        feedback_type_label: 'Category',
+        feedback_type_bug: '🐛 Bug Report',
+        feedback_type_feature: '💡 Suggestion',
+        feedback_type_ui: '🎨 UI / Audio',
+        feedback_summary_label: 'Short Title (optional)',
+        feedback_summary_ph: 'e.g., Frostbolt target highlight glitch on Turn 3',
+        feedback_desc_label: 'Details / Steps to Reproduce',
+        feedback_desc_ph: 'Describe what happened, steps to reproduce, or any feature/UI/audio ideas...',
+        feedback_include_env: 'Include current match & viewport diagnostics (helps reproduce faster)',
+        feedback_copy: '📋 Copy Report',
+        feedback_github: '🚀 Open GitHub Issue',
+        feedback_empty_warn: 'Please enter a short description or suggestion first',
+        feedback_copied: '✅ Feedback report copied to clipboard!',
+        feedback_copy_fail: 'Copy failed — please select and copy the text manually',
+        feedback_opened_gh: '🚀 Opened pre-filled GitHub Issue tab'
       }
     };
     function t(key, vars) {
@@ -4981,6 +5216,10 @@ body[data-board-theme="dungeon-2"] .tavern-board {
       document.querySelectorAll('[data-i18n-title]').forEach(el => {
         const key = el.getAttribute('data-i18n-title');
         el.title = t(key);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.placeholder = t(key);
       });
       const langBtn = document.getElementById('btn-lang-toggle');
       if (langBtn) {
@@ -5347,7 +5586,7 @@ body[data-board-theme="dungeon-2"] .tavern-board {
             <span class="w-8 h-8 rounded-full mana-crystal-orb border-2 border-sky-100 text-white font-black text-base flex items-center justify-center">${costVal}</span>
             <span class="text-xs font-bold text-amber-200">${rarityName}</span>
           </div>
-          <div class="h-28 ${getCardArtWindowClass(tpl)} shadow-inner">${tpl.art}</div>
+          <div class="h-40 ${getCardArtWindowClass(tpl)} shadow-inner">${tpl.art}</div>
           <div class="hs-ribbon py-1 px-2 rounded my-2 text-center font-fantasy font-black text-amber-100 text-sm">${tpl.name}</div>
           <div class="hs-parchment rounded-lg p-3 text-xs sm:text-sm font-semibold text-center leading-relaxed min-h-[72px] flex items-center justify-center">
             <div>${formatCardDesc(tpl, sp, true)}</div>
@@ -7756,7 +7995,7 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 
       const isCompactH = window.innerHeight <= 620;
       const isUltraCompactH = window.innerHeight <= 440;
-      const cardW = isUltraCompactH ? 78 : isCompactH ? 86 : (window.innerWidth >= 640 ? 116 : 96);
+      const cardW = isUltraCompactH ? 82 : isCompactH ? 94 : (window.innerWidth >= 640 ? 122 : 102);
       const availW = Math.max(260, (row.parentElement ? row.parentElement.clientWidth : window.innerWidth) - 24);
       let overlapPx = 6;
       if (total > 1) {
@@ -7786,25 +8025,23 @@ body[data-board-theme="dungeon-2"] .tavern-board {
         el.style.transform = `translateY(${yOff}px) rotate(${deg}deg)`;
         el.style.zIndex = String(10 + idx);
         if (idx > 0) el.style.marginLeft = `${-overlapPx}px`;
-        el.className = `hand-card hs-card-frame ${getCardRarityClass(tpl)} card-grid-shell card-grid-hand relative rounded-xl border-2 p-1 sm:p-1.5 cursor-pointer shrink-0 ${canAfford ? 'ready-glow' : ''} ${isSelected ? 'card-selected' : ''}`;
+        el.className = `hand-card hs-card-frame ${getCardRarityClass(tpl)} card-grid-hand relative rounded-xl border-2 cursor-pointer shrink-0 ${canAfford ? 'ready-glow' : ''} ${isSelected ? 'card-selected' : ''}`;
 
         el.innerHTML = `
           ${getDragonCrestHtml(tpl, true)}
-          <div class="flex items-center justify-between relative z-10">
-            <span class="w-5 h-5 rounded-full mana-crystal-orb border border-sky-100 ${discounted ? 'text-emerald-300' : 'text-white'} font-black text-[11px] flex items-center justify-center shrink-0">${card.cost}</span>
-            <span class="w-2.5 h-2.5 rounded-full ${rarityGem[tpl.rarity] || 'bg-stone-300'} border border-black/60 shadow shrink-0"></span>
-          </div>
+          <span class="absolute -top-1.5 -left-1.5 z-20 w-6 h-6 rounded-full mana-crystal-orb border-2 border-sky-100 ${discounted ? 'text-emerald-300' : 'text-white'} font-black text-xs flex items-center justify-center shadow-lg">${card.cost}</span>
+          <span class="absolute top-1.5 right-1.5 z-20 w-2.5 h-2.5 rounded-full ${rarityGem[tpl.rarity] || 'bg-stone-300'} border border-black/70 shadow"></span>
           <div class="h-full ${getCardArtWindowClass(tpl)} shadow-inner">${tpl.art}</div>
-          <div class="hs-ribbon px-1 rounded text-[9px] sm:text-[10px] font-bold text-amber-100 flex items-center justify-center truncate leading-tight">${tpl.name}</div>
-          <div class="hs-parchment card-desc-box rounded px-1 py-0.5 text-[8.5px] sm:text-[9.5px] font-semibold leading-tight">
-            <div class="line-clamp-3">${formatCardDesc(tpl, sp, true)}</div>
+          <div class="hs-ribbon px-1 rounded text-[9.5px] sm:text-[10.5px] font-bold text-amber-100 flex items-center justify-center truncate leading-tight">${tpl.name}</div>
+          <div class="hand-card-lower">
+            <div class="hs-parchment hand-card-desc rounded font-semibold">
+              <div class="hand-card-desc-text">${formatCardDesc(tpl, sp, true)}</div>
+            </div>
+            <div class="hand-card-type-row">${getCardTypeLabel(tpl)}</div>
           </div>
-          <div class="flex items-center justify-between text-[10px] font-black">
-            ${tpl.type !== 'spell' ? `<span class="w-5 h-5 rounded-full atk-sword-orb text-stone-950 flex items-center justify-center border border-amber-950 shrink-0">${tpl.atk}</span>` : '<span class="w-5 h-5 opacity-0 shrink-0">0</span>'}
-            <span class="text-[8px] sm:text-[9px] text-amber-200/85 truncate">${getCardTypeLabel(tpl)}</span>
-            ${tpl.type === 'minion' ? `<span class="w-5 h-5 rounded-full hp-blood-orb text-white flex items-center justify-center border border-red-950 shrink-0">${tpl.hp}</span>` : tpl.type === 'weapon' ? `<span class="w-5 h-5 rounded-full bg-stone-600 text-white flex items-center justify-center border border-stone-300 shrink-0">${tpl.durability}</span>` : '<span class="w-5 h-5 opacity-0 shrink-0">0</span>'}
-          </div>
-          ${isSelected && (!Game.pendingAction || Game.pendingAction.validTargets.length === 0) ? `<div class="absolute -top-5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-500 text-stone-950 font-black text-[9.5px] whitespace-nowrap shadow-lg border border-white">${t('hand_tap_play')}</div>` : ''}
+          ${tpl.type !== 'spell' ? `<span class="absolute -bottom-1.5 -left-1.5 z-20 w-6 h-6 rounded-full atk-sword-orb text-stone-950 font-black text-[11px] flex items-center justify-center border-2 border-amber-950 shadow-lg">${tpl.atk}</span>` : ''}
+          ${tpl.type === 'minion' ? `<span class="absolute -bottom-1.5 -right-1.5 z-20 w-6 h-6 rounded-full hp-blood-orb text-white font-black text-[11px] flex items-center justify-center border-2 border-red-950 shadow-lg">${tpl.hp}</span>` : tpl.type === 'weapon' ? `<span class="absolute -bottom-1.5 -right-1.5 z-20 w-6 h-6 rounded-full bg-stone-600 text-white font-black text-[11px] flex items-center justify-center border-2 border-stone-300 shadow-lg">${tpl.durability}</span>` : ''}
+          ${isSelected && (!Game.pendingAction || Game.pendingAction.validTargets.length === 0) ? `<div class="absolute -top-5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-500 text-stone-950 font-black text-[9.5px] whitespace-nowrap shadow-lg border border-white z-30">${t('hand_tap_play')}</div>` : ''}
         `;
 
         el.addEventListener('mouseenter', () => {
@@ -8083,8 +8320,8 @@ body[data-board-theme="dungeon-2"] .tavern-board {
           return;
         }
 
-        // 3. 最上层可取消弹窗（组牌工坊 / 图鉴 / 换职新局）
-        const cancelableModals = ['deckbuilder-modal', 'codex-modal', 'newgame-modal'];
+        // 3. 最上层可取消弹窗（反馈 / 组牌工坊 / 图鉴 / 换职新局）
+        const cancelableModals = ['feedback-modal', 'deckbuilder-modal', 'codex-modal', 'newgame-modal'];
         for (let i = Game.modalStack.length - 1; i >= 0; i--) {
           const mid = Game.modalStack[i];
           if (cancelableModals.includes(mid)) {
@@ -8311,6 +8548,127 @@ body[data-board-theme="dungeon-2"] .tavern-board {
         closeMoreMenu();
         toggleLogDrawer();
       });
+
+      // 用户反馈弹窗（支持分类切换、自动采集环境与对局诊断、复制报告与预填 GitHub Issue）
+      const FEEDBACK_REPO_URL = 'https://github.com/NiuCoder/tavern-cards-web/issues/new';
+      let feedbackType = 'bug';
+      const collectFeedbackEnv = () => {
+        const mode = window.location.protocol === 'file:' ? 'standalone-file' : (window.location.host || 'web');
+        const dpr = typeof window.devicePixelRatio === 'number' ? Number(window.devicePixelRatio.toFixed(2)) : 1;
+        const pHand = Game.player ? Game.player.hand.length : 0;
+        const pBoard = Game.player ? Game.player.board.length : 0;
+        const eBoard = Game.enemy ? Game.enemy.board.length : 0;
+        const diffLabel = Game.difficulty === 'dungeon' ? `dungeon (floor ${Game.dungeonStage + 1}/3)` : Game.difficulty;
+        return [
+          `Host: ${mode}`,
+          `Hero: ${Game.heroClass} | Mode: ${diffLabel} | Turn: ${Game.turnNumber} | Phase: ${Game.phase}`,
+          `State: hand=${pHand}, playerBoard=${pBoard}, enemyBoard=${eBoard} | Lang: ${currentLang}`,
+          `Viewport: ${window.innerWidth}x${window.innerHeight} (DPR ${dpr})`,
+          `UA: ${(navigator.userAgent || '').slice(0, 140)}`
+        ].join('\n');
+      };
+      const syncFeedbackEnvPreview = () => {
+        const box = document.getElementById('feedback-env-preview');
+        const chk = document.getElementById('feedback-include-env');
+        if (!box) return;
+        const include = !chk || chk.checked;
+        box.textContent = collectFeedbackEnv();
+        box.classList.toggle('opacity-45', !include);
+      };
+      const buildFeedbackPayload = () => {
+        const titleInput = document.getElementById('feedback-title-input');
+        const descInput = document.getElementById('feedback-desc-input');
+        const includeChk = document.getElementById('feedback-include-env');
+        const rawTitle = (titleInput ? titleInput.value : '').trim();
+        const rawDesc = (descInput ? descInput.value : '').trim();
+        const typeMeta = {
+          bug: { tag: '[Bug]', label: 'bug', fallbackZh: '游戏问题反馈', fallbackEn: 'Bug report' },
+          feature: { tag: '[Suggestion]', label: 'enhancement', fallbackZh: '玩法/功能建议', fallbackEn: 'Feature suggestion' },
+          ui: { tag: '[UI/Audio]', label: 'enhancement', fallbackZh: '界面与音效建议', fallbackEn: 'UI / Audio feedback' }
+        }[feedbackType] || { tag: '[Feedback]', label: '', fallbackZh: '用户反馈', fallbackEn: 'Feedback' };
+        const fallbackTitle = currentLang === 'en' ? typeMeta.fallbackEn : typeMeta.fallbackZh;
+        const summary = rawTitle || (rawDesc ? rawDesc.split(/\r?\n/)[0].slice(0, 50) : fallbackTitle);
+        const fullTitle = `${typeMeta.tag} ${summary}`;
+        const sections = [
+          `### ${currentLang === 'en' ? 'Description' : '详细描述'}`,
+          rawDesc || (currentLang === 'en' ? '(No description provided)' : '（未填写详细描述）')
+        ];
+        if (!includeChk || includeChk.checked) {
+          sections.push('', `### ${currentLang === 'en' ? 'Diagnostics' : '环境与对局信息'}`, '```text', collectFeedbackEnv(), '```');
+        }
+        return {
+          hasContent: Boolean(rawTitle || rawDesc),
+          title: fullTitle,
+          label: typeMeta.label,
+          body: sections.join('\n')
+        };
+      };
+      const openFeedbackModal = () => {
+        closeAudioPopover();
+        closeMoreMenu();
+        syncFeedbackEnvPreview();
+        pushModal('feedback-modal');
+      };
+      const feedbackBtn = document.getElementById('btn-feedback');
+      if (feedbackBtn) feedbackBtn.addEventListener('click', openFeedbackModal);
+      const closeFeedbackBtn = document.getElementById('btn-close-feedback');
+      if (closeFeedbackBtn) closeFeedbackBtn.addEventListener('click', () => popModal('feedback-modal'));
+      const includeEnvChk = document.getElementById('feedback-include-env');
+      if (includeEnvChk) includeEnvChk.addEventListener('change', syncFeedbackEnvPreview);
+      document.querySelectorAll('[data-fb-type]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          feedbackType = btn.dataset.fbType || 'bug';
+          document.querySelectorAll('[data-fb-type]').forEach(b => {
+            b.classList.toggle('is-active', b.dataset.fbType === feedbackType);
+          });
+        });
+      });
+      const copyFeedbackBtn = document.getElementById('btn-feedback-copy');
+      if (copyFeedbackBtn) {
+        copyFeedbackBtn.addEventListener('click', async () => {
+          const payload = buildFeedbackPayload();
+          const text = `${payload.title}\n\n${payload.body}`;
+          try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            SoundFX.manaGem();
+            showSpeechToast(t('feedback_copied'));
+          } catch (err) {
+            SoundFX.errorWarn();
+            showSpeechToast(t('feedback_copy_fail'));
+          }
+        });
+      }
+      const githubFeedbackBtn = document.getElementById('btn-feedback-github');
+      if (githubFeedbackBtn) {
+        githubFeedbackBtn.addEventListener('click', () => {
+          const payload = buildFeedbackPayload();
+          if (!payload.hasContent) {
+            SoundFX.errorWarn();
+            showSpeechToast(t('feedback_empty_warn'));
+            const descEl = document.getElementById('feedback-desc-input');
+            if (descEl) descEl.focus();
+            return;
+          }
+          const params = new URLSearchParams();
+          params.set('title', payload.title);
+          if (payload.label) params.set('labels', payload.label);
+          params.set('body', payload.body.slice(0, 3500));
+          window.open(`${FEEDBACK_REPO_URL}?${params.toString()}`, '_blank', 'noopener,noreferrer');
+          SoundFX.cardDraw();
+          showSpeechToast(t('feedback_opened_gh'));
+        });
+      }
       document.getElementById('btn-close-log').addEventListener('click', () => {
         logDrawer.className = 'hidden';
       });
@@ -8374,6 +8732,7 @@ body[data-board-theme="dungeon-2"] .tavern-board {
             if (act === 'deck') { closeMoreMenu(); openDeckBuilder(); }
             else if (act === 'codex') { closeMoreMenu(); pushModal('codex-modal'); }
             else if (act === 'log') { closeMoreMenu(); toggleLogDrawer(); }
+            else if (act === 'feedback') { openFeedbackModal(); }
             else if (act === 'sound') { toggleAudioPopover(); }
             else if (act === 'lang') { setLanguage(currentLang === 'en' ? 'zh' : 'en'); closeMoreMenu(); }
             else if (act === 'concede') { triggerConcedeClick(); }

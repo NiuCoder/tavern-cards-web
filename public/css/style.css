@@ -436,6 +436,14 @@ body[data-board-theme="dungeon-2"] .tavern-board {
   position: relative;
 }
 
+.card-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
 .card-art-minion {
   border-radius: 46% 46% 10px 10px / 24% 24% 10px 10px;
   border: 1.5px solid rgba(217, 119, 6, 0.75);
@@ -486,70 +494,118 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 
 .card-grid-mulligan {
   --card-r1: 24px;
-  --card-r2: 64px;
+  --card-r2: 80px;
   --card-r3: 24px;
   --card-r5: 24px;
   --card-gap: 4px;
   width: 136px;
-  height: 234px;
+  height: 246px;
 }
 
 @media (min-width: 640px) {
   .card-grid-mulligan {
-    --card-r2: 72px;
-    width: 146px;
-    height: 244px;
+    --card-r2: 96px;
+    width: 148px;
+    height: 266px;
   }
 }
 
 .card-grid-discover {
   --card-r1: 30px;
-  --card-r2: 96px;
+  --card-r2: 132px;
   --card-r3: 28px;
   --card-r5: 28px;
   --card-gap: 6px;
-  min-height: 286px;
+  min-height: 320px;
 }
 
 .card-grid-catalog {
   --card-r1: 24px;
-  --card-r2: 56px;
+  --card-r2: 108px;
   --card-r3: 22px;
   --card-r5: 22px;
   --card-gap: 4px;
-  min-height: 236px;
+  min-height: 282px;
 }
 
 .card-grid-catalog .card-desc-box {
   font-size: 10px;
-  line-height: 1.24;
+  line-height: 1.28;
 }
 
+/* 手牌卡片：四角悬浮法力/攻血球，3 行紧凑布局（大插画 + 名称 + 充足描述与底栏） */
 .card-grid-hand {
-  --card-r1: 20px;
-  --card-r2: 40px;
-  --card-r3: 18px;
-  --card-r5: 20px;
-  --card-gap: 2px;
-  width: 96px;
-  height: 146px;
+  display: grid;
+  grid-template-rows: 72px 18px 1fr;
+  gap: 2px;
+  align-items: stretch;
+  width: 102px;
+  height: 160px;
+  padding: 4px;
 }
 
 @media (min-width: 640px) {
   .card-grid-hand {
-    --card-r1: 22px;
-    --card-r2: 48px;
-    --card-r3: 20px;
-    --card-r5: 22px;
-    --card-gap: 3px;
-    width: 116px;
-    height: 168px;
+    grid-template-rows: 90px 20px 1fr;
+    gap: 3px;
+    width: 122px;
+    height: 184px;
+    padding: 5px;
   }
+}
+
+.hand-card-lower {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 2px;
+}
+
+.hand-card-desc {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  text-align: center;
+  padding: 2px 4px;
+  overflow: hidden;
+  font-size: 8.5px;
+  line-height: 1.26;
+}
+
+@media (min-width: 640px) {
+  .hand-card-desc {
+    padding: 3px 5px;
+    font-size: 9.5px;
+    line-height: 1.28;
+  }
+}
+
+.hand-card-desc-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.hand-card-type-row {
+  flex-shrink: 0;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8.5px;
+  line-height: 1;
+  font-weight: 800;
+  color: rgba(253, 230, 138, 0.88);
+  letter-spacing: 0.02em;
 }
 
 .card-desc-box {
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
   text-align: center;
   overflow: hidden;
@@ -635,14 +691,14 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 
 /* ============ 手牌区与丝滑上浮（只改显示层，不引发整盘跳动） ============ */
 #player-hand-section {
-  height: 158px;
+  height: 174px;
   position: relative;
   z-index: 30;
 }
 
 @media (min-width: 640px) {
   #player-hand-section {
-    height: 178px;
+    height: 198px;
   }
 }
 
@@ -655,8 +711,8 @@ body[data-board-theme="dungeon-2"] .tavern-board {
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
-  padding: 28px 16px 6px;
-  margin-top: -28px;
+  padding: 30px 18px 10px;
+  margin-top: -30px;
   pointer-events: none;
 }
 
@@ -1028,8 +1084,8 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 
   .card-grid-mulligan {
     width: 128px;
-    height: 222px;
-    --card-r2: 56px;
+    height: 234px;
+    --card-r2: 72px;
   }
 
   .minion-token {
@@ -1052,8 +1108,8 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 
   .card-grid-mulligan {
     width: 144px;
-    height: 224px;
-    --card-r2: 56px;
+    height: 238px;
+    --card-r2: 76px;
   }
 }
 
@@ -1141,24 +1197,36 @@ body[data-board-theme="dungeon-2"] .tavern-board {
   }
 
   #player-hand-section {
-    height: 128px !important;
+    height: 132px !important;
     padding-top: 0 !important;
     padding-bottom: 2px !important;
   }
 
   #player-hand-row {
-    padding: 20px 10px 4px;
+    padding: 20px 10px 6px;
     margin-top: -20px;
   }
 
   .card-grid-hand {
-    --card-r1: 18px;
-    --card-r2: 30px;
-    --card-r3: 16px;
-    --card-r5: 18px;
-    --card-gap: 2px;
-    width: 86px;
-    height: 118px;
+    grid-template-rows: 52px 16px 1fr;
+    gap: 2px;
+    width: 94px;
+    height: 124px;
+    padding: 4px;
+  }
+
+  .hand-card-desc {
+    padding: 2px 3px;
+    font-size: 8px;
+    line-height: 1.24;
+  }
+
+  .hand-card-desc-text {
+    -webkit-line-clamp: 3;
+  }
+
+  .hand-card-type-row {
+    display: none;
   }
 
   .hand-card:hover {
@@ -1170,8 +1238,8 @@ body[data-board-theme="dungeon-2"] .tavern-board {
   }
 
   .card-grid-mulligan {
-    height: 206px;
-    --card-r2: 50px;
+    height: 218px;
+    --card-r2: 68px;
   }
 
   .tutorial-panel-card {
@@ -1228,28 +1296,40 @@ body[data-board-theme="dungeon-2"] .tavern-board {
   }
 
   #player-hand-section {
-    height: 100px !important;
+    height: 102px !important;
   }
 
   #player-hand-row {
-    padding: 14px 8px 2px;
+    padding: 14px 8px 4px;
     margin-top: -14px;
   }
 
   .card-grid-hand {
-    --card-r1: 16px;
-    --card-r2: 24px;
-    --card-r3: 15px;
-    --card-r5: 16px;
-    --card-gap: 1px;
-    width: 78px;
-    height: 94px;
+    grid-template-rows: 42px 15px 1fr;
+    gap: 1.5px;
+    width: 82px;
+    height: 96px;
+    padding: 3px;
+  }
+
+  .hand-card-desc {
+    padding: 1px 3px;
+    font-size: 7.5px;
+    line-height: 1.18;
+  }
+
+  .hand-card-desc-text {
+    -webkit-line-clamp: 2;
+  }
+
+  .hand-card-type-row {
+    display: none;
   }
 
   .card-grid-mulligan {
     width: 132px;
-    height: 186px;
-    --card-r2: 40px;
+    height: 194px;
+    --card-r2: 54px;
   }
 
   .tutorial-panel-card {
@@ -1416,4 +1496,72 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 
 .audio-switch[aria-checked="true"] .audio-switch-thumb {
   transform: translateX(18px);
+}
+
+/* ============ 用户反馈弹窗表单控件 ============ */
+.feedback-type-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(41, 37, 36, 0.85);
+  color: #d6d3d1;
+  border: 1px solid rgba(120, 113, 108, 0.55);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.feedback-type-btn:hover {
+  background: #3a3431;
+  color: #fef3c7;
+}
+
+.feedback-type-btn.is-active {
+  background: rgba(146, 64, 14, 0.72);
+  color: #fef3c7;
+  border: 2px solid #fbbf24;
+}
+
+.feedback-input {
+  width: 100%;
+  border-radius: 10px;
+  background: #14110f;
+  border: 1px solid rgba(120, 113, 108, 0.65);
+  color: #f5f5f4;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.feedback-input::placeholder {
+  color: #78716c;
+}
+
+.feedback-input:focus {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+}
+
+.feedback-env-box {
+  border-radius: 10px;
+  background: rgba(12, 10, 9, 0.85);
+  border: 1px solid rgba(68, 64, 60, 0.8);
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #a8a29e;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
 }
