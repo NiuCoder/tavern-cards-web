@@ -1,150 +1,94 @@
 // =========================================================================
-    // 1. Web Audio API 炉石风味合成音效引擎
+    // 1. Web Audio API 炉石风味合成音效引擎代理（委托给 window.TavernAudio）
     // =========================================================================
     const SoundFX = (() => {
-      let ctx = null;
-      let muted = false;
-
-      function ensureCtx() {
-        if (muted) return null;
-        if (!ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) ctx = new AudioCtx();
+      function call(method, ...args) {
+        const api = typeof window !== 'undefined' ? window.TavernAudio : null;
+        if (api && typeof api[method] === 'function') {
+          return api[method](...args);
         }
-        if (ctx && ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
-        }
-        return ctx;
-      }
-
-      function tone(freq, endFreq, duration, type = 'sine', gainVal = 0.14, delay = 0) {
-        const ac = ensureCtx();
-        if (!ac) return;
-        const now = ac.currentTime + delay;
-        const osc = ac.createOscillator();
-        const gain = ac.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        if (endFreq !== freq) {
-          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
-        }
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-        osc.connect(gain);
-        gain.connect(ac.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.02);
-      }
-
-      function noiseBurst(duration = 0.14, gainVal = 0.12, filterFreq = 900) {
-        const ac = ensureCtx();
-        if (!ac) return;
-        const bufferSize = Math.floor(ac.sampleRate * duration);
-        const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-        const src = ac.createBufferSource();
-        src.buffer = buffer;
-        const filter = ac.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.value = filterFreq;
-        const gain = ac.createGain();
-        gain.gain.setValueAtTime(gainVal, ac.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
-        src.connect(filter);
-        filter.connect(gain);
-        gain.connect(ac.destination);
-        src.start();
+        return undefined;
       }
 
       return {
         toggleMute() {
-          muted = !muted;
-          if (!muted) ensureCtx();
-          return muted;
+          const res = call('toggleMute');
+          return typeof res === 'boolean' ? res : false;
         },
-        cardDraw() {
-          noiseBurst(0.09, 0.08, 1800);
-          tone(420, 680, 0.09, 'triangle', 0.06);
-        },
-        manaGem() {
-          tone(587, 880, 0.16, 'sine', 0.12);
-          tone(880, 1175, 0.18, 'triangle', 0.08, 0.05);
-        },
-        secretPlay() {
-          tone(660, 990, 0.22, 'sine', 0.11);
-          tone(990, 1320, 0.25, 'triangle', 0.1, 0.1);
-        },
-        secretTrigger() {
-          [587, 784, 1046, 1397].forEach((f, i) => tone(f, f * 1.04, 0.22, 'triangle', 0.13, i * 0.06));
-        },
-        discoverOpen() {
-          [440, 554, 659, 880].forEach((f, i) => tone(f, f, 0.24, 'sine', 0.1, i * 0.07));
-        },
-        summon(isLegendary = false) {
-          noiseBurst(0.16, 0.14, 320);
-          tone(160, 75, 0.22, 'sawtooth', 0.15);
-          if (isLegendary) {
-            [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-              tone(f, f * 1.02, 0.36, 'triangle', 0.12, idx * 0.08);
-            });
-          }
-        },
-        attackHit(heavy = false) {
-          noiseBurst(heavy ? 0.25 : 0.15, heavy ? 0.22 : 0.15, heavy ? 260 : 520);
-          tone(heavy ? 130 : 210, 48, heavy ? 0.26 : 0.16, 'square', 0.16);
-        },
-        spellFire() {
-          noiseBurst(0.24, 0.16, 650);
-          tone(520, 140, 0.25, 'sawtooth', 0.13);
-        },
-        spellFrost() {
-          tone(1200, 1950, 0.18, 'sine', 0.12);
-          tone(1600, 920, 0.22, 'triangle', 0.1, 0.06);
-        },
-        heal() {
-          tone(523, 659, 0.18, 'sine', 0.11);
-          tone(659, 784, 0.22, 'sine', 0.11, 0.09);
-        },
-        shieldBreak() {
-          tone(1450, 620, 0.22, 'triangle', 0.15);
-          noiseBurst(0.14, 0.12, 2600);
-        },
-        errorWarn() {
-          tone(210, 165, 0.16, 'sawtooth', 0.11);
-        },
-        turnStart() {
-          tone(440, 554.37, 0.18, 'triangle', 0.12);
-          tone(554.37, 659.25, 0.25, 'triangle', 0.13, 0.11);
-        },
-        victory() {
-          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
-            tone(f, f, 0.35, 'triangle', 0.14, i * 0.11);
-          });
-        },
-        defeat() {
-          [392, 349.23, 311.13, 261.63].forEach((f, i) => {
-            tone(f, f * 0.96, 0.38, 'sawtooth', 0.11, i * 0.15);
-          });
-        }
+        cardDraw() { call('cardDraw'); },
+        manaGem() { call('manaGem'); },
+        secretPlay() { call('secretPlay'); },
+        secretTrigger() { call('secretTrigger'); },
+        discoverOpen() { call('discoverOpen'); },
+        summon(isLegendary = false) { call('summon', isLegendary); },
+        attackHit(heavy = false) { call('attackHit', heavy); },
+        spellFire() { call('spellFire'); },
+        spellFrost() { call('spellFrost'); },
+        heal() { call('heal'); },
+        shieldBreak() { call('shieldBreak'); },
+        errorWarn() { call('errorWarn'); },
+        turnStart() { call('turnStart'); },
+        victory() { call('victory'); },
+        defeat() { call('defeat'); },
+        cardHover() { call('cardHover'); },
+        weaponEquip() { call('weaponEquip'); },
+        minionDeath() { call('minionDeath'); },
+        poisonTrigger() { call('poisonTrigger'); },
+        turnBanner(isPlayer = true) { call('turnBanner', isPlayer); },
+        aiReveal() { call('aiReveal'); }
       };
     })();
 
     // =========================================================================
-    // 2. HTML5 Canvas 粒子、弹道与贝塞尔瞄准线引擎 + DOM 物理冲撞动画
+    // 2. HTML5 Canvas 粒子、环境微粒、冲击波与贝塞尔瞄准线引擎
     // =========================================================================
     const FXEngine = (() => {
       const canvas = document.getElementById('fx-canvas');
       const ctx = canvas.getContext('2d');
       let particles = [];
       let projectiles = [];
+      let shockwaves = [];
+      let ambientEmbers = [];
       let aimLine = null;
       let rafId = null;
+      let started = false;
+
+      const EMBER_PALETTES = {
+        standard: ['#fbbf24', '#f59e0b', '#fde68a'],
+        heroic: ['#f87171', '#ef4444', '#fb923c'],
+        'dungeon-0': ['#34d399', '#10b981', '#a3e635'],
+        'dungeon-1': ['#38bdf8', '#7dd3fc', '#bae6fd'],
+        'dungeon-2': ['#f97316', '#ef4444', '#facc15']
+      };
+
+      function getEmberPalette() {
+        const theme = (document.body && document.body.dataset && document.body.dataset.boardTheme) || 'standard';
+        return EMBER_PALETTES[theme] || EMBER_PALETTES.standard;
+      }
+
+      function initEmbers() {
+        const w = canvas.width || window.innerWidth;
+        const h = canvas.height || window.innerHeight;
+        const palette = getEmberPalette();
+        ambientEmbers = [];
+        for (let i = 0; i < 18; i++) {
+          ambientEmbers.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.32,
+            vy: -0.25 - Math.random() * 0.45,
+            radius: 1.2 + Math.random() * 2.1,
+            alpha: 0.16 + Math.random() * 0.28,
+            phase: Math.random() * Math.PI * 2,
+            color: palette[i % palette.length]
+          });
+        }
+      }
 
       function resize() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
+        if (ambientEmbers.length === 0) initEmbers();
       }
 
       function spawnBurst(x, y, color = '#f59e0b', count = 22, speed = 5.5) {
@@ -160,6 +104,56 @@
             decay: 0.022 + Math.random() * 0.02,
             color
           });
+        }
+      }
+
+      function spawnShockwave(x, y, color = '#fbbf24', maxRadius = 64) {
+        shockwaves.push({
+          x, y,
+          radius: 8,
+          maxRadius,
+          alpha: 0.9,
+          color
+        });
+      }
+
+      function spawnLegendaryEntrance(x, y) {
+        spawnShockwave(x, y, '#fbbf24', 88);
+        spawnShockwave(x, y, '#fef08a', 56);
+        spawnBurst(x, y, '#fbbf24', 36, 7.2);
+        spawnBurst(x, y, '#fef08a', 18, 4.6);
+      }
+
+      function spawnElementBurst(x, y, element = 'fire') {
+        if (element === 'frost') {
+          spawnShockwave(x, y, '#38bdf8', 52);
+          spawnBurst(x, y, '#38bdf8', 22, 5.2);
+          spawnBurst(x, y, '#e0f2fe', 12, 3.6);
+        } else if (element === 'shield') {
+          spawnShockwave(x, y, '#fde047', 48);
+          spawnBurst(x, y, '#fde047', 20, 5.4);
+          spawnBurst(x, y, '#ffffff', 10, 3.5);
+        } else if (element === 'poison') {
+          spawnShockwave(x, y, '#84cc16', 46);
+          spawnBurst(x, y, '#84cc16', 20, 4.8);
+          spawnBurst(x, y, '#4ade80', 10, 3.2);
+        } else if (element === 'heal') {
+          for (let i = 0; i < 16; i++) {
+            particles.push({
+              x: x + (Math.random() - 0.5) * 34,
+              y: y + (Math.random() - 0.5) * 20,
+              vx: (Math.random() - 0.5) * 1.4,
+              vy: -1.6 - Math.random() * 2.4,
+              radius: 2.2 + Math.random() * 3.4,
+              alpha: 0.95,
+              decay: 0.02 + Math.random() * 0.015,
+              color: i % 3 === 0 ? '#fef08a' : '#4ade80'
+            });
+          }
+        } else {
+          spawnShockwave(x, y, '#f97316', 54);
+          spawnBurst(x, y, '#f97316', 24, 5.8);
+          spawnBurst(x, y, '#fde047', 12, 4.0);
         }
       }
 
@@ -195,7 +189,56 @@
       }
 
       function tick(now) {
+        if (document.hidden) {
+          rafId = null;
+          return;
+        }
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const palette = getEmberPalette();
+        for (let i = 0; i < ambientEmbers.length; i++) {
+          const em = ambientEmbers[i];
+          em.phase += 0.025;
+          em.x += em.vx + Math.sin(em.phase) * 0.22;
+          em.y += em.vy;
+          if (em.y < -12) {
+            em.y = canvas.height + 10;
+            em.x = Math.random() * canvas.width;
+            em.color = palette[i % palette.length];
+          }
+          if (em.x < -12) em.x = canvas.width + 10;
+          if (em.x > canvas.width + 12) em.x = -10;
+
+          ctx.save();
+          ctx.globalAlpha = em.alpha * (0.7 + 0.3 * Math.sin(em.phase * 1.4));
+          ctx.beginPath();
+          ctx.arc(em.x, em.y, em.radius, 0, Math.PI * 2);
+          ctx.fillStyle = em.color;
+          ctx.shadowColor = em.color;
+          ctx.shadowBlur = 6;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.radius += (sw.maxRadius - sw.radius) * 0.18 + 1.8;
+          sw.alpha -= 0.042;
+          if (sw.alpha <= 0 || sw.radius >= sw.maxRadius) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, sw.alpha);
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+          ctx.lineWidth = Math.max(1.2, 4.5 * sw.alpha);
+          ctx.strokeStyle = sw.color;
+          ctx.shadowColor = sw.color;
+          ctx.shadowBlur = 12;
+          ctx.stroke();
+          ctx.restore();
+        }
 
         if (aimLine) {
           const { x1, y1, x2, y2, color } = aimLine;
@@ -286,12 +329,34 @@
       }
 
       function start() {
+        started = true;
         resize();
         if (rafId) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(tick);
+        if (!document.hidden) rafId = requestAnimationFrame(tick);
       }
 
-      return { resize, start, spawnBurst, shootProjectile, setAimLine };
+      document.addEventListener('visibilitychange', () => {
+        if (!started) return;
+        if (document.hidden) {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        } else if (!rafId) {
+          rafId = requestAnimationFrame(tick);
+        }
+      });
+
+      return {
+        resize,
+        start,
+        spawnBurst,
+        spawnShockwave,
+        spawnLegendaryEntrance,
+        spawnElementBurst,
+        shootProjectile,
+        setAimLine
+      };
     })();
 
     // =========================================================================
@@ -303,6 +368,56 @@
       hunter: "assets/portraits/hunter.jpg",
       lich: "assets/portraits/lich.jpg",
       dragon: "assets/portraits/dragon.jpg"
+    };
+
+    const CARD_ARTS = {
+      coin: "assets/cards/coin.jpg",
+      arcane_missiles: "assets/cards/arcane_missiles.jpg",
+      elven_archer: "assets/cards/elven_archer.jpg",
+      argent_squire: "assets/cards/argent_squire.jpg",
+      goldshire_footman: "assets/cards/goldshire_footman.jpg",
+      mana_wyrm: "assets/cards/mana_wyrm.jpg",
+      primordial_glyph: "assets/cards/primordial_glyph.jpg",
+      explosive_trap: "assets/cards/explosive_trap.jpg",
+      frostbolt: "assets/cards/frostbolt.jpg",
+      loot_hoarder: "assets/cards/loot_hoarder.jpg",
+      kobold_geomancer: "assets/cards/kobold_geomancer.jpg",
+      explosive_sheep: "assets/cards/explosive_sheep.jpg",
+      stonehill_defender: "assets/cards/stonehill_defender.jpg",
+      emperor_cobra: "assets/cards/emperor_cobra.jpg",
+      acolyte_of_pain: "assets/cards/acolyte_of_pain.jpg",
+      mirror_entity: "assets/cards/mirror_entity.jpg",
+      ice_barrier: "assets/cards/ice_barrier.jpg",
+      fiery_war_axe: "assets/cards/fiery_war_axe.jpg",
+      arcane_intellect: "assets/cards/arcane_intellect.jpg",
+      harvest_golem: "assets/cards/harvest_golem.jpg",
+      shattered_sun: "assets/cards/shattered_sun.jpg",
+      wolfrider: "assets/cards/wolfrider.jpg",
+      astral_mystic: "assets/cards/astral_mystic.jpg",
+      fireball: "assets/cards/fireball.jpg",
+      polymorph: "assets/cards/polymorph.jpg",
+      senjin_shieldmasta: "assets/cards/senjin_shieldmasta.jpg",
+      truesilver_champion: "assets/cards/truesilver_champion.jpg",
+      spellbreaker: "assets/cards/spellbreaker.jpg",
+      holy_nova: "assets/cards/holy_nova.jpg",
+      doomhammer: "assets/cards/doomhammer.jpg",
+      zilliax: "assets/cards/zilliax.jpg",
+      azure_drake: "assets/cards/azure_drake.jpg",
+      sludge_belcher: "assets/cards/sludge_belcher.jpg",
+      argent_commander: "assets/cards/argent_commander.jpg",
+      siphon_soul: "assets/cards/siphon_soul.jpg",
+      flamestrike: "assets/cards/flamestrike.jpg",
+      dr_boom: "assets/cards/dr_boom.jpg",
+      lich_king: "assets/cards/lich_king.jpg",
+      ragnaros: "assets/cards/ragnaros.jpg",
+      dk_death_coil: "assets/cards/dk_death_coil.jpg",
+      dk_army_buff: "assets/cards/dk_army_buff.jpg",
+      dk_frostmourne: "assets/cards/dk_frostmourne.jpg",
+      silver_recruit: "assets/cards/silver_recruit.jpg",
+      damaged_golem: "assets/cards/damaged_golem.jpg",
+      slime_taunt: "assets/cards/slime_taunt.jpg",
+      sheep_token: "assets/cards/sheep_token.jpg",
+      boom_bot: "assets/cards/boom_bot.jpg"
     };
 
     const HERO_CLASSES = {
@@ -413,8 +528,8 @@
       }
     ];
 
-    // 多图层精致奇幻矢量插画生成器（支持 7 种奇幻视觉主题纹章）
-    function makeCardArt(bg1, bg2, symbol, accent = '#fde68a', motif = 'arcane') {
+    // 多图层精致奇幻矢量插画生成器（优先加载写实插画，失败时无缝降级为矢量纹章）
+    function makeCardArt(bg1, bg2, symbol, accent = '#fde68a', motif = 'arcane', cardId = null) {
       let patternSvg = '';
       if (motif === 'fire') {
         patternSvg = `
@@ -455,7 +570,7 @@
           <polygon points="50,82 80,28 20,28" fill="none" stroke="${accent}" stroke-width="1.6" opacity="0.32"/>
         `;
       }
-      return `
+      const vectorFallback = `
         <div class="w-full h-full relative flex items-center justify-center overflow-hidden" style="background: radial-gradient(circle at 50% 35%, ${bg1} 0%, ${bg2} 95%);">
           <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
             ${patternSvg}
@@ -464,275 +579,285 @@
           <span class="relative z-10 text-xl sm:text-2xl drop-shadow-[0_3px_6px_rgba(0,0,0,0.92)]">${symbol}</span>
         </div>
       `;
+      if (cardId && CARD_ARTS[cardId]) {
+        return `
+          <div class="w-full h-full relative overflow-hidden bg-stone-950">
+            <img src="${CARD_ARTS[cardId]}" alt="" draggable="false" decoding="async" class="w-full h-full object-cover block pointer-events-none select-none" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full">${vectorFallback}</div>
+            <div class="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white/15 to-transparent pointer-events-none"></div>
+          </div>
+        `;
+      }
+      return vectorFallback;
     }
 
     const CARD_DB = {
       coin: {
         id: 'coin', name: '幸运币', type: 'spell', cost: 0, rarity: 'common',
-        art: makeCardArt('#eab308', '#422006', '🪙', '#fef08a', 'holy'),
+        art: makeCardArt('#eab308', '#422006', '🪙', '#fef08a', 'holy', 'coin'),
         desc: '在本回合中，获得一颗临时法力水晶。',
         collectible: false
       },
       arcane_missiles: {
         id: 'arcane_missiles', name: '奥术飞弹', type: 'spell', cost: 1, rarity: 'common',
         baseDmg: 3, isMissile: true,
-        art: makeCardArt('#9333ea', '#1e1b4b', '☄️', '#e9d5ff', 'arcane'),
+        art: makeCardArt('#9333ea', '#1e1b4b', '☄️', '#e9d5ff', 'arcane', 'arcane_missiles'),
         desc: '造成 $3$ 点伤害，随机分配到所有敌人身上。',
         collectible: true
       },
       elven_archer: {
         id: 'elven_archer', name: '精灵弓箭手', type: 'minion', cost: 1, atk: 1, hp: 1, rarity: 'common',
         battlecryTarget: 'any', battlecryDmg: 1,
-        art: makeCardArt('#16a34a', '#052e16', '🏹', '#bbf7d0', 'beast'),
+        art: makeCardArt('#16a34a', '#052e16', '🏹', '#bbf7d0', 'beast', 'elven_archer'),
         desc: '战吼：造成 1 点伤害。',
         collectible: true
       },
       argent_squire: {
         id: 'argent_squire', name: '银色侍从', type: 'minion', cost: 1, atk: 1, hp: 1, rarity: 'common',
         keywords: ['divineShield'],
-        art: makeCardArt('#f59e0b', '#451a03', '✨', '#fef9c3', 'holy'),
+        art: makeCardArt('#f59e0b', '#451a03', '✨', '#fef9c3', 'holy', 'argent_squire'),
         desc: '圣盾。',
         collectible: true
       },
       goldshire_footman: {
         id: 'goldshire_footman', name: '闪金镇步兵', type: 'minion', cost: 1, atk: 1, hp: 2, rarity: 'common',
         keywords: ['taunt'],
-        art: makeCardArt('#64748b', '#0f172a', '🛡️', '#e2e8f0', 'holy'),
+        art: makeCardArt('#64748b', '#0f172a', '🛡️', '#e2e8f0', 'holy', 'goldshire_footman'),
         desc: '嘲讽。',
         collectible: true
       },
       mana_wyrm: {
         id: 'mana_wyrm', name: '奥术浮龙', type: 'minion', cost: 1, atk: 1, hp: 3, rarity: 'common',
         passive: 'spellBuffAtk',
-        art: makeCardArt('#3b82f6', '#172554', '🐉', '#93c5fd', 'arcane'),
+        art: makeCardArt('#3b82f6', '#172554', '🐉', '#93c5fd', 'arcane', 'mana_wyrm'),
         desc: '每当你施放一个法术，便获得 +1 攻击力。',
         collectible: true
       },
       primordial_glyph: {
         id: 'primordial_glyph', name: '远古雕文', type: 'spell', cost: 2, rarity: 'rare',
         discoverPool: 'spell', discoverDiscount: 2,
-        art: makeCardArt('#a855f7', '#2e1065', '🔯', '#f3e8ff', 'arcane'),
+        art: makeCardArt('#a855f7', '#2e1065', '🔯', '#f3e8ff', 'arcane', 'primordial_glyph'),
         desc: '发现一张法术牌，其法力值消耗减少 (2) 点。',
         collectible: true
       },
       explosive_trap: {
         id: 'explosive_trap', name: '爆炸陷阱', type: 'spell', cost: 2, rarity: 'common',
         secretType: 'onHeroAttackedAoe2', secretColor: 'bg-emerald-500 border-emerald-200',
-        art: makeCardArt('#15803d', '#14532d', '🧨', '#86efac', 'fire'),
+        art: makeCardArt('#15803d', '#14532d', '🧨', '#86efac', 'fire', 'explosive_trap'),
         desc: '奥秘：当你的英雄受到攻击时，对所有敌人造成 $2$ 点伤害。',
         collectible: true
       },
       frostbolt: {
         id: 'frostbolt', name: '寒冰箭', type: 'spell', cost: 2, rarity: 'common',
         targetType: 'any', baseDmg: 3, freezeTarget: true,
-        art: makeCardArt('#0ea5e9', '#082f49', '❄️', '#bae6fd', 'frost'),
+        art: makeCardArt('#0ea5e9', '#082f49', '❄️', '#bae6fd', 'frost', 'frostbolt'),
         desc: '对一个角色造成 $3$ 点伤害，并使其冻结。',
         collectible: true
       },
       loot_hoarder: {
         id: 'loot_hoarder', name: '战利品贮藏者', type: 'minion', cost: 2, atk: 2, hp: 1, rarity: 'common',
         deathrattle: 'draw1',
-        art: makeCardArt('#ca8a04', '#292524', '💰', '#fde047', 'mech'),
+        art: makeCardArt('#ca8a04', '#292524', '💰', '#fde047', 'mech', 'loot_hoarder'),
         desc: '亡语：抽一张牌。',
         collectible: true
       },
       kobold_geomancer: {
         id: 'kobold_geomancer', name: '狗头人地卜师', type: 'minion', cost: 2, atk: 2, hp: 2, rarity: 'common',
         spellPower: 1,
-        art: makeCardArt('#9333ea', '#3b0764', '🕯️', '#f3e8ff', 'arcane'),
+        art: makeCardArt('#9333ea', '#3b0764', '🕯️', '#f3e8ff', 'arcane', 'kobold_geomancer'),
         desc: '法术伤害 +1。',
         collectible: true
       },
       explosive_sheep: {
         id: 'explosive_sheep', name: '自爆绵羊', type: 'minion', cost: 2, atk: 1, hp: 1, rarity: 'common',
         deathrattle: 'aoeAllMinions2',
-        art: makeCardArt('#ef4444', '#450a0a', '💣', '#fecaca', 'mech'),
+        art: makeCardArt('#ef4444', '#450a0a', '💣', '#fecaca', 'mech', 'explosive_sheep'),
         desc: '亡语：对所有随从造成 2 点伤害。',
         collectible: true
       },
       stonehill_defender: {
         id: 'stonehill_defender', name: '石丘防御者', type: 'minion', cost: 3, atk: 1, hp: 4, rarity: 'rare',
         keywords: ['taunt'], discoverPool: 'taunt',
-        art: makeCardArt('#0d9488', '#134e4a', '🐢', '#99f6e4', 'holy'),
+        art: makeCardArt('#0d9488', '#134e4a', '🐢', '#99f6e4', 'holy', 'stonehill_defender'),
         desc: '嘲讽。战吼：发现一张具有嘲讽的随从牌。',
         collectible: true
       },
       emperor_cobra: {
         id: 'emperor_cobra', name: '帝王眼镜蛇', type: 'minion', cost: 3, atk: 2, hp: 3, rarity: 'rare',
         keywords: ['poisonous'],
-        art: makeCardArt('#65a30d', '#14532d', '🐍', '#bef264', 'beast'),
+        art: makeCardArt('#65a30d', '#14532d', '🐍', '#bef264', 'beast', 'emperor_cobra'),
         desc: '剧毒（消灭任何受到该随从伤害的随从）。',
         collectible: true
       },
       acolyte_of_pain: {
         id: 'acolyte_of_pain', name: '苦痛侍僧', type: 'minion', cost: 3, atk: 1, hp: 3, rarity: 'common',
         passive: 'drawOnDamage',
-        art: makeCardArt('#6366f1', '#1e1b4b', '⛓️', '#c7d2fe', 'shadow'),
+        art: makeCardArt('#6366f1', '#1e1b4b', '⛓️', '#c7d2fe', 'shadow', 'acolyte_of_pain'),
         desc: '每当该随从受到伤害时，抽一张牌。',
         collectible: true
       },
       mirror_entity: {
         id: 'mirror_entity', name: '镜像实体', type: 'spell', cost: 3, rarity: 'common',
         secretType: 'onEnemyMinionCopy', secretColor: 'bg-pink-500 border-pink-200',
-        art: makeCardArt('#db2777', '#500724', '🪞', '#fbcfe8', 'arcane'),
+        art: makeCardArt('#db2777', '#500724', '🪞', '#fbcfe8', 'arcane', 'mirror_entity'),
         desc: '奥秘：当敌方打出一张随从牌后，召唤一个它的复制。',
         collectible: true
       },
       ice_barrier: {
         id: 'ice_barrier', name: '寒冰护体', type: 'spell', cost: 3, rarity: 'common',
         secretType: 'onHeroAttackedArmor8', secretColor: 'bg-pink-500 border-pink-200',
-        art: makeCardArt('#38bdf8', '#0c4a6e', '🧊', '#e0f2fe', 'frost'),
+        art: makeCardArt('#38bdf8', '#0c4a6e', '🧊', '#e0f2fe', 'frost', 'ice_barrier'),
         desc: '奥秘：当你的英雄受到攻击时，立即获得 8 点护甲值。',
         collectible: true
       },
       fiery_war_axe: {
         id: 'fiery_war_axe', name: '炽炎战斧', type: 'weapon', cost: 3, atk: 3, durability: 2, icon: '🪓', rarity: 'common',
-        art: makeCardArt('#dc2626', '#3f1111', '🪓', '#fca5a5', 'fire'),
+        art: makeCardArt('#dc2626', '#3f1111', '🪓', '#fca5a5', 'fire', 'fiery_war_axe'),
         desc: '装备一把 3/2 的战斧，英雄可亲自攻击。',
         collectible: true
       },
       arcane_intellect: {
         id: 'arcane_intellect', name: '奥术智慧', type: 'spell', cost: 3, rarity: 'common',
         drawCards: 2,
-        art: makeCardArt('#4f46e5', '#1e1b4b', '📘', '#c7d2fe', 'arcane'),
+        art: makeCardArt('#4f46e5', '#1e1b4b', '📘', '#c7d2fe', 'arcane', 'arcane_intellect'),
         desc: '抽两张牌。',
         collectible: true
       },
       harvest_golem: {
         id: 'harvest_golem', name: '麦田傀儡', type: 'minion', cost: 3, atk: 2, hp: 3, rarity: 'common',
         deathrattle: 'summonDamagedGolem',
-        art: makeCardArt('#d97706', '#3f2e12', '⚙️', '#fef08a', 'mech'),
+        art: makeCardArt('#d97706', '#3f2e12', '⚙️', '#fef08a', 'mech', 'harvest_golem'),
         desc: '亡语：召唤一个 2/1 的损坏的傀儡。',
         collectible: true
       },
       shattered_sun: {
         id: 'shattered_sun', name: '破碎残阳祭司', type: 'minion', cost: 3, atk: 3, hp: 2, rarity: 'common',
         battlecryTarget: 'friendlyMinion', battlecryBuff: [1, 1],
-        art: makeCardArt('#eab308', '#451a03', '☀️', '#fef9c3', 'holy'),
+        art: makeCardArt('#eab308', '#451a03', '☀️', '#fef9c3', 'holy', 'shattered_sun'),
         desc: '战吼：使一个友方随从获得 +1/+1。',
         collectible: true
       },
       wolfrider: {
         id: 'wolfrider', name: '狼骑兵', type: 'minion', cost: 3, atk: 3, hp: 1, rarity: 'common',
         keywords: ['charge'],
-        art: makeCardArt('#65a30d', '#1a2e05', '🐺', '#d9f99d', 'beast'),
+        art: makeCardArt('#65a30d', '#1a2e05', '🐺', '#d9f99d', 'beast', 'wolfrider'),
         desc: '冲锋。',
         collectible: true
       },
       astral_mystic: {
         id: 'astral_mystic', name: '星界秘术师', type: 'minion', cost: 4, atk: 3, hp: 3, rarity: 'epic',
         discoverPool: 'legendary',
-        art: makeCardArt('#7c3aed', '#1e1b4b', '🌌', '#ddd6fe', 'arcane'),
+        art: makeCardArt('#7c3aed', '#1e1b4b', '🌌', '#ddd6fe', 'arcane', 'astral_mystic'),
         desc: '战吼：发现一张传说或史诗品质的强力卡牌！',
         collectible: true
       },
       fireball: {
         id: 'fireball', name: '火球术', type: 'spell', cost: 4, rarity: 'rare',
         targetType: 'any', baseDmg: 6,
-        art: makeCardArt('#ea580c', '#431407', '🔥', '#fed7aa', 'fire'),
+        art: makeCardArt('#ea580c', '#431407', '🔥', '#fed7aa', 'fire', 'fireball'),
         desc: '对一个目标造成 $6$ 点伤害。',
         collectible: true
       },
       polymorph: {
         id: 'polymorph', name: '变形术', type: 'spell', cost: 4, rarity: 'rare',
         targetType: 'anyMinion', morphSheep: true,
-        art: makeCardArt('#ec4899', '#500724', '🐑', '#fbcfe8', 'arcane'),
+        art: makeCardArt('#ec4899', '#500724', '🐑', '#fbcfe8', 'arcane', 'polymorph'),
         desc: '使一个随从变形成为 1/1 的绵羊。',
         collectible: true
       },
       senjin_shieldmasta: {
         id: 'senjin_shieldmasta', name: '森金持盾卫士', type: 'minion', cost: 4, atk: 3, hp: 5, rarity: 'common',
         keywords: ['taunt'],
-        art: makeCardArt('#0d9488', '#042f2e', '🗿', '#99f6e4', 'beast'),
+        art: makeCardArt('#0d9488', '#042f2e', '🗿', '#99f6e4', 'beast', 'senjin_shieldmasta'),
         desc: '嘲讽。',
         collectible: true
       },
       truesilver_champion: {
         id: 'truesilver_champion', name: '真银圣剑', type: 'weapon', cost: 4, atk: 4, durability: 2, icon: '🗡️', healOnAtk: 2, rarity: 'rare',
-        art: makeCardArt('#3b82f6', '#1e293b', '🗡️', '#dbeafe', 'holy'),
+        art: makeCardArt('#3b82f6', '#1e293b', '🗡️', '#dbeafe', 'holy', 'truesilver_champion'),
         desc: '每当你的英雄攻击时，为其恢复 2 点生命值。',
         collectible: true
       },
       spellbreaker: {
         id: 'spellbreaker', name: '破法者', type: 'minion', cost: 4, atk: 4, hp: 3, rarity: 'rare',
         battlecryTarget: 'anyMinion', battlecrySilence: true,
-        art: makeCardArt('#e11d48', '#4c0519', '🔇', '#fecdd3', 'arcane'),
+        art: makeCardArt('#e11d48', '#4c0519', '🔇', '#fecdd3', 'arcane', 'spellbreaker'),
         desc: '战吼：沉默一个随从，消除其所有效果。',
         collectible: true
       },
       holy_nova: {
         id: 'holy_nova', name: '神圣新星', type: 'spell', cost: 4, rarity: 'common',
         baseDmg: 2, holyNova: true,
-        art: makeCardArt('#facc15', '#713f12', '🌟', '#fef9c3', 'holy'),
+        art: makeCardArt('#facc15', '#713f12', '🌟', '#fef9c3', 'holy', 'holy_nova'),
         desc: '对所有敌人造成 $2$ 点伤害，为所有友方恢复 2 点生命。',
         collectible: true
       },
       doomhammer: {
         id: 'doomhammer', name: '雷霆战锤', type: 'weapon', cost: 5, atk: 2, durability: 6, icon: '🔨', windfury: true, rarity: 'epic',
-        art: makeCardArt('#0284c7', '#172554', '🔨', '#bae6fd', 'frost'),
+        art: makeCardArt('#0284c7', '#172554', '🔨', '#bae6fd', 'frost', 'doomhammer'),
         desc: '风怒（英雄每回合可挥舞战锤攻击两次！）。',
         collectible: true
       },
       zilliax: {
         id: 'zilliax', name: '奇利亚斯', type: 'minion', cost: 5, atk: 3, hp: 2, rarity: 'legendary',
         keywords: ['divineShield', 'taunt', 'lifesteal', 'rush'],
-        art: makeCardArt('#f59e0b', '#3b0764', '💠', '#fef08a', 'mech'),
+        art: makeCardArt('#f59e0b', '#3b0764', '💠', '#fef08a', 'mech', 'zilliax'),
         desc: '圣盾，嘲讽，吸血，突袭（完美团结精准模块）。',
         collectible: true
       },
       azure_drake: {
         id: 'azure_drake', name: '碧蓝幼龙', type: 'minion', cost: 5, atk: 4, hp: 4, rarity: 'rare',
         spellPower: 1, battlecryDraw: 1,
-        art: makeCardArt('#2563eb', '#0f172a', '🐲', '#bfdbfe', 'arcane'),
+        art: makeCardArt('#2563eb', '#0f172a', '🐲', '#bfdbfe', 'arcane', 'azure_drake'),
         desc: '法术伤害 +1。战吼：抽一张牌。',
         collectible: true
       },
       sludge_belcher: {
         id: 'sludge_belcher', name: '淤泥喷射者', type: 'minion', cost: 5, atk: 3, hp: 5, rarity: 'rare',
         keywords: ['taunt'], deathrattle: 'summonSlime',
-        art: makeCardArt('#4d7c0f', '#14532d', '🧪', '#bef264', 'shadow'),
+        art: makeCardArt('#4d7c0f', '#14532d', '🧪', '#bef264', 'shadow', 'sludge_belcher'),
         desc: '嘲讽。亡语：召唤一个 1/2 并具有嘲讽的泥浆怪。',
         collectible: true
       },
       argent_commander: {
         id: 'argent_commander', name: '银色指挥官', type: 'minion', cost: 6, atk: 4, hp: 2, rarity: 'rare',
         keywords: ['charge', 'divineShield'],
-        art: makeCardArt('#f59e0b', '#78350f', '🏇', '#fef3c7', 'holy'),
+        art: makeCardArt('#f59e0b', '#78350f', '🏇', '#fef3c7', 'holy', 'argent_commander'),
         desc: '冲锋，圣盾。',
         collectible: true
       },
       siphon_soul: {
         id: 'siphon_soul', name: '暗影虹吸', type: 'spell', cost: 6, rarity: 'rare',
         targetType: 'anyMinion', destroyMinionHeal: 3,
-        art: makeCardArt('#7e22ce', '#2e1065', '🩸', '#f3e8ff', 'shadow'),
+        art: makeCardArt('#7e22ce', '#2e1065', '🩸', '#f3e8ff', 'shadow', 'siphon_soul'),
         desc: '消灭一个随从，为你的英雄恢复 3 点生命值。',
         collectible: true
       },
       flamestrike: {
         id: 'flamestrike', name: '烈焰风暴', type: 'spell', cost: 7, rarity: 'epic',
         baseDmg: 4, aoeEnemyMinions: true,
-        art: makeCardArt('#dc2626', '#450a0a', '🌋', '#fed7aa', 'fire'),
+        art: makeCardArt('#dc2626', '#450a0a', '🌋', '#fed7aa', 'fire', 'flamestrike'),
         desc: '对所有敌方随从造成 $4$ 点伤害。',
         collectible: true
       },
       dr_boom: {
         id: 'dr_boom', name: '砰砰博士', type: 'minion', cost: 7, atk: 7, hp: 7, rarity: 'legendary',
         battlecryBoomBots: true,
-        art: makeCardArt('#ea580c', '#1c1917', '🤖', '#fdba74', 'mech'),
+        art: makeCardArt('#ea580c', '#1c1917', '🤖', '#fdba74', 'mech', 'dr_boom'),
         desc: '战吼：召唤两个 1/1 的砰砰机器人（亡语随机炸 1-4 血）。',
         collectible: true
       },
       lich_king: {
         id: 'lich_king', name: '巫妖王阿尔萨斯', type: 'minion', cost: 8, atk: 8, hp: 8, rarity: 'legendary',
         keywords: ['taunt'], endTurnDKCard: true,
-        art: makeCardArt('#0284c7', '#082f49', '👑', '#bae6fd', 'frost'),
+        art: makeCardArt('#0284c7', '#082f49', '👑', '#bae6fd', 'frost', 'lich_king'),
         desc: '嘲讽。回合结束时，随机将一张超模【死亡骑士牌】置入你的手牌！',
         collectible: true
       },
       ragnaros: {
         id: 'ragnaros', name: '炎魔之王拉格纳萨', type: 'minion', cost: 8, atk: 8, hp: 8, rarity: 'legendary',
         cantAttack: true, endTurnSnipe: 8,
-        art: makeCardArt('#ef4444', '#450a0a', '☄️', '#fde047', 'fire'),
+        art: makeCardArt('#ef4444', '#450a0a', '☄️', '#fde047', 'fire', 'ragnaros'),
         desc: '无法攻击。回合结束时，随机对一个敌人造成 8 点伤害！',
         collectible: true
       },
@@ -741,20 +866,20 @@
       dk_death_coil: {
         id: 'dk_death_coil', name: '凋零缠绕', type: 'spell', cost: 1, rarity: 'legendary',
         targetType: 'any', baseDmg: 4, drawCards: 1,
-        art: makeCardArt('#10b981', '#022c22', '💀', '#a7f3d0', 'shadow'),
+        art: makeCardArt('#10b981', '#022c22', '💀', '#a7f3d0', 'shadow', 'dk_death_coil'),
         desc: '死骑牌：对一个目标造成 $4$ 点伤害，并抽一张牌。',
         collectible: false
       },
       dk_army_buff: {
         id: 'dk_army_buff', name: '反魔法护罩', type: 'spell', cost: 2, rarity: 'legendary',
         buffAllFriendly: [2, 2],
-        art: makeCardArt('#06b6d4', '#083344', '🛡️', '#cffafe', 'frost'),
+        art: makeCardArt('#06b6d4', '#083344', '🛡️', '#cffafe', 'frost', 'dk_army_buff'),
         desc: '死骑牌：使你的所有随从获得 +2/+2 与圣盾！',
         collectible: false
       },
       dk_frostmourne: {
         id: 'dk_frostmourne', name: '霜之哀伤', type: 'weapon', cost: 3, atk: 5, durability: 2, icon: '❄️', healOnAtk: 3, rarity: 'legendary',
-        art: makeCardArt('#38bdf8', '#0f172a', '⚔️', '#e0f2fe', 'frost'),
+        art: makeCardArt('#38bdf8', '#0f172a', '⚔️', '#e0f2fe', 'frost', 'dk_frostmourne'),
         desc: '死骑神剑：5/2 武器，每次挥剑攻击恢复 3 点生命值。',
         collectible: false
       },
@@ -762,29 +887,29 @@
       // 战场召唤衍生物
       silver_recruit: {
         id: 'silver_recruit', name: '白银新兵', type: 'minion', cost: 1, atk: 1, hp: 1, rarity: 'common',
-        art: makeCardArt('#eab308', '#422006', '⚔️', '#fef9c3', 'holy'),
+        art: makeCardArt('#eab308', '#422006', '⚔️', '#fef9c3', 'holy', 'silver_recruit'),
         desc: '白银之手新兵。', collectible: false
       },
       damaged_golem: {
         id: 'damaged_golem', name: '损坏的傀儡', type: 'minion', cost: 1, atk: 2, hp: 1, rarity: 'common',
-        art: makeCardArt('#a16207', '#292524', '🔩', '#fde047', 'mech'),
+        art: makeCardArt('#a16207', '#292524', '🔩', '#fde047', 'mech', 'damaged_golem'),
         desc: '零件散落的傀儡。', collectible: false
       },
       slime_taunt: {
         id: 'slime_taunt', name: '剧毒泥浆怪', type: 'minion', cost: 1, atk: 1, hp: 2, rarity: 'common',
         keywords: ['taunt'],
-        art: makeCardArt('#3f6212', '#14532d', '🟢', '#bef264', 'shadow'),
+        art: makeCardArt('#3f6212', '#14532d', '🟢', '#bef264', 'shadow', 'slime_taunt'),
         desc: '嘲讽。', collectible: false
       },
       sheep_token: {
         id: 'sheep_token', name: '绵羊', type: 'minion', cost: 1, atk: 1, hp: 1, rarity: 'common',
-        art: makeCardArt('#f8fafc', '#475569', '🐑', '#ffffff', 'beast'),
+        art: makeCardArt('#f8fafc', '#475569', '🐑', '#ffffff', 'beast', 'sheep_token'),
         desc: '咩～', collectible: false
       },
       boom_bot: {
         id: 'boom_bot', name: '砰砰机器人', type: 'minion', cost: 1, atk: 1, hp: 1, rarity: 'common',
         deathrattle: 'boomBotBlast',
-        art: makeCardArt('#ea580c', '#292524', '🧨', '#fed7aa', 'mech'),
+        art: makeCardArt('#ea580c', '#292524', '🧨', '#fed7aa', 'mech', 'boom_bot'),
         desc: '亡语：随机对一个敌人造成 1-4 点伤害。', collectible: false
       }
     };
@@ -949,7 +1074,11 @@
         tip_deck_remove: '点击移除 1 张', tip_enemy_hp: '敌方英雄技能：熔岩龙息（2费：造成1点伤害并获得1点护甲）', tip_hp_cost: '（当前消耗 {n} 费）',
         tip_secret_own: '已挂载奥秘：【{name}】', tip_secret_enemy: '敌方奥秘：触发特定条件时揭晓！', tip_windfury: ' · 风怒',
         tip_weapon_empty: '武器栏：打出武器牌后英雄可亲自发起攻击', board_empty_friendly: '— 我方战线（最多 7 名随从）—', board_empty_enemy: '— 敌方战线 —',
-        your_hero: '你的英雄', card_inspect: '查看完整说明', tap_to_close: '点击空白处或按 Esc 关闭'
+        your_hero: '你的英雄', card_inspect: '查看完整说明', tap_to_close: '点击空白处或按 Esc 关闭',
+        audio_title: '🔊 音效与氛围', audio_bgm: '酒馆配乐', audio_sfx: '战斗音效', audio_hearth: '壁炉柴火氛围',
+        audio_mute: '全部静音', audio_unmute: '取消静音',
+        turn_banner_player: '你的回合', turn_banner_enemy: '{boss} 的回合', turn_banner_sub: '第 {n} 回合 · 运筹帷幄',
+        ai_reveal_label: '对手打出'
       },
       en: {
         you: 'You', lang_btn: '中文', lang_title: 'Switch to 中文',
@@ -1030,7 +1159,11 @@
         tip_deck_remove: 'Click to remove 1 copy', tip_enemy_hp: 'Enemy Hero Power: Molten Dragon Breath (2 mana: deal 1 damage and gain 1 Armor)', tip_hp_cost: ' (Current cost: {n} mana)',
         tip_secret_own: 'Active Secret: 【{name}】', tip_secret_enemy: 'Enemy Secret: reveals when its condition is met!', tip_windfury: ' · Windfury',
         tip_weapon_empty: 'Weapon slot: play a weapon card and your hero can attack directly', board_empty_friendly: '— Your board (max 7 minions) —', board_empty_enemy: '— Enemy board —',
-        your_hero: 'Your hero', card_inspect: 'Inspect full text', tap_to_close: 'Tap outside or press Esc to close'
+        your_hero: 'Your hero', card_inspect: 'Inspect full text', tap_to_close: 'Tap outside or press Esc to close',
+        audio_title: '🔊 Sound & Ambiance', audio_bgm: 'Tavern Music', audio_sfx: 'Sound Effects', audio_hearth: 'Hearth Crackle',
+        audio_mute: 'Mute All', audio_unmute: 'Unmute',
+        turn_banner_player: 'Your Turn', turn_banner_enemy: "{boss}'s Turn", turn_banner_sub: 'Turn {n} · Make your move',
+        ai_reveal_label: 'Opponent Played'
       }
     };
     function t(key, vars) {
@@ -1233,11 +1366,45 @@
       return t('rarity_common_s');
     }
 
+    function syncAudioPopoverUI() {
+      const api = typeof window !== 'undefined' ? window.TavernAudio : null;
+      const s = (api && typeof api.getSettings === 'function')
+        ? api.getSettings()
+        : { bgmVol: 0.35, sfxVol: 0.75, hearth: true, muted: false };
+      const bgmPct = Math.round(Math.max(0, Math.min(1, Number(s.bgmVol) || 0)) * 100);
+      const sfxPct = Math.round(Math.max(0, Math.min(1, Number(s.sfxVol) || 0)) * 100);
+
+      const bgmSlider = document.getElementById('audio-bgm-slider');
+      const bgmVal = document.getElementById('audio-bgm-val');
+      if (bgmSlider) bgmSlider.value = String(bgmPct);
+      if (bgmVal) bgmVal.textContent = `${bgmPct}%`;
+
+      const sfxSlider = document.getElementById('audio-sfx-slider');
+      const sfxVal = document.getElementById('audio-sfx-val');
+      if (sfxSlider) sfxSlider.value = String(sfxPct);
+      if (sfxVal) sfxVal.textContent = `${sfxPct}%`;
+
+      const hearthBtn = document.getElementById('audio-hearth-toggle');
+      if (hearthBtn) hearthBtn.setAttribute('aria-checked', s.hearth ? 'true' : 'false');
+
+      const muteIcon = document.getElementById('audio-mute-icon');
+      const muteLabel = document.getElementById('audio-mute-label');
+      if (muteIcon) muteIcon.textContent = s.muted ? '🔊' : '🔇';
+      if (muteLabel) muteLabel.textContent = s.muted ? t('audio_unmute') : t('audio_mute');
+
+      const icon = s.muted ? '🔇' : '🔊';
+      const headerBtn = document.getElementById('btn-sound-toggle');
+      if (headerBtn) headerBtn.textContent = icon;
+      const menuIcon = document.getElementById('menu-sound-icon');
+      if (menuIcon) menuIcon.textContent = icon;
+    }
+
     function setLanguage(lang) {
       currentLang = (lang === 'en') ? 'en' : 'zh';
       try { localStorage.setItem('hs_tavern_lang', currentLang); } catch (e) {}
       applyCardLanguage(currentLang);
       applyUILanguage();
+      syncAudioPopoverUI();
       if (window.TutorialGuide && typeof window.TutorialGuide.setLanguage === 'function') {
         window.TutorialGuide.setLanguage(currentLang);
       }
@@ -1507,16 +1674,38 @@
       });
     }
 
+    function getCardRarityClass(tpl) {
+      if (!tpl) return 'card-rarity-common';
+      if (tpl.rarity === 'legendary') return 'card-rarity-legendary';
+      if (tpl.rarity === 'epic') return 'card-rarity-epic';
+      if (tpl.rarity === 'rare') return 'card-rarity-rare';
+      return 'card-rarity-common';
+    }
+
+    function getCardArtWindowClass(tpl) {
+      if (!tpl) return 'card-art-spell';
+      if (tpl.type === 'minion') return 'card-art-minion';
+      if (tpl.type === 'weapon') return 'card-art-weapon';
+      return 'card-art-spell';
+    }
+
+    function getDragonCrestHtml(tpl, compact = false) {
+      if (!tpl || tpl.rarity !== 'legendary') return '';
+      const label = compact ? t('hand_legendary') : t('rarity_legendary_s');
+      return `<div class="card-dragon-crest${compact ? ' card-dragon-crest-compact' : ''}">🐉 ${label}</div>`;
+    }
+
     function buildCardDetailMarkup(tpl, currentCost = null, sp = 0, curAtk = null, curHp = null) {
       const costVal = currentCost !== null ? currentCost : tpl.cost;
       const rarityName = tpl.rarity === 'legendary' ? t('rarity_legendary') : tpl.rarity === 'epic' ? t('rarity_epic') : tpl.rarity === 'rare' ? t('rarity_rare') : t('rarity_common');
       return `
-        <div class="hs-card-frame rounded-2xl border-2 ${tpl.rarity === 'legendary' ? 'border-amber-400' : tpl.rarity === 'epic' ? 'border-purple-400' : tpl.rarity === 'rare' ? 'border-sky-400' : 'border-stone-400'} p-3 shadow-2xl">
+        <div class="hs-card-frame ${getCardRarityClass(tpl)} relative rounded-2xl border-2 p-3 shadow-2xl">
+          ${getDragonCrestHtml(tpl, false)}
           <div class="flex items-center justify-between mb-1.5">
             <span class="w-8 h-8 rounded-full mana-crystal-orb border-2 border-sky-100 text-white font-black text-base flex items-center justify-center">${costVal}</span>
             <span class="text-xs font-bold text-amber-200">${rarityName}</span>
           </div>
-          <div class="h-28 rounded-xl overflow-hidden border border-amber-700/70 shadow-inner">${tpl.art}</div>
+          <div class="h-28 ${getCardArtWindowClass(tpl)} shadow-inner">${tpl.art}</div>
           <div class="hs-ribbon py-1 px-2 rounded my-2 text-center font-fantasy font-black text-amber-100 text-sm">${tpl.name}</div>
           <div class="hs-parchment rounded-lg p-3 text-xs sm:text-sm font-semibold text-center leading-relaxed min-h-[72px] flex items-center justify-center">
             <div>${formatCardDesc(tpl, sp, true)}</div>
@@ -1642,8 +1831,41 @@
       return side.board.reduce((sum, m) => sum + (m.silenced ? 0 : (m.spellPower || 0)), 0);
     }
 
+    const KW_CLASS_MAP = {
+      'taunt': 'kw-taunt',
+      '嘲讽': 'kw-taunt',
+      'divine shield': 'kw-shield',
+      '圣盾': 'kw-shield',
+      'lifesteal': 'kw-lifesteal',
+      '吸血': 'kw-lifesteal',
+      'rush': 'kw-rush',
+      '突袭': 'kw-rush',
+      'charge': 'kw-rush',
+      '冲锋': 'kw-rush',
+      'poisonous': 'kw-poison',
+      '剧毒': 'kw-poison',
+      'battlecry': 'kw-keyword',
+      '战吼': 'kw-keyword',
+      'deathrattle': 'kw-keyword',
+      '亡语': 'kw-keyword',
+      'windfury': 'kw-keyword',
+      '风怒': 'kw-keyword',
+      'discover': 'kw-keyword',
+      '发现': 'kw-keyword',
+      'secret': 'kw-keyword',
+      '奥秘': 'kw-keyword',
+      'freeze': 'kw-keyword',
+      '冻结': 'kw-keyword',
+      'silence': 'kw-keyword',
+      '沉默': 'kw-keyword',
+      'spell damage': 'kw-keyword',
+      '法术伤害': 'kw-keyword'
+    };
+
+    const KW_REGEX = /<[^>]+>|(\b(?:Divine Shield|Spell Damage|Battlecry|Deathrattle|Lifesteal|Poisonous|Windfury|Silence|Secret|Freeze|Charge|Taunt|Rush|Discover)\b|圣盾|法术伤害|战吼|亡语|吸血|剧毒|风怒|沉默|奥秘|冻结|冲锋|嘲讽|突袭|发现)/gi;
+
     function formatCardDesc(tpl, sp, darkText = false) {
-      return tpl.desc.replace(/\$(\d+)\$/g, (_, baseStr) => {
+      const substituted = tpl.desc.replace(/\$(\d+)\$/g, (_, baseStr) => {
         const base = parseInt(baseStr, 10);
         const total = base + sp;
         if (sp > 0) {
@@ -1651,6 +1873,113 @@
         }
         return `${base}`;
       });
+      return substituted.replace(KW_REGEX, (match, kw) => {
+        if (!kw) return match;
+        const cls = KW_CLASS_MAP[kw.toLowerCase()] || KW_CLASS_MAP[kw];
+        return cls ? `<span class="${cls}">${kw}</span>` : match;
+      });
+    }
+
+    const justSummonedUids = new Set();
+    function markJustSummoned(uid) {
+      if (!uid) return;
+      justSummonedUids.add(uid);
+      setTimeout(() => {
+        justSummonedUids.delete(uid);
+      }, 450);
+    }
+
+    let turnBannerTimer = null;
+    let aiRevealTimer = null;
+
+    function hideCombatOverlays() {
+      if (turnBannerTimer) {
+        clearTimeout(turnBannerTimer);
+        turnBannerTimer = null;
+      }
+      if (aiRevealTimer) {
+        clearTimeout(aiRevealTimer);
+        aiRevealTimer = null;
+      }
+      const banner = document.getElementById('turn-banner');
+      if (banner) banner.classList.add('hidden');
+      const reveal = document.getElementById('ai-card-reveal');
+      if (reveal) reveal.classList.add('hidden');
+    }
+
+    function showTurnBanner(isPlayer) {
+      const banner = document.getElementById('turn-banner');
+      const box = document.getElementById('turn-banner-box');
+      const title = document.getElementById('turn-banner-title');
+      const sub = document.getElementById('turn-banner-sub');
+      if (!banner || !box || !title || !sub) return;
+      if (turnBannerTimer) {
+        clearTimeout(turnBannerTimer);
+        turnBannerTimer = null;
+      }
+      SoundFX.turnBanner(isPlayer);
+      box.className = `turn-banner-box px-6 sm:px-10 py-2.5 sm:py-3.5 rounded-2xl border-2 text-center shadow-2xl${isPlayer ? '' : ' turn-banner-enemy'}`;
+      title.textContent = isPlayer ? t('turn_banner_player') : t('turn_banner_enemy', { boss: getEnemyBossName() });
+      sub.textContent = isPlayer ? t('turn_banner_sub', { n: Game.turnNumber }) : t('tip_enemy', { boss: getEnemyBossName() });
+      banner.classList.remove('hidden');
+      box.classList.remove('turn-banner-enter');
+      void box.offsetWidth;
+      box.classList.add('turn-banner-enter');
+      turnBannerTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        turnBannerTimer = null;
+      }, 1250);
+    }
+
+    function showAiCardReveal(tpl, cost) {
+      const wrap = document.getElementById('ai-card-reveal');
+      const cardEl = document.getElementById('ai-reveal-card');
+      const labelEl = document.getElementById('ai-reveal-label');
+      if (!wrap || !cardEl || !tpl) return;
+      if (aiRevealTimer) {
+        clearTimeout(aiRevealTimer);
+        aiRevealTimer = null;
+      }
+      SoundFX.aiReveal();
+      if (labelEl) labelEl.textContent = t('ai_reveal_label');
+      cardEl.innerHTML = buildCardDetailMarkup(tpl, cost, Game.enemy ? getSpellPower(Game.enemy) : 0);
+      wrap.classList.remove('hidden');
+      wrap.classList.remove('ai-reveal-show');
+      void wrap.offsetWidth;
+      wrap.classList.add('ai-reveal-show');
+      aiRevealTimer = setTimeout(() => {
+        wrap.classList.add('hidden');
+        aiRevealTimer = null;
+      }, 1150);
+    }
+
+    function syncBoardThemeAndMusic() {
+      const theme = Game.difficulty === 'heroic'
+        ? 'heroic'
+        : Game.difficulty === 'dungeon'
+          ? `dungeon-${Math.min(2, Math.max(0, Game.dungeonStage || 0))}`
+          : 'standard';
+      if (document.body) document.body.dataset.boardTheme = theme;
+
+      if (!Game.player || !Game.enemy) return;
+      const deckEl = document.getElementById('deckbuilder-modal');
+      const codexEl = document.getElementById('codex-modal');
+      const deckOpen = Boolean(deckEl && !deckEl.classList.contains('hidden'));
+      const codexOpen = Boolean(codexEl && !codexEl.classList.contains('hidden'));
+
+      let mood = 'battle';
+      if (deckOpen || codexOpen || Game.phase === 'mulligan' || Game.phase === 'gameover') {
+        mood = 'calm';
+      } else if (Game.player.hp <= 10 || Game.enemy.hp <= 10) {
+        mood = 'danger';
+      } else if (Game.difficulty === 'heroic' || Game.difficulty === 'dungeon') {
+        mood = 'boss';
+      }
+
+      const api = typeof window !== 'undefined' ? window.TavernAudio : null;
+      if (api && typeof api.setMood === 'function') {
+        api.setMood(mood);
+      }
     }
 
     function getEnemyBossName() {
@@ -1723,14 +2052,14 @@
         const gained = side.hp - before;
         const tid = side.isPlayer ? 'player-hero' : 'enemy-hero';
         const pos = getEntityCenter(tid);
-        FXEngine.spawnBurst(pos.x, pos.y, '#4ade80', 14, 4);
+        FXEngine.spawnElementBurst(pos.x, pos.y, 'heal');
         if (gained > 0) spawnFloatingText(tid, `+${gained}`, 'bg-emerald-600 text-white border-emerald-200');
       } else {
         const before = targetObj.hp;
         targetObj.hp = Math.min(targetObj.maxHp, targetObj.hp + amount);
         const gained = targetObj.hp - before;
         const pos = getEntityCenter(targetObj.uid);
-        FXEngine.spawnBurst(pos.x, pos.y, '#4ade80', 14, 4);
+        FXEngine.spawnElementBurst(pos.x, pos.y, 'heal');
         if (gained > 0) spawnFloatingText(targetObj.uid, `+${gained}`, 'bg-emerald-600 text-white border-emerald-200');
       }
     }
@@ -1741,7 +2070,7 @@
       if (minion.divineShield) {
         minion.divineShield = false;
         SoundFX.shieldBreak();
-        FXEngine.spawnBurst(pos.x, pos.y, '#fde047', 20, 5.5);
+        FXEngine.spawnElementBurst(pos.x, pos.y, 'shield');
         spawnFloatingText(minion.uid, '圣盾抵消', 'bg-yellow-500 text-stone-950 border-yellow-100');
         addLog(logT('divineShield', { name: minion.name }), 'info', '✨');
         return 0;
@@ -1761,6 +2090,8 @@
       // 剧毒一击必杀
       if (opts.poisonous && minion.hp > 0) {
         minion.hp = 0;
+        SoundFX.poisonTrigger();
+        FXEngine.spawnElementBurst(pos.x, pos.y, 'poison');
         spawnFloatingText(minion.uid, '☠️ 剧毒必杀!', 'bg-lime-600 text-stone-950 border-lime-200');
         addLog(logT('poisonous', { name: minion.name }), 'event', '☠️');
       }
@@ -1817,6 +2148,7 @@
       copy.hp = summonedMinion.hp;
       copy.maxHp = summonedMinion.maxHp;
       oppSide.board.push(copy);
+      markJustSummoned(copy.uid);
       showSpeechToast(t('toast_mirror', { name: summonedMinion.name }));
       addLog(logT('secret_copy', { name: summonedMinion.name }), 'event', '🪞');
     }
@@ -1833,6 +2165,7 @@
         Game.minionsDestroyed += deadEnemy.length;
 
         const allDead = [...deadPlayer, ...deadEnemy];
+        if (allDead.length > 0) SoundFX.minionDeath();
         for (const m of allDead) {
           addLog(logT('minion_died', { name: m.name }), 'info', '💀');
           if (!m.silenced && m.deathrattle) {
@@ -1852,12 +2185,16 @@
         drawCard(ownerSide);
       } else if (minion.deathrattle === 'summonDamagedGolem') {
         if (ownerSide.board.length < 7) {
-          ownerSide.board.push(createMinionInstance('damaged_golem', minion.owner));
+          const g = createMinionInstance('damaged_golem', minion.owner);
+          ownerSide.board.push(g);
+          markJustSummoned(g.uid);
           addLog(logT('dr_golem'), 'event', '⚙️');
         }
       } else if (minion.deathrattle === 'summonSlime') {
         if (ownerSide.board.length < 7) {
-          ownerSide.board.push(createMinionInstance('slime_taunt', minion.owner));
+          const sl = createMinionInstance('slime_taunt', minion.owner);
+          ownerSide.board.push(sl);
+          markJustSummoned(sl.uid);
           addLog(logT('dr_slime'), 'event', '🧪');
         }
       } else if (minion.deathrattle === 'aoeAllMinions2') {
@@ -1928,13 +2265,14 @@
           const finalCost = Math.max(0, tpl.cost - state.costDiscount);
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'hs-card-frame card-grid-shell card-grid-discover rounded-2xl border border-amber-500/60 hover:border-amber-300 p-3 text-left transition hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(250,204,21,0.45)]';
+          btn.className = `hs-card-frame ${getCardRarityClass(tpl)} card-grid-shell card-grid-discover relative rounded-2xl border-2 hover:border-amber-300 p-3 text-left transition hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(250,204,21,0.45)]`;
           btn.innerHTML = `
+            ${getDragonCrestHtml(tpl, false)}
             <div class="w-full flex items-center justify-between">
               <span class="w-7 h-7 rounded-full mana-crystal-orb border-2 border-white text-white font-black text-sm flex items-center justify-center">${finalCost}</span>
               <span class="text-xs font-bold text-amber-200">${getRarityShortLabel(tpl)} · ${getCardTypeLabel(tpl)}</span>
             </div>
-            <div class="w-full h-full rounded-xl overflow-hidden border border-amber-700/70">${tpl.art}</div>
+            <div class="w-full h-full ${getCardArtWindowClass(tpl)}">${tpl.art}</div>
             <div class="w-full hs-ribbon px-2 rounded flex items-center justify-center font-fantasy font-black text-amber-100 text-sm truncate">${tpl.name}</div>
             <div class="w-full hs-parchment card-desc-box rounded-lg px-2.5 py-2 text-xs font-semibold leading-snug">
               <div>${formatCardDesc(tpl, getSpellPower(Game.player), true)}</div>
@@ -2065,6 +2403,7 @@
 
       clearPendingSelection();
       hideCardZoom();
+      hideCombatOverlays();
 
       // 地下城闯关连战推进逻辑
       if (eDead && !pDead && Game.difficulty === 'dungeon' && Game.dungeonStage < DUNGEON_BOSSES.length - 1) {
@@ -2327,7 +2666,7 @@
 
       // 装备武器
       if (tpl.type === 'weapon') {
-        SoundFX.summon(tpl.rarity === 'legendary');
+        SoundFX.weaponEquip();
         side.weapon = {
           name: tpl.name,
           atk: tpl.atk,
@@ -2346,12 +2685,14 @@
         SoundFX.summon(tpl.rarity === 'legendary');
         const minion = createMinionInstance(tpl.id, side.isPlayer ? 'player' : 'enemy');
         side.board.push(minion);
+        markJustSummoned(minion.uid);
         addLog(logT('summon', { who, name: tpl.name, atk: minion.atk, hp: minion.hp }), tone, '🛡️');
         renderAll();
 
         const spawnPos = getEntityCenter(minion.uid);
+        FXEngine.spawnShockwave(spawnPos.x, spawnPos.y, tpl.rarity === 'legendary' ? '#fbbf24' : '#d6b87c', 58);
         if (tpl.rarity === 'legendary') {
-          FXEngine.spawnBurst(spawnPos.x, spawnPos.y, '#f59e0b', 36, 7);
+          FXEngine.spawnLegendaryEntrance(spawnPos.x, spawnPos.y);
         }
 
         if (tpl.battlecryDraw) {
@@ -2360,7 +2701,9 @@
         if (tpl.battlecryBoomBots) {
           for (let b = 0; b < 2; b++) {
             if (side.board.length < 7) {
-              side.board.push(createMinionInstance('boom_bot', side.isPlayer ? 'player' : 'enemy'));
+              const bot = createMinionInstance('boom_bot', side.isPlayer ? 'player' : 'enemy');
+              side.board.push(bot);
+              markJustSummoned(bot.uid);
             }
           }
           addLog(logT('dr_boom_summon'), 'event', '🤖');
@@ -2500,7 +2843,10 @@
             const oldName = b[mIdx].name;
             const sheep = createMinionInstance('sheep_token', desc.side.isPlayer ? 'player' : 'enemy');
             b[mIdx] = sheep;
+            markJustSummoned(sheep.uid);
             renderAll();
+            const sheepPos = getEntityCenter(sheep.uid);
+            FXEngine.spawnElementBurst(sheepPos.x, sheepPos.y, 'frost');
             spawnFloatingText(sheep.uid, '咩～ 1/1', 'bg-pink-600 text-white border-pink-200');
             addLog(logT('polymorph', { who, name: oldName }), tone, '🐑');
             return;
@@ -2528,6 +2874,11 @@
         const dmg = tpl.baseDmg + sp;
         SoundFX.spellFire();
         triggerBoardShake();
+        const boardRowEl = document.getElementById(oppSide.isPlayer ? 'player-board-row' : 'enemy-board-row');
+        if (boardRowEl) {
+          const r = boardRowEl.getBoundingClientRect();
+          FXEngine.spawnElementBurst(r.left + r.width / 2, r.top + r.height / 2, 'fire');
+        }
         addLog(logT('flamestrike', { who, name: tpl.name, dmg }), tone, '🌋');
         [...oppSide.board].forEach(m => dealDamageToMinion(m, dmg));
         resolveDeaths();
@@ -2547,6 +2898,7 @@
 
           addLog(logT('base_dmg', { who, label: desc.label, name: tpl.name, dmg, freeze: tpl.freezeTarget ? t('freeze_suffix') : '' }), tone, '🔥');
           FXEngine.shootProjectile(fromPos.x, fromPos.y, toPos.x, toPos.y, color, 250, () => {
+            FXEngine.spawnElementBurst(toPos.x, toPos.y, tpl.freezeTarget ? 'frost' : tpl.id === 'dk_death_coil' ? 'poison' : 'fire');
             applyDamageByDescriptor(desc, dmg, { sourceSide: side });
             if (tpl.freezeTarget) {
               if (desc.kind === 'minion') desc.minion.frozen = true;
@@ -2601,7 +2953,9 @@
       p.heroPowerUsesThisTurn += 1;
       if (cfg.id === 'paladin') {
         SoundFX.summon(false);
-        p.board.push(createMinionInstance('silver_recruit', 'player'));
+        const recruit = createMinionInstance('silver_recruit', 'player');
+        p.board.push(recruit);
+        markJustSummoned(recruit.uid);
         addLog(logT('hp_recruit'), 'player', '🛡️');
       } else if (cfg.id === 'hunter') {
         const fromPos = getEntityCenter('player-hero');
@@ -2925,6 +3279,7 @@
       drawCard(Game.player);
       addLog(logT('turn_player', { n: Game.turnNumber, mana: Game.player.mana }), 'player', '🌟');
       showSpeechToast(t('toast_turn', { n: Game.turnNumber }));
+      showTurnBanner(true);
       renderAll();
     }
 
@@ -2950,10 +3305,11 @@
       refreshSideForNewTurn(ai);
       drawCard(ai);
       addLog(logT('turn_enemy', { boss: bossName, mana: ai.mana }), 'enemy', '🐉');
+      showTurnBanner(false);
       renderAll();
       if (checkGameOver()) return;
 
-      const stepDelay = 620;
+      const stepDelay = 780;
 
       function aiStep() {
         if (Game.phase === 'gameover') return;
@@ -3003,6 +3359,7 @@
             }
           }
 
+          showAiCardReveal(tpl, chosen.cost);
           executePlayCard(ai, pl, chosen.uid, chosenTarget);
           if (!checkGameOver()) setTimeout(aiStep, stepDelay);
           return;
@@ -3135,6 +3492,8 @@
     function startCurrentBattle() {
       clearPendingSelection();
       hideCardZoom();
+      hideCombatOverlays();
+      justSummonedUids.clear();
       Game.turnNumber = 1;
       Game.cardsPlayedCount = 0;
       Game.dmgDealtToEnemyHero = 0;
@@ -3169,6 +3528,7 @@
       }
 
       renderMulliganModal();
+      syncBoardThemeAndMusic();
       renderAll();
     }
 
@@ -3184,14 +3544,15 @@
         const tpl = CARD_DB[card.cardId];
         const marked = Game.mulliganChoices.includes(idx);
         const cardEl = document.createElement('div');
-        cardEl.className = `hs-card-frame card-grid-shell card-grid-mulligan relative rounded-xl border-2 ${marked ? 'border-red-500/90 opacity-85' : 'border-amber-500/65 hover:border-amber-300'} p-2 cursor-pointer transition-transform hover:-translate-y-1 shadow-xl text-left`;
+        cardEl.className = `hs-card-frame ${marked ? 'mulligan-marked border-red-500/90 opacity-85' : `${getCardRarityClass(tpl)} hover:border-amber-300`} card-grid-shell card-grid-mulligan relative rounded-xl border-2 p-2 cursor-pointer transition-transform hover:-translate-y-1 shadow-xl text-left`;
         cardEl.innerHTML = `
+          ${getDragonCrestHtml(tpl, false)}
           <div class="flex items-center justify-between gap-1">
             <span class="w-6 h-6 rounded-full mana-crystal-orb border border-sky-100 text-white font-black text-xs flex items-center justify-center shrink-0">${card.cost}</span>
             <span class="text-[11px] text-amber-200 font-semibold truncate">${getCardTypeLabel(tpl)}</span>
             <button type="button" class="mulligan-inspect-btn w-6 h-6 rounded-md bg-stone-900/80 hover:bg-stone-700 text-amber-200 text-[11px] flex items-center justify-center border border-stone-600/60 shrink-0" title="${t('card_inspect')}" aria-label="${t('card_inspect')}">🔍</button>
           </div>
-          <div class="h-full rounded-lg overflow-hidden border border-amber-700/60">${tpl.art}</div>
+          <div class="h-full ${getCardArtWindowClass(tpl)}">${tpl.art}</div>
           <div class="hs-ribbon px-1.5 rounded font-bold text-xs text-amber-100 flex items-center justify-center truncate">${tpl.name}</div>
           <div class="hs-parchment card-desc-box rounded px-1.5 py-1 text-[11px] font-semibold leading-snug">
             <div>${formatCardDesc(tpl, 0, true)}</div>
@@ -3356,14 +3717,15 @@
           const full = owned >= limit || Game.builderDraft.length >= 22;
 
           const card = document.createElement('div');
-          card.className = `hs-card-frame card-grid-shell card-grid-catalog p-2 rounded-xl border ${owned > 0 ? 'border-amber-400/90 ring-1 ring-amber-400/35' : 'border-stone-700'} cursor-pointer transition-transform hover:-translate-y-0.5 ${full && owned >= limit ? 'opacity-65' : ''}`;
+          card.className = `hs-card-frame ${getCardRarityClass(tpl)} card-grid-shell card-grid-catalog relative p-2 rounded-xl border-2 ${owned > 0 ? 'ring-2 ring-amber-400/55' : ''} cursor-pointer transition-transform hover:-translate-y-0.5 ${full && owned >= limit ? 'opacity-65' : ''}`;
           card.innerHTML = `
+            ${getDragonCrestHtml(tpl, true)}
             <div class="flex items-center justify-between gap-1">
               <span class="w-6 h-6 rounded-full mana-crystal-orb text-white font-black text-xs flex items-center justify-center border border-sky-200 shrink-0">${tpl.cost}</span>
               <span class="px-1.5 py-0.5 rounded bg-stone-950 text-[10px] font-bold ${owned > 0 ? 'text-emerald-300' : 'text-stone-400'}">${owned}/${limit}</span>
               <button type="button" class="catalog-inspect-btn w-6 h-6 rounded-md bg-stone-900/80 hover:bg-stone-700 text-amber-200 text-[11px] flex items-center justify-center border border-stone-600/60 shrink-0" title="${t('card_inspect')}" aria-label="${t('card_inspect')}">🔍</button>
             </div>
-            <div class="h-full rounded-lg overflow-hidden border border-amber-800/60">${tpl.art}</div>
+            <div class="h-full ${getCardArtWindowClass(tpl)}">${tpl.art}</div>
             <div class="hs-ribbon px-1 rounded flex items-center justify-center font-bold text-amber-100 text-xs truncate">${tpl.name}</div>
             <div class="hs-parchment card-desc-box rounded p-1.5 text-[10.5px] font-semibold leading-snug"><div>${formatCardDesc(tpl, 0, true)}</div></div>
             <div class="flex justify-between items-center text-[10px] font-extrabold text-amber-200">
@@ -3432,6 +3794,7 @@
       const p = Game.player;
       const e = Game.enemy;
       if (!p || !e) return;
+      syncBoardThemeAndMusic();
 
       const heroCfg = HERO_CLASSES[Game.heroClass];
       const sp = getSpellPower(p);
@@ -3689,7 +4052,8 @@
 
         const el = document.createElement('div');
         el.dataset.entityUid = m.uid;
-        el.className = `minion-token relative w-[68px] h-[84px] sm:w-[84px] sm:h-[102px] bg-stone-900 cursor-pointer select-none flex flex-col justify-between ${m.taunt ? 'taunt-shield' : ''} ${isRushOnly ? 'rush-glow' : ready ? 'ready-glow' : ''} ${isSelected ? 'selected-glow' : ''} ${isValid ? 'valid-target-glow' : ''}`;
+        const summonPop = justSummonedUids.has(m.uid) ? 'minion-summon-pop' : '';
+        el.className = `minion-token relative w-[68px] h-[84px] sm:w-[84px] sm:h-[102px] bg-stone-900 cursor-pointer select-none flex flex-col justify-between ${summonPop} ${m.taunt ? 'taunt-shield' : ''} ${isRushOnly ? 'rush-glow' : ready ? 'ready-glow' : ''} ${isSelected ? 'selected-glow' : ''} ${isValid ? 'valid-target-glow' : ''}`;
 
         const badges = [];
         if (!m.silenced && m.deathrattle) badges.push('💀');
@@ -3741,12 +4105,6 @@
       row.innerHTML = '';
       const total = p.hand.length;
 
-      const rarityBorder = {
-        common: 'border-stone-400',
-        rare: 'border-sky-400',
-        epic: 'border-purple-400',
-        legendary: 'border-amber-400'
-      };
       const rarityGem = {
         common: 'bg-stone-300',
         rare: 'bg-sky-400',
@@ -3786,15 +4144,15 @@
         el.style.transform = `translateY(${yOff}px) rotate(${deg}deg)`;
         el.style.zIndex = String(10 + idx);
         if (idx > 0) el.style.marginLeft = `${-overlapPx}px`;
-        el.className = `hand-card hs-card-frame card-grid-shell card-grid-hand relative rounded-xl border-2 ${rarityBorder[tpl.rarity] || 'border-stone-400'} p-1 sm:p-1.5 cursor-pointer shrink-0 ${canAfford ? 'ready-glow' : ''} ${isSelected ? 'card-selected' : ''}`;
+        el.className = `hand-card hs-card-frame ${getCardRarityClass(tpl)} card-grid-shell card-grid-hand relative rounded-xl border-2 p-1 sm:p-1.5 cursor-pointer shrink-0 ${canAfford ? 'ready-glow' : ''} ${isSelected ? 'card-selected' : ''}`;
 
         el.innerHTML = `
-          ${tpl.rarity === 'legendary' ? `<div class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-[8px] font-black text-stone-950 border border-white shadow z-20 whitespace-nowrap">${t('hand_legendary')}</div>` : ''}
+          ${getDragonCrestHtml(tpl, true)}
           <div class="flex items-center justify-between relative z-10">
             <span class="w-5 h-5 rounded-full mana-crystal-orb border border-sky-100 ${discounted ? 'text-emerald-300' : 'text-white'} font-black text-[11px] flex items-center justify-center shrink-0">${card.cost}</span>
             <span class="w-2.5 h-2.5 rounded-full ${rarityGem[tpl.rarity] || 'bg-stone-300'} border border-black/60 shadow shrink-0"></span>
           </div>
-          <div class="h-full rounded-lg overflow-hidden border border-amber-700/70 shadow-inner">${tpl.art}</div>
+          <div class="h-full ${getCardArtWindowClass(tpl)} shadow-inner">${tpl.art}</div>
           <div class="hs-ribbon px-1 rounded text-[9px] sm:text-[10px] font-bold text-amber-100 flex items-center justify-center truncate leading-tight">${tpl.name}</div>
           <div class="hs-parchment card-desc-box rounded px-1 py-0.5 text-[8.5px] sm:text-[9.5px] font-semibold leading-tight">
             <div class="line-clamp-3">${formatCardDesc(tpl, sp, true)}</div>
@@ -3807,7 +4165,10 @@
           ${isSelected && (!Game.pendingAction || Game.pendingAction.validTargets.length === 0) ? `<div class="absolute -top-5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-500 text-stone-950 font-black text-[9.5px] whitespace-nowrap shadow-lg border border-white">${t('hand_tap_play')}</div>` : ''}
         `;
 
-        el.addEventListener('mouseenter', () => showCardZoom(tpl, card.cost, sp));
+        el.addEventListener('mouseenter', () => {
+          SoundFX.cardHover();
+          showCardZoom(tpl, card.cost, sp);
+        });
         el.addEventListener('mouseleave', hideCardZoom);
 
         el.addEventListener('click', (ev) => {
@@ -3842,13 +4203,14 @@
       codexList
         .forEach(tpl => {
           const card = document.createElement('div');
-          card.className = 'hs-card-frame card-grid-shell card-grid-catalog p-2 rounded-xl border border-stone-700 hover:border-amber-500/70 cursor-pointer transition-transform hover:-translate-y-0.5';
+          card.className = `hs-card-frame ${getCardRarityClass(tpl)} card-grid-shell card-grid-catalog relative p-2 rounded-xl border-2 hover:border-amber-500/70 cursor-pointer transition-transform hover:-translate-y-0.5`;
           card.innerHTML = `
+            ${getDragonCrestHtml(tpl, true)}
             <div class="flex items-center justify-between gap-1">
               <span class="w-5 h-5 rounded-full mana-crystal-orb text-white font-bold text-[10px] flex items-center justify-center shrink-0">${tpl.cost}</span>
               <span class="text-[10px] text-amber-300 font-bold truncate">${getRarityShortLabel(tpl)}</span>
             </div>
-            <div class="h-full rounded-lg overflow-hidden border border-amber-800/60">${tpl.art}</div>
+            <div class="h-full ${getCardArtWindowClass(tpl)}">${tpl.art}</div>
             <div class="hs-ribbon px-1 rounded flex items-center justify-center font-bold text-amber-100 text-xs truncate">${tpl.name}</div>
             <div class="hs-parchment card-desc-box rounded p-1.5 text-[10.5px] font-semibold leading-snug"><div>${formatCardDesc(tpl, 0, true)}</div></div>
             <div class="text-[10px] font-bold text-amber-200/85 flex justify-between items-center">
@@ -3870,6 +4232,7 @@
       el.classList.remove('hidden');
       Game.modalStack = Game.modalStack.filter(m => m !== id);
       Game.modalStack.push(id);
+      syncBoardThemeAndMusic();
     }
 
     function popModal(id) {
@@ -3879,6 +4242,7 @@
       if (id === 'newgame-modal') {
         Game.pendingNewGame = null;
       }
+      syncBoardThemeAndMusic();
     }
 
     function syncNewGameSelectionUI() {
@@ -3918,22 +4282,50 @@
 
       const moreBtn = document.getElementById('btn-header-more');
       const moreMenu = document.getElementById('header-more-menu');
+      const soundBtn = document.getElementById('btn-sound-toggle');
+      const audioPopover = document.getElementById('audio-popover');
+      const closeAudioPopover = () => {
+        if (!audioPopover || audioPopover.classList.contains('hidden')) return false;
+        audioPopover.classList.add('hidden');
+        if (soundBtn) soundBtn.setAttribute('aria-expanded', 'false');
+        return true;
+      };
       const closeMoreMenu = () => {
         if (!moreMenu || moreMenu.classList.contains('hidden')) return false;
         moreMenu.classList.add('hidden');
         if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
         return true;
       };
+      const toggleAudioPopover = () => {
+        if (!audioPopover) return;
+        const opening = audioPopover.classList.contains('hidden');
+        if (opening) closeMoreMenu();
+        audioPopover.classList.toggle('hidden', !opening);
+        if (soundBtn) soundBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        if (opening) syncAudioPopoverUI();
+      };
       if (moreBtn && moreMenu) {
         moreBtn.addEventListener('click', (ev) => {
           ev.stopPropagation();
           const opening = moreMenu.classList.contains('hidden');
+          if (opening) closeAudioPopover();
           moreMenu.classList.toggle('hidden', !opening);
           moreBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
         });
         document.addEventListener('click', (ev) => {
           if (!moreMenu.classList.contains('hidden') && !moreMenu.contains(ev.target) && !moreBtn.contains(ev.target)) {
             closeMoreMenu();
+          }
+        });
+      }
+      if (audioPopover) {
+        audioPopover.addEventListener('click', (ev) => ev.stopPropagation());
+        document.addEventListener('click', (ev) => {
+          if (!audioPopover.classList.contains('hidden')
+            && !audioPopover.contains(ev.target)
+            && !(soundBtn && soundBtn.contains(ev.target))
+            && !(ev.target && ev.target.closest && ev.target.closest('[data-menu-action="sound"]'))) {
+            closeAudioPopover();
           }
         });
       }
@@ -4036,7 +4428,10 @@
       window.addEventListener('keydown', (ev) => {
         if (ev.key !== 'Escape') return;
 
-        // 1. 顶栏更多菜单
+        // 1. 音效调节浮层
+        if (closeAudioPopover()) return;
+
+        // 2. 顶栏更多菜单
         if (closeMoreMenu()) return;
 
         // 2. 卡牌详情预览弹窗
@@ -4278,15 +4673,51 @@
         logDrawer.className = 'hidden';
       });
 
-      const toggleSoundAction = () => {
-        const isMuted = SoundFX.toggleMute();
-        const icon = isMuted ? '🔇' : '🔊';
-        const btn = document.getElementById('btn-sound-toggle');
-        if (btn) btn.textContent = icon;
-        const menuIcon = document.getElementById('menu-sound-icon');
-        if (menuIcon) menuIcon.textContent = icon;
-      };
-      document.getElementById('btn-sound-toggle').addEventListener('click', toggleSoundAction);
+      if (soundBtn) {
+        soundBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          toggleAudioPopover();
+        });
+      }
+
+      const bgmSlider = document.getElementById('audio-bgm-slider');
+      if (bgmSlider) {
+        bgmSlider.addEventListener('input', () => {
+          if (window.TavernAudio && typeof window.TavernAudio.setBgmVolume === 'function') {
+            window.TavernAudio.setBgmVolume(Number(bgmSlider.value) / 100);
+          }
+          syncAudioPopoverUI();
+        });
+      }
+
+      const sfxSlider = document.getElementById('audio-sfx-slider');
+      if (sfxSlider) {
+        sfxSlider.addEventListener('input', () => {
+          if (window.TavernAudio && typeof window.TavernAudio.setSfxVolume === 'function') {
+            window.TavernAudio.setSfxVolume(Number(sfxSlider.value) / 100);
+          }
+          syncAudioPopoverUI();
+        });
+      }
+
+      const hearthToggle = document.getElementById('audio-hearth-toggle');
+      if (hearthToggle) {
+        hearthToggle.addEventListener('click', () => {
+          if (window.TavernAudio && typeof window.TavernAudio.getSettings === 'function' && typeof window.TavernAudio.setHearthEnabled === 'function') {
+            const cur = window.TavernAudio.getSettings();
+            window.TavernAudio.setHearthEnabled(!cur.hearth);
+          }
+          syncAudioPopoverUI();
+        });
+      }
+
+      const muteBtn = document.getElementById('audio-mute-btn');
+      if (muteBtn) {
+        muteBtn.addEventListener('click', () => {
+          SoundFX.toggleMute();
+          syncAudioPopoverUI();
+        });
+      }
 
       document.getElementById('btn-lang-toggle').addEventListener('click', () => {
         setLanguage(currentLang === 'en' ? 'zh' : 'en');
@@ -4301,7 +4732,7 @@
             if (act === 'deck') { closeMoreMenu(); openDeckBuilder(); }
             else if (act === 'codex') { closeMoreMenu(); pushModal('codex-modal'); }
             else if (act === 'log') { closeMoreMenu(); toggleLogDrawer(); }
-            else if (act === 'sound') { toggleSoundAction(); }
+            else if (act === 'sound') { toggleAudioPopover(); }
             else if (act === 'lang') { setLanguage(currentLang === 'en' ? 'zh' : 'en'); closeMoreMenu(); }
             else if (act === 'concede') { triggerConcedeClick(); }
           });
@@ -4323,6 +4754,7 @@
       FXEngine.start();
       populateCodexModal();
       bindEvents();
+      syncAudioPopoverUI();
       initNewMatch();
       setLanguage(currentLang);
       if (window.TutorialGuide) TutorialGuide.init({ skipFocus: true });

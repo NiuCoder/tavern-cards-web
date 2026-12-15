@@ -40,6 +40,35 @@ body {
     repeating-linear-gradient(90deg, #211208 0px, #211208 28px, #1a0e06 28px, #1a0e06 56px);
   color: #f8fafc;
   user-select: none;
+  transition: background 0.55s ease;
+}
+
+body[data-board-theme="heroic"] {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(239, 68, 68, 0.2) 0%, transparent 46%),
+    radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.16) 0%, transparent 44%),
+    repeating-linear-gradient(90deg, #1b0b0a 0px, #1b0b0a 28px, #120606 28px, #120606 56px);
+}
+
+body[data-board-theme="dungeon-0"] {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(132, 204, 22, 0.12) 0%, transparent 44%),
+    repeating-linear-gradient(90deg, #0c1b14 0px, #0c1b14 28px, #07120d 28px, #07120d 56px);
+}
+
+body[data-board-theme="dungeon-1"] {
+  background:
+    radial-gradient(circle at 20% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 82% 82%, rgba(14, 165, 233, 0.15) 0%, transparent 44%),
+    repeating-linear-gradient(90deg, #0a1624 0px, #0a1624 28px, #060f19 28px, #060f19 56px);
+}
+
+body[data-board-theme="dungeon-2"] {
+  background:
+    radial-gradient(circle at 22% 18%, rgba(220, 38, 38, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.18) 0%, transparent 44%),
+    repeating-linear-gradient(90deg, #1d0a09 0px, #1d0a09 28px, #130606 28px, #130606 56px);
 }
 
 .font-fantasy {
@@ -251,30 +280,194 @@ body {
   background: rgba(255, 255, 255, 0.08);
 }
 
-/* ============ 豪华炉石沙盘棋盘 ============ */
+/* ============ 豪华炉石沙盘棋盘与主题 ============ */
 .tavern-board {
   background:
-    radial-gradient(circle at 50% 50%, rgba(235, 206, 158, 0.97) 0%, rgba(203, 166, 110, 0.97) 58%, rgba(145, 105, 58, 0.98) 88%, #472b16 100%);
+    radial-gradient(circle at 14px 14px, rgba(253, 224, 71, 0.45) 0 3px, rgba(92, 56, 22, 0.9) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 14px) 14px, rgba(253, 224, 71, 0.45) 0 3px, rgba(92, 56, 22, 0.9) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at 14px calc(100% - 14px), rgba(253, 224, 71, 0.45) 0 3px, rgba(92, 56, 22, 0.9) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), rgba(253, 224, 71, 0.45) 0 3px, rgba(92, 56, 22, 0.9) 3.5px 5.5px, transparent 6px),
+    radial-gradient(ellipse at 50% 50%, rgba(235, 206, 158, 0.97) 0%, rgba(203, 166, 110, 0.97) 56%, rgba(140, 99, 52, 0.98) 86%, #452914 100%);
   box-shadow:
-    inset 0 0 55px rgba(38, 20, 7, 0.85),
+    inset 0 0 60px rgba(34, 17, 5, 0.88),
+    inset 0 0 18px rgba(245, 158, 11, 0.18),
     inset 0 2px 4px rgba(255, 237, 196, 0.35),
-    0 10px 28px rgba(0, 0, 0, 0.8),
-    0 0 0 2px #855831,
-    0 0 0 5px #2d1a0c;
+    0 10px 28px rgba(0, 0, 0, 0.82),
+    0 0 0 2px #7c512c,
+    0 0 0 5px #29160a;
   border: 3px solid #b78846;
+  transition: background 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
 }
 
-/* 炉石羊皮纸卡面 */
+body[data-board-theme="heroic"] .tavern-board {
+  background:
+    radial-gradient(circle at 14px 14px, rgba(248, 113, 113, 0.5) 0 3px, rgba(69, 26, 26, 0.95) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 14px) 14px, rgba(248, 113, 113, 0.5) 0 3px, rgba(69, 26, 26, 0.95) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at 14px calc(100% - 14px), rgba(248, 113, 113, 0.5) 0 3px, rgba(69, 26, 26, 0.95) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), rgba(248, 113, 113, 0.5) 0 3px, rgba(69, 26, 26, 0.95) 3.5px 5.5px, transparent 6px),
+    radial-gradient(ellipse at 50% 50%, rgba(186, 128, 108, 0.94) 0%, rgba(124, 68, 56, 0.96) 56%, rgba(72, 30, 26, 0.98) 86%, #240c0a 100%);
+  border-color: #b91c1c;
+  box-shadow:
+    inset 0 0 64px rgba(45, 8, 8, 0.9),
+    inset 0 0 22px rgba(239, 68, 68, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.85),
+    0 0 0 2px #5c1919,
+    0 0 0 5px #1e0808;
+}
+
+body[data-board-theme="dungeon-0"] .tavern-board {
+  background:
+    radial-gradient(circle at 14px 14px, rgba(167, 243, 208, 0.45) 0 3px, rgba(22, 60, 42, 0.92) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 14px) 14px, rgba(167, 243, 208, 0.45) 0 3px, rgba(22, 60, 42, 0.92) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at 14px calc(100% - 14px), rgba(167, 243, 208, 0.45) 0 3px, rgba(22, 60, 42, 0.92) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), rgba(167, 243, 208, 0.45) 0 3px, rgba(22, 60, 42, 0.92) 3.5px 5.5px, transparent 6px),
+    radial-gradient(ellipse at 50% 50%, rgba(164, 198, 165, 0.95) 0%, rgba(102, 138, 108, 0.96) 56%, rgba(52, 82, 62, 0.98) 86%, #13281b 100%);
+  border-color: #34d399;
+  box-shadow:
+    inset 0 0 60px rgba(6, 30, 18, 0.88),
+    inset 0 0 20px rgba(16, 185, 129, 0.22),
+    0 10px 28px rgba(0, 0, 0, 0.82),
+    0 0 0 2px #1e523a,
+    0 0 0 5px #0b2217;
+}
+
+body[data-board-theme="dungeon-1"] .tavern-board {
+  background:
+    radial-gradient(circle at 14px 14px, rgba(186, 230, 253, 0.55) 0 3px, rgba(24, 58, 92, 0.92) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 14px) 14px, rgba(186, 230, 253, 0.55) 0 3px, rgba(24, 58, 92, 0.92) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at 14px calc(100% - 14px), rgba(186, 230, 253, 0.55) 0 3px, rgba(24, 58, 92, 0.92) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), rgba(186, 230, 253, 0.55) 0 3px, rgba(24, 58, 92, 0.92) 3.5px 5.5px, transparent 6px),
+    radial-gradient(ellipse at 50% 50%, rgba(176, 212, 232, 0.95) 0%, rgba(108, 152, 186, 0.96) 56%, rgba(44, 78, 114, 0.98) 86%, #0f2036 100%);
+  border-color: #38bdf8;
+  box-shadow:
+    inset 0 0 60px rgba(7, 25, 48, 0.88),
+    inset 0 0 22px rgba(56, 189, 248, 0.24),
+    0 10px 28px rgba(0, 0, 0, 0.82),
+    0 0 0 2px #1f4f7a,
+    0 0 0 5px #0b1c30;
+}
+
+body[data-board-theme="dungeon-2"] .tavern-board {
+  background:
+    radial-gradient(circle at 14px 14px, rgba(253, 224, 71, 0.55) 0 3px, rgba(96, 30, 20, 0.95) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 14px) 14px, rgba(253, 224, 71, 0.55) 0 3px, rgba(96, 30, 20, 0.95) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at 14px calc(100% - 14px), rgba(253, 224, 71, 0.55) 0 3px, rgba(96, 30, 20, 0.95) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), rgba(253, 224, 71, 0.55) 0 3px, rgba(96, 30, 20, 0.95) 3.5px 5.5px, transparent 6px),
+    radial-gradient(ellipse at 50% 50%, rgba(196, 134, 102, 0.95) 0%, rgba(132, 62, 46, 0.97) 56%, rgba(76, 22, 18, 0.99) 86%, #260807 100%);
+  border-color: #d97706;
+  box-shadow:
+    inset 0 0 64px rgba(42, 8, 6, 0.92),
+    inset 0 0 24px rgba(245, 158, 11, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.85),
+    0 0 0 2px #782018,
+    0 0 0 5px #220806;
+}
+
+/* 炉石羊皮纸卡面与稀有度雕塑框 */
 .hs-card-frame {
   background: linear-gradient(165deg, #4b382a 0%, #291d15 55%, #1c140e 100%);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  overflow: visible;
+}
+
+.card-rarity-common {
+  border-color: #9ca3af;
+  background: linear-gradient(165deg, #4a3f37 0%, #2a231e 55%, #1a1512 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+.card-rarity-rare {
+  border-color: #38bdf8;
+  background: linear-gradient(165deg, #2b4464 0%, #19263a 58%, #101724 100%);
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28), inset 0 1px 2px rgba(186, 230, 253, 0.35);
+}
+
+.card-rarity-epic {
+  border-color: #c084fc;
+  background: linear-gradient(165deg, #472863 0%, #29153b 58%, #170b24 100%);
+  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.32), inset 0 1px 2px rgba(233, 213, 255, 0.35);
+}
+
+.card-rarity-legendary {
+  border-color: #fbbf24;
+  background: linear-gradient(165deg, #6b4c1a 0%, #3d280b 48%, #221406 100%);
+  box-shadow: 0 8px 22px rgba(245, 158, 11, 0.42), inset 0 1px 2px rgba(254, 240, 138, 0.52);
+}
+
+.hs-card-frame.mulligan-marked {
+  border-color: rgba(239, 68, 68, 0.9);
+}
+
+.card-dragon-crest {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 8px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #b45309 100%);
+  color: #1c1917;
+  border: 1.5px solid #fffbeb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.78), 0 0 10px rgba(251, 191, 36, 0.55);
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.card-dragon-crest-compact {
+  top: -8px;
+  padding: 0px 6px;
+  font-size: 8px;
+  line-height: 1.3;
+}
+
+/* 卡牌类型区分插画框 */
+.card-art-minion,
+.card-art-spell,
+.card-art-weapon {
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-art-minion {
+  border-radius: 46% 46% 10px 10px / 24% 24% 10px 10px;
+  border: 1.5px solid rgba(217, 119, 6, 0.75);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.card-art-spell {
+  border-radius: 10px;
+  border: 1.5px solid rgba(168, 85, 247, 0.65);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.card-art-weapon {
+  border-radius: 6px 14px 6px 14px;
+  border: 2px solid #94a3b8;
+  box-shadow: inset 0 0 0 1.5px rgba(217, 119, 6, 0.75), inset 0 2px 8px rgba(0, 0, 0, 0.72);
 }
 
 .hs-parchment {
-  background: linear-gradient(180deg, #f6ead3 0%, #e4cfa3 100%);
+  background:
+    radial-gradient(ellipse at 50% 35%, #fbf1dc 0%, #ebd8b2 62%, #d7bc8a 100%);
   color: #291809;
-  box-shadow: inset 0 1px 4px rgba(66, 38, 12, 0.45);
+  box-shadow: inset 0 1px 5px rgba(66, 38, 12, 0.42), inset 0 0 12px rgba(161, 98, 7, 0.14);
 }
+
+/* 关键词高亮色（羊皮纸浅底高对比度） */
+.kw-taunt { color: #334155; font-weight: 800; }
+.kw-shield { color: #a16207; font-weight: 800; }
+.kw-lifesteal { color: #be123c; font-weight: 800; }
+.kw-rush { color: #047857; font-weight: 800; }
+.kw-poison { color: #3f6212; font-weight: 800; }
+.kw-keyword { color: #6d28d9; font-weight: 800; }
 
 .hs-ribbon {
   background: linear-gradient(90deg, #573b22 0%, #855b32 50%, #573b22 100%);
@@ -324,7 +517,12 @@ body {
   --card-r3: 22px;
   --card-r5: 22px;
   --card-gap: 4px;
-  height: 214px;
+  min-height: 236px;
+}
+
+.card-grid-catalog .card-desc-box {
+  font-size: 10px;
+  line-height: 1.24;
 }
 
 .card-grid-hand {
@@ -1106,4 +1304,116 @@ body {
 
 #targeting-banner {
   max-width: calc(100% - 108px);
+}
+
+/* ============ 回合横幅、AI出牌展示、随从登场动画与音效浮层 ============ */
+@keyframes turnBannerEnter {
+  0% { opacity: 0; transform: scale(0.84) translateY(8px); }
+  18% { opacity: 1; transform: scale(1.03) translateY(0); }
+  82% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.96) translateY(-6px); }
+}
+
+.turn-banner-enter {
+  animation: turnBannerEnter 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.turn-banner-box {
+  background: linear-gradient(180deg, rgba(42, 26, 12, 0.94) 0%, rgba(18, 11, 7, 0.96) 100%);
+  border-color: #fbbf24;
+  color: #fef3c7;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.82), 0 0 28px rgba(245, 158, 11, 0.38);
+}
+
+.turn-banner-box.turn-banner-enemy {
+  background: linear-gradient(180deg, rgba(54, 14, 14, 0.94) 0%, rgba(20, 8, 8, 0.96) 100%);
+  border-color: #f87171;
+  color: #fee2e2;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.82), 0 0 28px rgba(239, 68, 68, 0.38);
+}
+
+@keyframes aiRevealShow {
+  0% { opacity: 0; transform: translateX(18px) scale(0.92); }
+  20% { opacity: 1; transform: translateX(0) scale(1); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.ai-reveal-show {
+  animation: aiRevealShow 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes minionSummonPop {
+  0% { opacity: 0; transform: scale(0.55) translateY(-10px); }
+  60% { opacity: 1; transform: scale(1.1) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.minion-summon-pop {
+  animation: minionSummonPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.audio-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #292524;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  outline: none;
+  cursor: pointer;
+}
+
+.audio-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #fde68a 0%, #d97706 100%);
+  border: 1.5px solid #fffbeb;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+
+.audio-range-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #fde68a 0%, #d97706 100%);
+  border: 1.5px solid #fffbeb;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+
+.audio-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 22px;
+  padding: 2px;
+  border-radius: 9999px;
+  background: #292524;
+  border: 1px solid rgba(120, 113, 108, 0.7);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.audio-switch[aria-checked="true"] {
+  background: linear-gradient(90deg, #b45309 0%, #f59e0b 100%);
+  border-color: #fde68a;
+}
+
+.audio-switch-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f5f5f4;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+  transform: translateX(0);
+  transition: transform 0.18s ease;
+}
+
+.audio-switch[aria-checked="true"] .audio-switch-thumb {
+  transform: translateX(18px);
 }
