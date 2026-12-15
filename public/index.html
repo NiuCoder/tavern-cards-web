@@ -10,125 +10,146 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="h-screen w-full flex flex-col">
+<body class="h-[100dvh] w-full flex flex-col overflow-hidden">
 
-  <!-- 顶栏：游戏状态与全功能导航栏 -->
-  <header class="h-11 shrink-0 bg-gradient-to-r from-stone-950 via-amber-950/40 to-stone-950 border-b border-amber-700/60 px-2.5 sm:px-4 flex items-center justify-between z-40 shadow-lg">
-    <div class="flex items-center gap-2 min-w-0">
-      <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-900 flex items-center justify-center border border-amber-100 shadow-md shrink-0">
+  <!-- 顶栏：等高工具栏 + 窄屏低频功能收纳 -->
+  <header id="top-header" class="shrink-0 w-full max-w-full bg-gradient-to-r from-stone-950 via-stone-900 to-stone-950 border-b border-amber-700/40 px-2 sm:px-4 flex items-center justify-between gap-2 z-40 shadow-lg relative">
+    <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+      <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-900 flex items-center justify-center border border-amber-200/80 shadow shrink-0">
         <span class="text-xs font-black text-stone-950">🌀</span>
       </div>
-      <h1 class="font-fantasy text-amber-200 font-black text-sm sm:text-base tracking-wide truncate">炉石酒馆：奥术纪元</h1>
-      <span id="turn-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-900/80 text-amber-100 border border-amber-500/60 shrink-0">第 1 回合</span>
-      <span id="difficulty-badge" class="hidden sm:inline-block px-2 py-0.5 text-[11px] rounded-full bg-stone-800/90 text-amber-200 border border-amber-700/40 shrink-0">标准难度</span>
-      <span id="score-badge" class="hidden md:inline-block px-2 py-0.5 text-[11px] rounded-full bg-emerald-950/85 text-emerald-300 border border-emerald-600/50 shrink-0">胜场: 0</span>
+      <h1 class="hidden min-[460px]:block font-fantasy text-amber-200 font-black text-xs sm:text-base tracking-wide truncate" data-i18n="game_title">炉石酒馆：奥术纪元</h1>
+      <span id="turn-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-900/75 text-amber-100 border border-amber-500/45 shrink-0 whitespace-nowrap">第 1 回合</span>
+      <span id="difficulty-badge" class="hidden lg:inline-block px-2 py-0.5 text-[11px] rounded-full bg-stone-800/90 text-amber-200 border border-stone-600/60 shrink-0 whitespace-nowrap">标准难度</span>
+      <span id="score-badge" class="hidden xl:inline-block px-2 py-0.5 text-[11px] rounded-full bg-emerald-950/85 text-emerald-300 border border-emerald-600/45 shrink-0 whitespace-nowrap">胜场: 0</span>
     </div>
 
-    <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-      <button id="btn-tutorial" type="button" class="px-2 sm:px-2.5 py-1 min-h-9 rounded-md bg-stone-800 hover:bg-stone-700 active:scale-95 text-amber-200 text-xs font-semibold border border-amber-700/40 transition flex items-center gap-1" aria-haspopup="dialog" aria-controls="tutorial-panel" aria-label="新手引导" title="新手引导">
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btn-tutorial" type="button" class="ui-header-btn" aria-haspopup="dialog" aria-controls="tutorial-panel" aria-label="新手引导" data-i18n-title="btn_tutorial_title" title="新手引导">
         <span aria-hidden="true">📘</span><span data-i18n="btn_tutorial">引导</span>
       </button>
-      <button id="btn-new-game" type="button" class="px-2 sm:px-2.5 py-1 rounded-md bg-gradient-to-b from-amber-600 to-amber-800 hover:brightness-110 active:scale-95 text-amber-50 text-xs font-bold border border-amber-300/60 shadow transition flex items-center gap-1">
-        <span>⚔️</span><span data-i18n="btn_new_game">换职/新局</span>
+      <button id="btn-new-game" type="button" class="ui-header-btn ui-header-btn-accent">
+        <span aria-hidden="true">⚔️</span><span data-i18n="btn_new_game">换职/新局</span>
       </button>
-      <button id="btn-concede" type="button" class="px-2 sm:px-2.5 py-1 rounded-md bg-stone-800 hover:bg-red-900/80 active:scale-95 text-stone-200 text-xs font-semibold border border-stone-600/50 transition flex items-center gap-1" title="认输本局">
-        <span>🏳️</span><span class="hidden sm:inline" data-i18n="btn_concede">认输</span>
+      <button id="btn-deck-builder" type="button" class="ui-header-btn hidden md:inline-flex">
+        <span aria-hidden="true">🃏</span><span data-i18n="btn_deck_builder">组牌工坊</span>
       </button>
-      <button id="btn-deck-builder" type="button" class="px-2 sm:px-2.5 py-1 rounded-md bg-gradient-to-b from-indigo-700 to-indigo-950 hover:brightness-110 active:scale-95 text-indigo-100 text-xs font-bold border border-indigo-400/50 shadow transition flex items-center gap-1">
-        <span>🃏</span><span class="hidden sm:inline" data-i18n="btn_deck_builder">组牌工坊</span>
+      <button id="btn-codex" type="button" class="ui-header-btn hidden md:inline-flex">
+        <span aria-hidden="true">📖</span><span data-i18n="btn_codex">图鉴规则</span>
       </button>
-      <button id="btn-codex" type="button" class="px-2 sm:px-2.5 py-1 rounded-md bg-stone-800 hover:bg-stone-700 active:scale-95 text-amber-200 text-xs font-semibold border border-amber-700/40 transition flex items-center gap-1">
-        <span>📖</span><span class="hidden md:inline" data-i18n="btn_codex">图鉴规则</span>
+      <button id="btn-log-toggle" type="button" class="ui-header-btn hidden lg:inline-flex">
+        <span aria-hidden="true">📜</span><span data-i18n="btn_log">战报</span>
       </button>
-      <button id="btn-log-toggle" type="button" class="px-2 sm:px-2.5 py-1 rounded-md bg-stone-800 hover:bg-stone-700 active:scale-95 text-stone-200 text-xs font-semibold border border-stone-600/50 transition flex items-center gap-1">
-        <span>📜</span><span class="hidden md:inline" data-i18n="btn_log">战报</span>
+      <button id="btn-concede" type="button" class="ui-header-btn hidden lg:inline-flex hover:!bg-red-900/75" data-i18n-title="btn_concede_title" title="认输本局">
+        <span aria-hidden="true">🏳️</span><span data-i18n="btn_concede">认输</span>
       </button>
-      <button id="btn-sound-toggle" type="button" class="px-2 py-1 rounded-md bg-stone-800 hover:bg-stone-700 active:scale-95 text-amber-300 text-xs font-semibold border border-stone-600/50 transition" title="切换音效">
+      <button id="btn-sound-toggle" type="button" class="ui-header-btn hidden md:inline-flex" data-i18n-title="btn_sound" title="切换音效" aria-label="切换音效">
         🔊
       </button>
-      <button id="btn-lang-toggle" type="button" class="px-2 py-1 rounded-md bg-stone-800 hover:bg-stone-700 active:scale-95 text-amber-300 text-xs font-semibold border border-stone-600/50 transition" title="切换到 English">
-        <span>🌐</span><span>EN</span>
+      <button id="btn-lang-toggle" type="button" class="ui-header-btn hidden sm:inline-flex" title="切换到 English">
+        <span aria-hidden="true">🌐</span><span>EN</span>
       </button>
+
+      <!-- 窄屏低频功能收纳菜单 -->
+      <div class="relative lg:hidden">
+        <button id="btn-header-more" type="button" class="ui-header-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="header-more-menu" data-i18n-title="btn_more" title="更多功能">
+          <span aria-hidden="true">☰</span><span class="hidden min-[400px]:inline" data-i18n="btn_more">更多</span>
+        </button>
+        <div id="header-more-menu" role="menu" class="hidden absolute right-0 top-full mt-2 w-48 ui-panel p-1.5 z-[90] flex flex-col gap-0.5 shadow-2xl">
+          <button type="button" role="menuitem" data-menu-action="deck" class="ui-menu-item md:hidden">
+            <span>🃏</span><span data-i18n="btn_deck_builder">组牌工坊</span>
+          </button>
+          <button type="button" role="menuitem" data-menu-action="codex" class="ui-menu-item md:hidden">
+            <span>📖</span><span data-i18n="btn_codex">图鉴规则</span>
+          </button>
+          <button type="button" role="menuitem" data-menu-action="log" class="ui-menu-item">
+            <span>📜</span><span data-i18n="btn_log">战报</span>
+          </button>
+          <button type="button" role="menuitem" data-menu-action="sound" class="ui-menu-item md:hidden">
+            <span id="menu-sound-icon">🔊</span><span data-i18n="btn_sound">切换音效</span>
+          </button>
+          <button type="button" role="menuitem" data-menu-action="lang" class="ui-menu-item sm:hidden">
+            <span>🌐</span><span id="menu-lang-label">English</span>
+          </button>
+          <div class="my-1 border-t border-stone-700/70"></div>
+          <button type="button" role="menuitem" data-menu-action="concede" id="menu-concede-btn" class="ui-menu-item text-rose-300 hover:!bg-red-950/70">
+            <span>🏳️</span><span id="menu-concede-label" data-i18n="btn_concede">认输</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <!-- 主游戏舞台 -->
-  <main id="game-stage" class="relative flex-1 w-full flex overflow-hidden">
+  <main id="game-stage" class="relative flex-1 min-h-0 w-full flex overflow-hidden">
 
     <!-- 特效与瞄准曲线 Canvas 层 -->
     <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
     <!-- 左侧炉石经典历史行动图标栏（悬停查看详情） -->
-    <div id="history-strip" class="hidden lg:flex flex-col gap-1.5 fixed left-3 top-1/2 -translate-y-1/2 z-30 bg-stone-950/80 border border-amber-800/50 p-1.5 rounded-xl shadow-xl max-h-[300px] overflow-hidden"></div>
+    <div id="history-strip" class="hidden lg:flex flex-col gap-1.5 fixed left-3 top-1/2 -translate-y-1/2 z-30 bg-stone-950/85 border border-amber-700/35 p-1.5 rounded-xl shadow-xl max-h-[300px] overflow-hidden"></div>
 
     <!-- 悬浮高清大卡放大镜预览窗（桌面悬停卡牌或随从时浮现） -->
-    <div id="card-zoom-preview" class="hidden pointer-events-none fixed left-14 top-16 z-[60] w-52 flex-col gap-2"></div>
-
-    <!-- 瞄准提示条 -->
-    <div id="targeting-banner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-[80] bg-red-950/95 border border-red-400 text-red-100 px-4 py-1 rounded-full shadow-lg flex items-center gap-2 text-xs font-semibold">
-      <span id="targeting-text">请选择一个有效目标</span>
-      <button id="btn-cancel-target" type="button" class="px-2 py-0.5 rounded bg-red-800 hover:bg-red-700 text-white text-[11px]">取消 (Esc)</button>
-    </div>
+    <div id="card-zoom-preview" class="hidden pointer-events-none fixed left-14 top-16 z-[65] w-56 flex-col gap-2"></div>
 
     <!-- 中央炉石提示语气泡 -->
-    <div id="speech-toast" class="pointer-events-none opacity-0 transition-opacity duration-300 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-stone-900/95 border-2 border-amber-400 text-amber-100 px-5 py-2.5 rounded-xl shadow-2xl font-fantasy text-sm sm:text-base tracking-wide text-center">
+    <div id="speech-toast" class="pointer-events-none opacity-0 transition-opacity duration-300 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-stone-900/95 border border-amber-400/80 text-amber-100 px-5 py-2.5 rounded-xl shadow-2xl font-fantasy text-sm sm:text-base tracking-wide text-center max-w-[90vw]">
       你必须先攻击具有嘲讽的随从！
     </div>
 
-    <!-- 牌桌核心区 -->
-    <div class="flex-1 flex flex-col justify-between p-1.5 sm:p-2.5 max-w-6xl mx-auto w-full relative">
+    <!-- 牌桌核心区（五区按实际可用高度分配，不溢出视口） -->
+    <div id="table-core" class="flex-1 min-h-0 flex flex-col justify-between p-1.5 sm:p-2.5 max-w-6xl mx-auto w-full relative overflow-hidden">
 
       <!-- 1. 敌方顶栏：手牌卡背 + 首领英雄框 + 牌库 -->
-      <section class="flex items-center justify-between px-2 sm:px-8 pt-0.5 shrink-0 z-20">
+      <section id="enemy-bar" class="flex items-center justify-between px-1 sm:px-8 pt-0.5 shrink-0 z-20 gap-2">
         <!-- 左：敌方手牌卡背与法力 -->
-        <div class="flex flex-col gap-1 w-28 sm:w-48">
-          <div id="enemy-hand-backs" class="flex items-center -space-x-2 h-7 sm:h-8 pl-1"></div>
-          <div class="flex items-center gap-1.5 text-[11px] text-sky-200 bg-stone-950/85 px-2.5 py-0.5 rounded-full border border-sky-700/60 w-fit shadow">
+        <div class="flex flex-col gap-1 min-w-0 w-24 sm:w-44">
+          <div id="enemy-hand-backs" class="flex items-center -space-x-2 h-7 sm:h-8 pl-1 overflow-hidden"></div>
+          <div class="flex items-center gap-1.5 text-[11px] text-sky-200 bg-stone-950/85 px-2 py-0.5 rounded-full border border-sky-700/50 w-fit shadow">
             <span>💎</span>
             <span id="enemy-mana-text" class="font-bold">0/0</span>
             <span class="text-stone-500">|</span>
-            <span title="敌方手牌数">🃏<span id="enemy-hand-count">0</span></span>
+            <span data-i18n-title="enemy_hand_title" title="敌方手牌数">🃏<span id="enemy-hand-count">0</span></span>
           </div>
         </div>
 
         <!-- 中：敌方武器 + 敌方英雄 + 敌方英雄技能 -->
-        <div class="flex items-center gap-2 sm:gap-3.5">
-          <div id="enemy-weapon-slot" class="hidden w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-stone-900 border-2 border-amber-500 relative items-center justify-center shadow-lg">
-            <span id="enemy-weapon-icon" class="text-lg">🪓</span>
+        <div class="flex items-center gap-2 sm:gap-3.5 shrink-0">
+          <div id="enemy-weapon-slot" class="hidden w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-stone-900 border-2 border-amber-500 relative items-center justify-center shadow-lg">
+            <span id="enemy-weapon-icon" class="text-base sm:text-lg">🪓</span>
             <span id="enemy-weapon-atk" class="absolute -bottom-1 -left-1 w-5 h-5 rounded-full atk-sword-orb text-stone-950 font-black text-[11px] flex items-center justify-center border border-amber-900">0</span>
             <span id="enemy-weapon-dur" class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-stone-700 text-white font-black text-[11px] flex items-center justify-center border border-stone-300">0</span>
           </div>
 
-          <div id="enemy-hero-el" class="relative w-20 h-24 sm:w-24 sm:h-28 hero-arch bg-stone-900 cursor-pointer select-none group">
+          <div id="enemy-hero-el" class="relative w-18 h-22 w-[74px] h-[88px] sm:w-24 sm:h-28 hero-arch bg-stone-900 cursor-pointer select-none group">
             <img id="enemy-hero-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="敌方首领" class="w-full h-full object-cover rounded-[inherit]" />
             <div id="enemy-hero-frozen" class="hidden absolute inset-0 frozen-overlay rounded-[inherit] pointer-events-none"></div>
-            <!-- 敌方头顶奥秘宝球行 -->
             <div id="enemy-secrets-row" class="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-1 z-30"></div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent pt-3 pb-0.5 px-1 text-center rounded-b-[inherit]">
               <div id="enemy-hero-name" class="text-[10px] sm:text-[11px] font-bold text-amber-200 truncate">黑曜龙王</div>
             </div>
-            <div id="enemy-hero-atk" class="hidden absolute -bottom-1.5 -left-2 w-7 h-7 rounded-full atk-sword-orb text-stone-950 font-extrabold text-xs items-center justify-center border-2 border-amber-950">0</div>
-            <div id="enemy-hero-armor" class="hidden absolute bottom-5 -right-2.5 px-1 h-6 rounded-md bg-slate-200 text-slate-950 font-extrabold text-[10px] items-center justify-center border-2 border-slate-700 shadow-md">0</div>
+            <div id="enemy-hero-atk" class="hidden absolute -bottom-1.5 -left-2 w-6 h-6 sm:w-7 sm:h-7 rounded-full atk-sword-orb text-stone-950 font-extrabold text-xs items-center justify-center border-2 border-amber-950">0</div>
+            <div id="enemy-hero-armor" class="hidden absolute bottom-5 -right-2.5 px-1 h-5 sm:h-6 rounded-md bg-slate-200 text-slate-950 font-extrabold text-[10px] items-center justify-center border-2 border-slate-700 shadow-md">0</div>
             <div id="enemy-hero-hp" class="absolute -bottom-1.5 -right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full hp-blood-orb text-white font-extrabold text-xs sm:text-sm flex items-center justify-center border-2 border-red-950">30</div>
           </div>
 
-          <div id="enemy-hp-skill" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-b from-orange-800 to-stone-950 border-2 border-amber-500/80 flex flex-col items-center justify-center relative shadow-lg" title="首领英雄技能">
+          <div id="enemy-hp-skill" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-b from-orange-800 to-stone-950 border border-amber-500/70 flex flex-col items-center justify-center relative shadow-lg" title="首领英雄技能">
             <span id="enemy-skill-icon" class="text-base sm:text-lg">🔥</span>
             <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 px-1.5 rounded-full mana-crystal-orb text-[10px] font-bold text-white border border-sky-200">2</span>
           </div>
         </div>
 
         <!-- 右：敌方牌库与地下城层数 -->
-        <div class="w-28 sm:w-48 flex flex-col items-end gap-1">
-          <div class="bg-stone-900/90 border border-amber-700/60 px-2.5 py-1 rounded-lg text-right shadow-md" data-i18n-title="deck_tooltip" title="牌库抽空后每次抽牌将受到递增的疲劳伤害">
-            <div class="text-[10px] text-amber-300/80" id="dungeon-stage-label">敌方牌库</div>
-            <div class="text-xs font-bold text-amber-100">📚 <span id="enemy-deck-count">18</span> <span data-i18n="cards_unit">张</span></div>
+        <div class="w-24 sm:w-44 flex flex-col items-end gap-1 min-w-0">
+          <div class="bg-stone-900/90 border border-stone-700/80 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-right shadow-md" data-i18n-title="deck_tooltip" title="牌库抽空后每次抽牌将受到递增的疲劳伤害">
+            <div class="text-[10px] text-amber-300/85 truncate" id="dungeon-stage-label">敌方牌库</div>
+            <div class="text-[11px] sm:text-xs font-bold text-amber-100 whitespace-nowrap">📚 <span id="enemy-deck-count">18</span> <span data-i18n="cards_unit">张</span></div>
           </div>
         </div>
       </section>
 
       <!-- 2. 中央双侧豪华沙盘战场区 -->
-      <section id="board-arena" class="tavern-board relative flex-1 my-1.5 rounded-3xl flex flex-col justify-between px-2 sm:px-6 py-2 overflow-visible">
+      <section id="board-arena" class="tavern-board relative flex-1 min-h-0 my-1 sm:my-1.5 rounded-3xl flex flex-col justify-between px-2 sm:px-6 py-1.5 sm:py-2 overflow-visible">
 
         <!-- 棋盘中轴魔法阵暗纹背景 -->
         <svg class="absolute inset-0 w-full h-full opacity-[0.14] pointer-events-none" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice">
@@ -138,260 +159,313 @@
         </svg>
 
         <!-- 四角酒馆彩蛋互动机关 -->
-        <button id="prop-brazier" type="button" class="absolute top-2 left-3 w-7 h-7 rounded-full bg-amber-950/75 hover:bg-amber-800/80 border border-amber-500/60 flex items-center justify-center text-sm shadow transition active:scale-125 z-10" title="拨弄酒馆火盆">🔥</button>
-        <button id="prop-gem" type="button" class="absolute top-2 right-3 w-7 h-7 rounded-full bg-sky-950/75 hover:bg-sky-800/80 border border-sky-400/60 flex items-center justify-center text-sm shadow transition active:scale-125 z-10" title="轻敲奥术水晶">💎</button>
-        <button id="prop-mug" type="button" class="absolute bottom-2 left-3 w-7 h-7 rounded-full bg-amber-950/75 hover:bg-amber-800/80 border border-amber-500/60 flex items-center justify-center text-sm shadow transition active:scale-125 z-10" title="畅饮炉石麦酒">🍺</button>
+        <button id="prop-brazier" type="button" class="absolute top-2 left-3 w-7 h-7 rounded-full bg-amber-950/75 hover:bg-amber-800/80 border border-amber-500/50 flex items-center justify-center text-sm shadow transition active:scale-125 z-10" data-i18n-title="prop_brazier" title="拨弄酒馆火盆">🔥</button>
+        <button id="prop-gem" type="button" class="absolute top-2 right-3 w-7 h-7 rounded-full bg-sky-950/75 hover:bg-sky-800/80 border border-sky-400/50 flex items-center justify-center text-sm shadow transition active:scale-125 z-10" data-i18n-title="prop_gem" title="轻敲奥术水晶">💎</button>
+        <button id="prop-mug" type="button" class="absolute bottom-2 left-3 w-7 h-7 rounded-full bg-amber-950/75 hover:bg-amber-800/80 border border-amber-500/50 flex items-center justify-center text-sm shadow transition active:scale-125 z-10" data-i18n-title="prop_mug" title="畅饮炉石麦酒">🍺</button>
 
         <!-- 敌方随从战线 -->
-        <div id="enemy-board-row" class="flex-1 flex items-center justify-center gap-1.5 sm:gap-3 min-h-[76px] sm:min-h-[96px] z-20"></div>
+        <div id="enemy-board-row" class="flex-1 min-h-0 flex items-center justify-center gap-1.5 sm:gap-3 z-20"></div>
 
-        <!-- 棋盘中轴线 & 右侧结束回合翻转按钮 -->
-        <div class="relative h-3 flex items-center justify-center my-0.5 z-30">
-          <div class="w-full border-t-2 border-amber-950/40"></div>
-          <div id="play-drop-hint" class="hidden absolute px-4 py-1 rounded-full bg-emerald-700/95 text-emerald-50 text-xs font-bold border border-emerald-300 shadow-lg cursor-pointer animate-bounce">
-            ✨ 点击此处将卡牌打入战场 ✨
+        <!-- 棋盘中轴预留状态条：瞄准提示/打出提示 + 结束回合按钮（绝不压在角色上方） -->
+        <div id="board-center-bar" class="shrink-0 my-0.5">
+          <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-2 border-amber-950/35 pointer-events-none"></div>
+
+          <div class="relative z-10 flex-1 min-w-0 flex items-center justify-center sm:justify-start">
+            <!-- 预留区瞄准提示条（内联布局，不压住敌方随从或英雄） -->
+            <div id="targeting-banner" class="hidden max-w-full bg-red-950/95 border border-red-400/90 text-red-50 px-2.5 sm:px-3 py-1 rounded-full shadow-lg flex items-center gap-2 text-[11px] sm:text-xs font-semibold">
+              <span id="targeting-text" class="truncate" data-i18n="target_default">请选择一个有效目标</span>
+              <button id="btn-cancel-target" type="button" class="shrink-0 px-2 py-0.5 rounded-md bg-red-800 hover:bg-red-700 text-white text-[11px] font-bold border border-red-400/50" data-i18n="cancel_esc">取消 (Esc)</button>
+            </div>
+
+            <!-- 选中无目标卡牌时的打出提示 -->
+            <button id="play-drop-hint" type="button" class="hidden px-3 py-1 rounded-full bg-emerald-700/95 hover:bg-emerald-600 text-emerald-50 text-[11px] sm:text-xs font-bold border border-emerald-300 shadow-lg cursor-pointer truncate" data-i18n="play_drop_hint">
+              ✨ 点击此处将卡牌打入战场 ✨
+            </button>
           </div>
-          <button id="btn-end-turn" type="button" class="absolute right-0 sm:right-1 -translate-y-0.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full font-fantasy font-black text-xs sm:text-sm tracking-wider border-2 shadow-xl transition active:scale-95 bg-amber-500 hover:bg-amber-400 text-stone-950 border-amber-200">
+
+          <button id="btn-end-turn" type="button" class="relative z-10 shrink-0 px-3.5 sm:px-5 h-8 sm:h-9 rounded-full font-fantasy font-black text-xs sm:text-sm tracking-wider border-2 shadow-xl transition active:scale-95 bg-amber-500 hover:bg-amber-400 text-stone-950 border-amber-200 whitespace-nowrap">
             结束回合
           </button>
         </div>
 
         <!-- 我方随从战线 -->
-        <div id="player-board-row" class="flex-1 flex items-center justify-center gap-1.5 sm:gap-3 min-h-[76px] sm:min-h-[96px] z-20 rounded-xl transition"></div>
+        <div id="player-board-row" class="flex-1 min-h-0 flex items-center justify-center gap-1.5 sm:gap-3 z-20 rounded-xl transition"></div>
       </section>
 
       <!-- 3. 我方英雄、武器、技能、被动宝藏与法力水晶栏 -->
-      <section class="flex items-center justify-between px-2 sm:px-8 pb-0.5 shrink-0 z-[25]">
+      <section id="player-bar" class="flex items-center justify-between px-1 sm:px-8 pb-0.5 shrink-0 z-[25] gap-2">
         <!-- 左：职业、法强、地下城宝藏徽章与提示 -->
-        <div class="w-28 sm:w-56 flex flex-col gap-1">
+        <div class="w-24 sm:w-52 flex flex-col gap-1 min-w-0">
           <div class="flex items-center gap-1 flex-wrap">
-            <span id="player-class-pill" class="px-2 py-0.5 rounded bg-blue-950/90 border border-blue-400 text-blue-200 text-[11px] font-semibold">奥术法师</span>
+            <span id="player-class-pill" class="px-2 py-0.5 rounded bg-blue-950/90 border border-blue-400/80 text-blue-200 text-[11px] font-semibold truncate max-w-full">奥术法师</span>
             <span id="spell-power-pill" class="hidden px-2 py-0.5 rounded bg-purple-900/90 border border-purple-400 text-purple-100 text-[11px] font-bold">✨法伤 +1</span>
             <div id="player-treasures-bar" class="flex items-center gap-1"></div>
           </div>
-          <div class="text-[11px] text-amber-100/80 leading-snug" id="status-tip-text">点击绿色手牌打出，点选或拖拽随从攻击</div>
+          <div class="text-[11px] text-amber-100/80 leading-snug line-clamp-2" id="status-tip-text">点击绿色手牌打出，点选或拖拽随从攻击</div>
         </div>
 
         <!-- 中：武器槽 + 我方英雄 + 英雄技能 -->
-        <div class="flex items-center gap-2 sm:gap-3.5">
-          <div id="player-weapon-slot" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-stone-900/90 border-2 border-dashed border-stone-600 relative flex items-center justify-center shadow-inner" title="武器栏：打出武器牌后英雄可亲自攻击">
+        <div class="flex items-center gap-2 sm:gap-3.5 shrink-0">
+          <div id="player-weapon-slot" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-stone-900/90 border border-dashed border-stone-600 relative flex items-center justify-center shadow-inner" title="武器栏：打出武器牌后英雄可亲自攻击">
             <span id="player-weapon-icon" class="text-base sm:text-lg opacity-35">⚔️</span>
             <span id="player-weapon-atk" class="hidden absolute -bottom-1 -left-1 w-5 h-5 rounded-full atk-sword-orb text-stone-950 font-black text-[11px] items-center justify-center border border-amber-950">0</span>
             <span id="player-weapon-dur" class="hidden absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-stone-700 text-white font-black text-[11px] items-center justify-center border border-stone-300">0</span>
           </div>
 
-          <div id="player-hero-el" class="relative w-20 h-24 sm:w-24 sm:h-28 hero-arch bg-stone-900 cursor-pointer select-none">
+          <div id="player-hero-el" class="relative w-[74px] h-[88px] sm:w-24 sm:h-28 hero-arch bg-stone-900 cursor-pointer select-none">
             <img id="player-hero-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="我方英雄" class="w-full h-full object-cover rounded-[inherit]" />
             <div id="player-hero-frozen" class="hidden absolute inset-0 frozen-overlay rounded-[inherit] pointer-events-none"></div>
             <div id="player-hero-aura" class="absolute inset-0 pointer-events-none rounded-[inherit]"></div>
-            <!-- 我方头顶奥秘宝球行 -->
             <div id="player-secrets-row" class="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-1 z-30"></div>
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent pt-3 pb-0.5 px-1 text-center rounded-b-[inherit]">
               <div id="player-hero-name" class="text-[10px] sm:text-[11px] font-bold text-amber-100 truncate">大法师艾琳</div>
             </div>
-            <div id="player-hero-atk" class="hidden absolute -bottom-1.5 -left-2 w-7 h-7 rounded-full atk-sword-orb text-stone-950 font-extrabold text-xs items-center justify-center border-2 border-amber-950">0</div>
-            <div id="player-hero-armor" class="hidden absolute bottom-5 -right-2.5 px-1 h-6 rounded-md bg-slate-200 text-slate-950 font-extrabold text-[10px] items-center justify-center border-2 border-slate-700 shadow-md">0</div>
+            <div id="player-hero-atk" class="hidden absolute -bottom-1.5 -left-2 w-6 h-6 sm:w-7 sm:h-7 rounded-full atk-sword-orb text-stone-950 font-extrabold text-xs items-center justify-center border-2 border-amber-950">0</div>
+            <div id="player-hero-armor" class="hidden absolute bottom-5 -right-2.5 px-1 h-5 sm:h-6 rounded-md bg-slate-200 text-slate-950 font-extrabold text-[10px] items-center justify-center border-2 border-slate-700 shadow-md">0</div>
             <div id="player-hero-hp" class="absolute -bottom-1.5 -right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full hp-blood-orb text-white font-extrabold text-xs sm:text-sm flex items-center justify-center border-2 border-red-950">30</div>
           </div>
 
-          <button id="btn-hero-power" type="button" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-sky-700 to-indigo-950 border-2 border-amber-400 flex flex-col items-center justify-center relative shadow-xl transition active:scale-95" title="英雄技能">
-            <span id="hero-power-icon" class="text-lg sm:text-xl">🔥</span>
-            <span id="hero-power-label" class="text-[9px] text-amber-100 font-bold leading-none mt-0.5">火焰冲击</span>
+          <button id="btn-hero-power" type="button" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-sky-700 to-indigo-950 border-2 border-amber-400/90 flex flex-col items-center justify-center relative shadow-xl transition active:scale-95" title="英雄技能">
+            <span id="hero-power-icon" class="text-base sm:text-xl leading-none">🔥</span>
+            <span id="hero-power-label" class="text-[9px] text-amber-100 font-bold leading-none mt-0.5 max-w-[46px] truncate">火焰冲击</span>
             <span id="hero-power-cost" class="absolute -top-1.5 left-1/2 -translate-x-1/2 px-1.5 rounded-full mana-crystal-orb text-[10px] font-extrabold text-white border border-sky-200">2</span>
           </button>
         </div>
 
         <!-- 右：宝石法力水晶槽与牌库 -->
-        <div class="w-28 sm:w-56 flex flex-col items-end gap-1">
-          <div class="flex items-center gap-1.5 bg-stone-950/90 border border-sky-600/60 px-2.5 py-1 rounded-full shadow-md">
-            <span class="text-[11px] font-extrabold text-sky-300" id="player-mana-text">1/1</span>
+        <div class="w-24 sm:w-52 flex flex-col items-end gap-1 min-w-0">
+          <div class="flex items-center gap-1.5 bg-stone-950/90 border border-sky-600/50 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full shadow-md">
+            <span class="text-[11px] font-extrabold text-sky-300 whitespace-nowrap" id="player-mana-text">1/1</span>
             <div id="player-mana-gems" class="hidden sm:flex items-center gap-0.5"></div>
           </div>
-          <div class="text-[11px] text-amber-200/95 bg-stone-900/90 px-2 py-0.5 rounded border border-amber-700/50 shadow">
-            <span data-i18n="deck_label">牌库</span> 📚 <span id="player-deck-count" class="font-bold">18</span> | <span data-i18n="hand_label">手牌</span> <span id="player-hand-count" class="font-bold">4</span>/10
+          <div class="text-[10px] sm:text-[11px] text-amber-200/95 bg-stone-900/90 px-1.5 sm:px-2 py-0.5 rounded border border-stone-700/70 shadow whitespace-nowrap">
+            <span data-i18n="deck_label">牌库</span> <span id="player-deck-count" class="font-bold">18</span> | <span data-i18n="hand_label">手牌</span> <span id="player-hand-count" class="font-bold">4</span>/10
           </div>
         </div>
       </section>
 
-      <!-- 4. 我方立体羊皮纸手牌扇形区 -->
-      <section id="player-hand-section" class="relative h-36 sm:h-44 shrink-0 flex items-end justify-center pb-1 pt-2 z-30 overflow-visible">
-        <div id="player-hand-row" class="flex items-end justify-center -space-x-3 sm:-space-x-2 px-2 max-w-full"></div>
+      <!-- 4. 我方立体羊皮纸手牌扇形区（独立浏览、选牌不推动棋盘） -->
+      <section id="player-hand-section" class="shrink-0 flex items-end justify-center pb-0.5 pt-1 overflow-visible">
+        <div id="player-hand-row"></div>
       </section>
     </div>
 
     <!-- 右侧可折叠战报抽屉 -->
-    <aside id="battle-log-drawer" class="hidden xl:flex flex-col w-64 shrink-0 bg-stone-950/95 border-l border-amber-800/50 z-[35]">
-      <div class="p-2.5 border-b border-stone-800 flex items-center justify-between">
-        <span class="font-fantasy text-xs font-bold text-amber-300">📜 酒馆战况记录</span>
-        <button id="btn-close-log" type="button" class="xl:hidden text-stone-400 hover:text-white text-xs px-1.5 py-0.5 rounded bg-stone-800">收起</button>
+    <aside id="battle-log-drawer" class="hidden xl:flex flex-col w-64 shrink-0 bg-stone-950/95 border-l border-stone-700/70 z-[35]">
+      <div class="px-3 py-2.5 border-b border-stone-800 flex items-center justify-between gap-2">
+        <span class="font-fantasy text-sm font-bold text-amber-200 truncate" data-i18n="log_drawer_title">📜 酒馆战况记录</span>
+        <button id="btn-close-log" type="button" class="xl:hidden ui-btn-ghost !min-h-[32px] !min-w-0 !px-2.5 !text-xs" data-i18n="log_close">收起</button>
       </div>
-      <div id="battle-log-list" class="flex-1 overflow-y-auto p-2.5 space-y-1.5 text-xs"></div>
+      <div id="battle-log-list" class="flex-1 overflow-y-auto p-3 space-y-1.5 text-xs leading-relaxed"></div>
     </aside>
 
   </main>
 
   <!-- 弹窗 1：起手调度换牌（Mulligan） -->
-  <div id="mulligan-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-gradient-to-b from-stone-900 to-stone-950 border-2 border-amber-500/80 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl text-center">
-      <div class="inline-block px-3 py-0.5 rounded-full bg-amber-900/60 border border-amber-500/50 text-amber-200 text-xs font-semibold mb-1" id="mulligan-order-tag">先手开局</div>
-      <h2 class="font-fantasy text-xl sm:text-2xl font-black text-amber-300 mb-1" data-i18n="mulligan_title">起手换牌阶段</h2>
-      <p class="text-xs sm:text-sm text-stone-300 mb-4" data-i18n="mulligan_desc">点击高费卡牌标上 ❌ 将换回牌库重抽，确认后立即开战！</p>
-      <div id="mulligan-cards" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-5"></div>
-      <button id="btn-confirm-mulligan" type="button" class="px-8 py-2.5 rounded-full bg-gradient-to-b from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-stone-950 font-fantasy font-black text-sm sm:text-base border-2 border-amber-100 shadow-xl transition active:scale-95" data-i18n="mulligan_confirm">
-        确认起手 · 开始对决！
-      </button>
+  <div id="mulligan-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <div class="mulligan-dialog ui-panel max-w-3xl w-full max-h-[calc(100dvh-64px)] flex flex-col overflow-hidden text-center">
+      <div class="px-4 sm:px-6 pt-4 sm:pt-6 pb-3 shrink-0">
+        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-950/80 border border-amber-600/45 text-amber-200 text-xs font-semibold mb-1.5" id="mulligan-order-tag">先手开局</div>
+        <h2 class="ui-modal-title" data-i18n="mulligan_title">起手换牌阶段</h2>
+        <p class="ui-helper-text mt-1" data-i18n="mulligan_desc">点击不想保留的卡牌标记替换，确认后重抽并开始对局</p>
+      </div>
+      <div class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-2 flex items-center justify-center">
+        <div id="mulligan-cards" class="flex flex-wrap items-stretch justify-center gap-3 sm:gap-4"></div>
+      </div>
+      <div class="px-4 sm:px-6 py-3 sm:py-4 border-t border-stone-800/80 bg-stone-950/60 shrink-0 flex items-center justify-center">
+        <button id="btn-confirm-mulligan" type="button" class="ui-btn-primary px-8" data-i18n="mulligan_confirm">
+          确认起手
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- 弹窗 2：【发现（Discover）】三选一策略卡牌台 / 地下城被动宝藏三选一 -->
-  <div id="discover-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-gradient-to-b from-stone-900 via-stone-950 to-black border-2 border-amber-400 rounded-3xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl text-center">
-      <div id="discover-badge" class="inline-block px-3 py-0.5 rounded-full bg-purple-900/80 border border-purple-400 text-purple-100 text-xs font-bold mb-1">✨ 奥术发现</div>
-      <h2 id="discover-title" class="font-fantasy text-xl sm:text-2xl font-black text-amber-300 mb-1">挑选一张卡牌置入手牌</h2>
-      <p id="discover-subtitle" class="text-xs text-stone-300 mb-5">审时度势，从以下三个选项中抉择最契合当前战局的一张</p>
-      <div id="discover-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+  <div id="discover-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <div class="ui-panel max-w-3xl w-full max-h-[90dvh] flex flex-col overflow-hidden text-center">
+      <div class="px-4 sm:px-6 pt-4 sm:pt-6 pb-3 shrink-0">
+        <div id="discover-badge" class="inline-block px-3 py-0.5 rounded-full bg-purple-950/85 border border-purple-400/60 text-purple-100 text-xs font-bold mb-1.5">✨ 奥术发现</div>
+        <h2 id="discover-title" class="ui-modal-title">挑选一张卡牌置入手牌</h2>
+        <p id="discover-subtitle" class="ui-helper-text mt-1">审时度势，从以下三个选项中抉择最契合当前战局的一张</p>
+      </div>
+      <div class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 pb-4 sm:pb-6 pt-2">
+        <div id="discover-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-stretch"></div>
+      </div>
     </div>
   </div>
 
   <!-- 弹窗 3：职业选择、地下城闯关与新对局设置 -->
-  <div id="newgame-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-gradient-to-b from-stone-900 to-stone-950 border-2 border-amber-500/80 rounded-2xl max-w-2xl w-full p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="font-fantasy text-lg sm:text-xl font-black text-amber-300" data-i18n="newgame_title">⚔️ 选择出战英雄与游戏模式</h2>
-        <button id="btn-close-newgame" type="button" class="text-stone-400 hover:text-white px-2.5 py-1 rounded bg-stone-800 text-xs" data-i18n="newgame_back">返回牌局</button>
+  <div id="newgame-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <div class="ui-panel max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-4 border-b border-stone-800 flex items-center justify-between gap-3 shrink-0">
+        <h2 class="ui-modal-title" data-i18n="newgame_title">⚔️ 选择出战英雄与游戏模式</h2>
+        <button id="btn-close-newgame" type="button" class="ui-btn-ghost shrink-0" data-i18n="newgame_back">返回牌局</button>
       </div>
 
-      <div class="text-xs text-stone-300 mb-2 font-semibold" data-i18n="newgame_step1">1. 选择你的专属英雄（均配独立原画肖像与职业套牌）：</div>
-      <div id="hero-choice-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
-        <button type="button" data-hero="mage" class="hero-pick-btn p-3 rounded-xl bg-sky-950/70 border-2 border-amber-400 text-left transition hover:bg-sky-900/60 flex flex-col gap-1.5">
-          <div class="flex items-center gap-2.5">
-            <img id="pick-img-mage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="法师" class="w-11 h-11 rounded-full object-cover border-2 border-sky-300" />
-            <div>
-              <div class="font-bold text-sm text-amber-200" data-i18n="hero_mage_name">大法师艾琳</div>
-              <div class="text-[11px] text-sky-300" data-i18n="hero_mage_title">奥术法师</div>
-            </div>
-          </div>
-          <div class="text-[11px] text-stone-300 leading-relaxed" data-i18n="hero_mage_desc">技能【火焰冲击】：2费点伤1点。擅长【远古雕文】发现减费法术、【寒冰护体】奥秘与高额法强清场。</div>
-        </button>
+      <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-5">
+        <div>
+          <div class="ui-section-title text-sm sm:text-base mb-2.5" data-i18n="newgame_step1">1. 选择你的专属英雄（均配独立原画肖像与职业套牌）：</div>
+          <div id="hero-choice-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" data-hero="mage" class="hero-pick-btn p-3 rounded-xl bg-sky-950/60 border-2 border-amber-400 text-left transition hover:bg-sky-900/50 flex flex-col gap-2">
+              <div class="flex items-center gap-2.5">
+                <img id="pick-img-mage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="法师" class="w-11 h-11 rounded-full object-cover border border-sky-300/80 shrink-0" />
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-amber-200 truncate" data-i18n="hero_mage_name">大法师艾琳</div>
+                  <div class="text-xs text-sky-300" data-i18n="hero_mage_title">奥术法师</div>
+                </div>
+              </div>
+              <div class="text-xs text-stone-300 leading-relaxed" data-i18n="hero_mage_desc">技能【火焰冲击】：2费点伤1点。擅长【远古雕文】发现减费法术、【寒冰护体】奥秘与高额法强清场。</div>
+            </button>
 
-        <button type="button" data-hero="paladin" class="hero-pick-btn p-3 rounded-xl bg-stone-800/80 border-2 border-stone-700 text-left transition hover:bg-amber-950/50 flex flex-col gap-1.5">
-          <div class="flex items-center gap-2.5">
-            <img id="pick-img-paladin" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="圣骑" class="w-11 h-11 rounded-full object-cover border-2 border-amber-300" />
-            <div>
-              <div class="font-bold text-sm text-amber-200" data-i18n="hero_paladin_name">圣光统帅洛萨</div>
-              <div class="text-[11px] text-amber-300" data-i18n="hero_paladin_title">圣殿骑士</div>
-            </div>
-          </div>
-          <div class="text-[11px] text-stone-300 leading-relaxed" data-i18n="hero_paladin_desc">技能【白银援军】：2费召1/1新兵。擅长圣盾铺场、【石丘防御者】发现嘲讽、【齐利亚斯】磁力吸血与圣剑。</div>
-        </button>
+            <button type="button" data-hero="paladin" class="hero-pick-btn p-3 rounded-xl bg-stone-800/75 border border-stone-700 text-left transition hover:bg-amber-950/40 flex flex-col gap-2">
+              <div class="flex items-center gap-2.5">
+                <img id="pick-img-paladin" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="圣骑" class="w-11 h-11 rounded-full object-cover border border-amber-300/80 shrink-0" />
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-amber-200 truncate" data-i18n="hero_paladin_name">圣光统帅洛萨</div>
+                  <div class="text-xs text-amber-300" data-i18n="hero_paladin_title">圣殿骑士</div>
+                </div>
+              </div>
+              <div class="text-xs text-stone-300 leading-relaxed" data-i18n="hero_paladin_desc">技能【白银援军】：2费召1/1新兵。擅长圣盾铺场、【石丘防御者】发现嘲讽、【奇利亚斯】吸血嘲讽与圣剑。</div>
+            </button>
 
-        <button type="button" data-hero="hunter" class="hero-pick-btn p-3 rounded-xl bg-stone-800/80 border-2 border-stone-700 text-left transition hover:bg-emerald-950/50 flex flex-col gap-1.5">
-          <div class="flex items-center gap-2.5">
-            <img id="pick-img-hunter" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="猎人" class="w-11 h-11 rounded-full object-cover border-2 border-emerald-300" />
-            <div>
-              <div class="font-bold text-sm text-amber-200" data-i18n="hero_hunter_name">荒野游侠雷恩</div>
-              <div class="text-[11px] text-emerald-300" data-i18n="hero_hunter_title">丛林猎手</div>
-            </div>
+            <button type="button" data-hero="hunter" class="hero-pick-btn p-3 rounded-xl bg-stone-800/75 border border-stone-700 text-left transition hover:bg-emerald-950/40 flex flex-col gap-2">
+              <div class="flex items-center gap-2.5">
+                <img id="pick-img-hunter" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="猎人" class="w-11 h-11 rounded-full object-cover border border-emerald-300/80 shrink-0" />
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-amber-200 truncate" data-i18n="hero_hunter_name">荒野游侠雷恩</div>
+                  <div class="text-xs text-emerald-300" data-i18n="hero_hunter_title">丛林猎手</div>
+                </div>
+              </div>
+              <div class="text-xs text-stone-300 leading-relaxed" data-i18n="hero_hunter_desc">技能【稳固射击】：2费对敌英雄打2。擅长【爆炸陷阱】奥秘、【雷霆战锤】风怒双砍、剧毒与冲锋抢血。</div>
+            </button>
           </div>
-          <div class="text-[11px] text-stone-300 leading-relaxed" data-i18n="hero_hunter_desc">技能【稳固射击】：2费对敌英雄打2。擅长【爆炸陷阱】奥秘、【雷霆战锤】风怒双砍、剧毒与冲锋抢血。</div>
-        </button>
-      </div>
+        </div>
 
-      <div class="mb-4">
-        <div class="text-xs text-stone-300 mb-1.5 font-semibold" data-i18n="newgame_step2">2. 选择挑战模式：</div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <button type="button" data-diff="normal" class="diff-pick-btn py-2 px-2.5 rounded-lg bg-amber-700 text-white text-xs font-bold border border-amber-400" data-i18n="diff_normal">🍺 标准酒馆 (30血)</button>
-          <button type="button" data-diff="heroic" class="diff-pick-btn py-2 px-2.5 rounded-lg bg-stone-800 text-stone-300 text-xs font-bold border border-stone-700" data-i18n="diff_heroic">🐉 英雄黑龙 (40血+5甲)</button>
-          <button type="button" data-diff="dungeon" class="diff-pick-btn py-2 px-2.5 rounded-lg bg-stone-800 text-stone-300 text-xs font-bold border border-stone-700" data-i18n="diff_dungeon">🏰 地下城闯关 (3连战+宝藏)</button>
+        <div>
+          <div class="ui-section-title text-sm sm:text-base mb-2" data-i18n="newgame_step2">2. 选择挑战模式：</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" data-diff="normal" class="diff-pick-btn min-h-[42px] py-2 px-3 rounded-xl bg-amber-800/80 text-white text-xs font-bold border-2 border-amber-400" data-i18n="diff_normal">🍺 标准酒馆 (30血)</button>
+            <button type="button" data-diff="heroic" class="diff-pick-btn min-h-[42px] py-2 px-3 rounded-xl bg-stone-800/80 text-stone-300 text-xs font-bold border border-stone-700" data-i18n="diff_heroic">🐉 英雄黑龙 (40血+5甲)</button>
+            <button type="button" data-diff="dungeon" class="diff-pick-btn min-h-[42px] py-2 px-3 rounded-xl bg-stone-800/80 text-stone-300 text-xs font-bold border border-stone-700" data-i18n="diff_dungeon">🏰 地下城闯关 (3连战+宝藏)</button>
+          </div>
+          <p class="ui-helper-text mt-2" data-i18n="newgame_dungeon_note">地下城闯关需连续击败 3 名首领，前两关胜利后可三选一获得一件永久被动宝藏。</p>
+        </div>
+
+        <div>
+          <div class="ui-section-title text-sm sm:text-base mb-2" data-i18n="newgame_step3">3. 先后手设置：</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-order="first" class="order-pick-btn min-h-[40px] py-2 px-3 rounded-xl bg-amber-800/80 text-white text-xs font-bold border-2 border-amber-400" data-i18n="order_first">⚡ 先手 (3张牌)</button>
+            <button type="button" data-order="second" class="order-pick-btn min-h-[40px] py-2 px-3 rounded-xl bg-stone-800/80 text-stone-300 text-xs font-bold border border-stone-700" data-i18n="order_second">🪙 后手 (4张+幸运币)</button>
+          </div>
         </div>
       </div>
 
-      <div class="mb-5">
-        <div class="text-xs text-stone-300 mb-1.5 font-semibold" data-i18n="newgame_step3">3. 先后手设置：</div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" data-order="first" class="order-pick-btn py-1.5 px-2 rounded-lg bg-amber-700 text-white text-xs font-bold border border-amber-400" data-i18n="order_first">⚡ 先手 (3张牌)</button>
-          <button type="button" data-order="second" class="order-pick-btn py-1.5 px-2 rounded-lg bg-stone-800 text-stone-300 text-xs font-bold border border-stone-700" data-i18n="order_second">🪙 后手 (4张+幸运币)</button>
-        </div>
+      <div class="px-4 sm:px-6 py-4 border-t border-stone-800 bg-stone-950/60 shrink-0">
+        <button id="btn-start-match" type="button" class="ui-btn-primary w-full" data-i18n="newgame_start">
+          🔥 开启全新对局
+        </button>
       </div>
-
-      <button id="btn-start-match" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:brightness-110 text-stone-950 font-fantasy font-black text-base shadow-lg" data-i18n="newgame_start">
-        🔥 开启全新对局
-      </button>
     </div>
   </div>
 
-  <!-- 弹窗 4：套牌自由构筑工坊（Deck Builder + 法力曲线） -->
-  <div id="deckbuilder-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-stone-900 border-2 border-amber-500/80 rounded-2xl max-w-5xl w-full h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="p-3.5 border-b border-stone-800 flex flex-wrap items-center justify-between gap-2 bg-stone-950">
-        <div>
-          <h2 class="font-fantasy text-base sm:text-xl font-black text-amber-300" data-i18n="deck_title">🃏 酒馆套牌构筑工坊</h2>
-          <p class="text-[11px] text-stone-400" data-i18n="deck_desc">点击左侧卡牌加入套牌，点击右侧条目移除（同名普通/稀有/史诗限2张，★传说限1张，满 22 张可开战）</p>
+  <!-- 弹窗 4：套牌自由构筑工坊（窄屏切换卡牌库/当前套牌，法力曲线可折叠） -->
+  <div id="deckbuilder-modal" data-active-tab="pool" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="ui-panel max-w-5xl w-full h-[90dvh] flex flex-col overflow-hidden">
+      <!-- 顶栏：标题与关闭 -->
+      <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-stone-800 flex items-center justify-between gap-3 bg-stone-950/80 shrink-0">
+        <div class="min-w-0">
+          <h2 class="ui-modal-title truncate" data-i18n="deck_title">🃏 酒馆套牌构筑工坊</h2>
+          <p class="ui-helper-text mt-0.5 hidden sm:block" data-i18n="deck_desc">点击卡牌库中的卡牌加入套牌，在当前套牌中点击条目移除（同名限2张，★传说限1张，满 22 张可开战）</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-auto-deck" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-bold" data-i18n="deck_auto">✨ 智能推荐满编</button>
-          <button id="btn-clear-deck" type="button" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-semibold" data-i18n="deck_clear">清空</button>
-          <button id="btn-save-deck" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-black" data-i18n="deck_save">保存并用此套牌开战</button>
-          <button id="btn-close-deckbuilder" type="button" class="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-200 text-xs font-bold" data-i18n="deck_close">关闭</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="builder-deck-counter-top" class="px-2.5 py-1 rounded-full bg-amber-900/75 text-amber-100 text-xs font-extrabold border border-amber-500/50">22 / 22</span>
+          <button id="btn-close-deckbuilder" type="button" class="ui-btn-ghost" data-i18n="deck_close">关闭</button>
         </div>
+      </div>
+
+      <!-- 窄屏/低高度标签切换栏 -->
+      <div class="deckbuilder-tab-bar px-4 py-2 bg-stone-950/70 border-b border-stone-800 gap-2 shrink-0">
+        <button id="btn-tab-pool" type="button" data-builder-tab="pool" class="flex-1 min-h-[38px] rounded-lg bg-amber-600 text-stone-950 text-xs font-extrabold transition" data-i18n="deck_tab_pool">卡牌库</button>
+        <button id="btn-tab-deck" type="button" data-builder-tab="deck" class="flex-1 min-h-[38px] rounded-lg bg-stone-800 text-stone-200 text-xs font-bold border border-stone-700 transition">
+          <span data-i18n="deck_current">当前套牌</span> (<span id="builder-tab-count">22</span>/22)
+        </button>
       </div>
 
       <!-- 费用过滤栏 -->
-      <div class="px-4 py-2 bg-stone-900/90 border-b border-stone-800 flex items-center gap-1.5 overflow-x-auto text-xs">
-        <span class="text-stone-400 font-semibold mr-1" data-i18n="deck_filter">法力筛选:</span>
-        <button type="button" data-mana-filter="all" class="mana-filter-btn px-2.5 py-0.5 rounded-full bg-amber-600 text-white font-bold" data-i18n="deck_filter_all">全部</button>
-        <button type="button" data-mana-filter="1" class="mana-filter-btn px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-300">0-1费</button>
-        <button type="button" data-mana-filter="2" class="mana-filter-btn px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-300">2费</button>
-        <button type="button" data-mana-filter="3" class="mana-filter-btn px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-300">3费</button>
-        <button type="button" data-mana-filter="4" class="mana-filter-btn px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-300">4费</button>
-        <button type="button" data-mana-filter="5" class="mana-filter-btn px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-300">5费</button>
-        <button type="button" data-mana-filter="6" class="mana-filter-btn px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-300">6+费</button>
+      <div id="builder-filter-bar" class="px-4 sm:px-6 py-2 bg-stone-900/90 border-b border-stone-800 flex items-center gap-1.5 overflow-x-auto text-xs shrink-0">
+        <span class="text-stone-400 font-semibold mr-1 shrink-0" data-i18n="deck_filter">法力筛选:</span>
+        <button type="button" data-mana-filter="all" class="mana-filter-btn px-2.5 py-1 rounded-full bg-amber-600 text-white font-bold shrink-0" data-i18n="deck_filter_all">全部</button>
+        <button type="button" data-mana-filter="1" class="mana-filter-btn px-2.5 py-1 rounded-full bg-stone-800 text-stone-300 shrink-0" data-i18n="mana_f1">0-1费</button>
+        <button type="button" data-mana-filter="2" class="mana-filter-btn px-2.5 py-1 rounded-full bg-stone-800 text-stone-300 shrink-0" data-i18n="mana_f2">2费</button>
+        <button type="button" data-mana-filter="3" class="mana-filter-btn px-2.5 py-1 rounded-full bg-stone-800 text-stone-300 shrink-0" data-i18n="mana_f3">3费</button>
+        <button type="button" data-mana-filter="4" class="mana-filter-btn px-2.5 py-1 rounded-full bg-stone-800 text-stone-300 shrink-0" data-i18n="mana_f4">4费</button>
+        <button type="button" data-mana-filter="5" class="mana-filter-btn px-2.5 py-1 rounded-full bg-stone-800 text-stone-300 shrink-0" data-i18n="mana_f5">5费</button>
+        <button type="button" data-mana-filter="6" class="mana-filter-btn px-2.5 py-1 rounded-full bg-stone-800 text-stone-300 shrink-0" data-i18n="mana_f6">6+费</button>
       </div>
 
-      <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
-        <!-- 左：收藏牌池网格 -->
-        <div id="builder-pool-grid" class="flex-1 overflow-y-auto p-3.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 content-start"></div>
-
-        <!-- 右：当前卡组列表 + 法力曲线柱状图 -->
-        <div class="w-full md:w-72 shrink-0 bg-stone-950 border-t md:border-t-0 md:border-l border-stone-800 p-3 flex flex-col justify-between max-h-60 md:max-h-none">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-fantasy font-bold text-amber-300 text-sm" data-i18n="deck_current">当前套牌</span>
-            <span id="builder-deck-counter" class="px-2 py-0.5 rounded-full bg-amber-900/70 text-amber-200 text-xs font-extrabold">22 / 22</span>
-          </div>
-          <!-- 法力水晶分布曲线 -->
-          <div class="mb-2.5 p-2 rounded-lg bg-stone-900 border border-stone-800">
-            <div class="text-[10px] text-stone-400 mb-1" data-i18n="deck_curve">法力曲线 (Mana Curve)</div>
-            <div id="builder-mana-curve" class="h-14 flex items-end justify-between gap-1 pt-2"></div>
-          </div>
-          <div id="builder-deck-list" class="flex-1 overflow-y-auto space-y-1 pr-1 text-xs"></div>
+      <!-- 主体：牌库 + 当前套牌 -->
+      <div class="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
+        <!-- 牌库网格 -->
+        <div id="builder-pool-pane" class="flex-1 min-h-0 flex flex-col overflow-hidden">
+          <div id="builder-pool-grid" class="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 content-start"></div>
         </div>
+
+        <!-- 当前卡组列表 + 可折叠法力曲线 -->
+        <div id="builder-deck-pane" class="w-full md:w-72 shrink-0 bg-stone-950/90 border-t md:border-t-0 md:border-l border-stone-800 p-3 sm:p-4 flex flex-col min-h-0 overflow-hidden">
+          <div class="flex items-center justify-between mb-2 shrink-0">
+            <span class="font-fantasy font-bold text-amber-200 text-sm" data-i18n="deck_current">当前套牌</span>
+            <span id="builder-deck-counter" class="px-2.5 py-0.5 rounded-full bg-amber-900/75 text-amber-200 text-xs font-extrabold">22 / 22</span>
+          </div>
+
+          <!-- 可折叠法力曲线 -->
+          <div class="mb-2.5 rounded-xl bg-stone-900 border border-stone-800 shrink-0">
+            <button id="btn-toggle-curve" type="button" class="w-full px-3 py-2 flex items-center justify-between text-xs font-semibold text-stone-300 hover:text-amber-200 transition" aria-expanded="true">
+              <span data-i18n="deck_curve">📊 法力曲线 (Mana Curve)</span>
+              <span id="curve-toggle-arrow" class="text-[11px] text-stone-400">▴</span>
+            </button>
+            <div id="builder-curve-wrap" class="px-2.5 pb-2">
+              <div id="builder-mana-curve" class="h-14 flex items-end justify-between gap-1 pt-1"></div>
+            </div>
+          </div>
+
+          <div id="builder-deck-list" class="flex-1 min-h-0 overflow-y-auto space-y-1.5 pr-1 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- 固定底部操作栏：确保 22 张计数与保存入口在任何视口下始终可达 -->
+      <div class="px-4 sm:px-6 py-3 border-t border-stone-800 bg-stone-950/90 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <button id="btn-auto-deck" type="button" class="ui-btn-secondary !min-h-[40px] !bg-indigo-900/80 !border-indigo-500/50 !text-indigo-100 hover:!bg-indigo-800" data-i18n="deck_auto">✨ 智能推荐满编</button>
+          <button id="btn-clear-deck" type="button" class="ui-btn-secondary !min-h-[40px]" data-i18n="deck_clear">清空</button>
+        </div>
+        <button id="btn-save-deck" type="button" class="ui-btn-primary !min-h-[42px] !px-5 !text-sm" data-i18n="deck_save">保存并用此套牌开战</button>
       </div>
     </div>
   </div>
 
   <!-- 弹窗 5：卡牌图鉴与全机制百科指南 -->
-  <div id="codex-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-stone-900 border-2 border-amber-500/80 rounded-2xl max-w-5xl w-full max-h-[88vh] flex flex-col shadow-2xl">
-      <div class="p-4 border-b border-stone-800 flex items-center justify-between">
-        <div>
-          <h2 class="font-fantasy text-lg sm:text-xl font-black text-amber-300"><span data-i18n="codex_title_prefix">📖 酒馆规则与</span> <span id="codex-card-count">36</span> <span data-i18n="codex_title_suffix">张全卡牌图鉴</span></h2>
-          <p class="text-xs text-stone-400" data-i18n="codex_subtitle">涵盖发现、奥秘、突袭、风怒、吸血、剧毒、战吼、亡语、沉默与地下城宝藏</p>
+  <div id="codex-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="ui-panel max-w-5xl w-full max-h-[90dvh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-4 border-b border-stone-800 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h2 class="ui-modal-title"><span data-i18n="codex_title_prefix">📖 酒馆规则与</span> <span id="codex-card-count">36</span> <span data-i18n="codex_title_suffix">张全卡牌图鉴</span></h2>
+          <p class="ui-helper-text mt-0.5" data-i18n="codex_subtitle">涵盖发现、奥秘、突袭、风怒、吸血、剧毒、战吼、亡语、沉默与地下城宝藏</p>
         </div>
-        <button id="btn-close-codex" type="button" class="px-3 py-1 rounded bg-stone-800 hover:bg-stone-700 text-amber-200 text-xs font-bold" data-i18n="close">关闭</button>
+        <button id="btn-close-codex" type="button" class="ui-btn-ghost shrink-0" data-i18n="close">关闭</button>
       </div>
-      <div class="p-4 overflow-y-auto space-y-4 text-xs">
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-          <div class="p-2.5 rounded-lg bg-stone-950 border border-stone-800" data-i18n-html="rule_discover"><strong class="text-purple-300">✨ 发现：</strong>从三张符合条件的随机卡牌中选择一张置入你的手牌。</div>
-          <div class="p-2.5 rounded-lg bg-stone-950 border border-stone-800" data-i18n-html="rule_secret"><strong class="text-pink-300">❓ 奥秘：</strong>隐藏法术，当对手在回合中触发特定条件时自动揭晓生效。</div>
-          <div class="p-2.5 rounded-lg bg-stone-950 border border-stone-800" data-i18n-html="rule_rush"><strong class="text-emerald-300">🏃 突袭 / ⚡冲锋：</strong>突袭登场当回合可攻击随从；冲锋可直接攻击英雄。</div>
-          <div class="p-2.5 rounded-lg bg-stone-950 border border-stone-800" data-i18n-html="rule_lifesteal"><strong class="text-rose-300">🩸 吸血：</strong>造成伤害时，为你的英雄恢复等量的生命值。</div>
-          <div class="p-2.5 rounded-lg bg-stone-950 border border-stone-800" data-i18n-html="rule_poisonous"><strong class="text-lime-300">☠️ 剧毒：</strong>消灭任何受到该随从伤害的非圣盾随从。</div>
-          <div class="p-2.5 rounded-lg bg-stone-950 border border-stone-800" data-i18n-html="rule_windfury"><strong class="text-teal-300">🌪️ 风怒：</strong>每个回合可以发起两次攻击！</div>
-          <div class="p-2.5 rounded-lg bg-stone-950 border border-stone-800" data-i18n-html="rule_taunt"><strong class="text-amber-300">🛡️ 嘲讽 / ✨圣盾：</strong>嘲讽强制优先受击；圣盾免疫第一次任意伤害。</div>
-          <div class="p-2.5 rounded-lg bg-stone-950 border border-stone-800" data-i18n-html="rule_freeze"><strong class="text-sky-300">❄️ 冻结 / 🔇沉默：</strong>冻结跳过下次攻击；沉默抹除随从所有词条与增益。</div>
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-5 text-xs flex-1 min-h-0">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 leading-relaxed">
+          <div class="p-3 rounded-xl bg-stone-950/90 border border-stone-800" data-i18n-html="rule_discover"><strong class="text-purple-300">✨ 发现：</strong>从三张符合条件的随机卡牌中选择一张置入你的手牌。</div>
+          <div class="p-3 rounded-xl bg-stone-950/90 border border-stone-800" data-i18n-html="rule_secret"><strong class="text-pink-300">❓ 奥秘：</strong>隐藏法术，当对手在回合中触发特定条件时自动揭晓生效。</div>
+          <div class="p-3 rounded-xl bg-stone-950/90 border border-stone-800" data-i18n-html="rule_rush"><strong class="text-emerald-300">🏃 突袭 / ⚡冲锋：</strong>突袭登场当回合可攻击随从；冲锋可直接攻击英雄。</div>
+          <div class="p-3 rounded-xl bg-stone-950/90 border border-stone-800" data-i18n-html="rule_lifesteal"><strong class="text-rose-300">🩸 吸血：</strong>造成伤害时，为你的英雄恢复等量的生命值。</div>
+          <div class="p-3 rounded-xl bg-stone-950/90 border border-stone-800" data-i18n-html="rule_poisonous"><strong class="text-lime-300">☠️ 剧毒：</strong>消灭任何受到该随从伤害的非圣盾随从。</div>
+          <div class="p-3 rounded-xl bg-stone-950/90 border border-stone-800" data-i18n-html="rule_windfury"><strong class="text-teal-300">🌪️ 风怒：</strong>每个回合可以发起两次攻击！</div>
+          <div class="p-3 rounded-xl bg-stone-950/90 border border-stone-800" data-i18n-html="rule_taunt"><strong class="text-amber-300">🛡️ 嘲讽 / ✨圣盾：</strong>嘲讽强制优先受击；圣盾免疫第一次任意伤害。</div>
+          <div class="p-3 rounded-xl bg-stone-950/90 border border-stone-800" data-i18n-html="rule_freeze"><strong class="text-sky-300">❄️ 冻结 / 🔇沉默：</strong>冻结跳过下次攻击；沉默抹除随从所有词条与增益。</div>
         </div>
         <div>
-          <h3 class="font-bold text-amber-200 mb-2 text-sm" data-i18n="codex_pool_title">全收集牌池与巫妖王专属衍生牌一览：</h3>
+          <h3 class="ui-section-title mb-3" data-i18n="codex_pool_title">全收集牌池与巫妖王专属衍生牌一览：</h3>
           <div id="codex-card-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3"></div>
         </div>
       </div>
@@ -399,12 +473,12 @@
   </div>
 
   <!-- 弹窗 6：胜负结算画面 -->
-  <div id="gameover-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-gradient-to-b from-stone-900 to-stone-950 border-2 border-amber-400 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl">
-      <div id="gameover-icon" class="text-6xl mb-2">🏆</div>
-      <h2 id="gameover-title" class="font-fantasy text-2xl sm:text-3xl font-black text-amber-300 mb-2">大获全胜！</h2>
-      <p id="gameover-desc" class="text-sm text-stone-300 mb-5">你成功击败了黑曜龙王，守护了酒馆的荣耀！</p>
-      <div id="gameover-stats" class="grid grid-cols-3 gap-2 mb-5 bg-stone-950/90 p-3 rounded-xl border border-stone-800 text-xs">
+  <div id="gameover-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+    <div class="ui-panel max-w-md w-full p-5 sm:p-6 text-center max-h-[90dvh] overflow-y-auto">
+      <div id="gameover-icon" class="text-5xl sm:text-6xl mb-2">🏆</div>
+      <h2 id="gameover-title" class="ui-modal-title mb-2">大获全胜！</h2>
+      <p id="gameover-desc" class="ui-body-text mb-5">你成功击败了黑曜龙王，守护了酒馆的荣耀！</p>
+      <div id="gameover-stats" class="grid grid-cols-3 gap-2.5 mb-5 bg-stone-950/90 p-3.5 rounded-xl border border-stone-800 text-xs">
         <div><div class="text-stone-400" data-i18n="stat_turns">总回合数</div><div id="stat-turns" class="font-bold text-amber-200 text-base">8</div></div>
         <div><div class="text-stone-400" data-i18n="stat_cards">打出卡牌</div><div id="stat-cards" class="font-bold text-sky-300 text-base">12</div></div>
         <div><div class="text-stone-400" data-i18n="stat_wins">累计胜场</div><div id="stat-wins" class="font-bold text-emerald-300 text-base">1</div></div>
@@ -414,28 +488,38 @@
         <div><div class="text-stone-400" data-i18n="stat_destroyed">消灭敌方随从</div><div id="stat-destroyed" class="font-bold text-emerald-300 text-base">0</div></div>
       </div>
       <div class="flex gap-3">
-        <button id="btn-play-again" type="button" class="flex-1 py-2.5 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 hover:brightness-110 text-stone-950 font-fantasy font-black text-sm border border-amber-100 shadow-lg" data-i18n="play_again">
+        <button id="btn-play-again" type="button" class="ui-btn-primary flex-1 !px-4" data-i18n="play_again">
           再来一局
         </button>
-        <button id="btn-change-hero-end" type="button" class="flex-1 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-200 font-bold text-sm border border-amber-700/50" data-i18n="change_hero">
+        <button id="btn-change-hero-end" type="button" class="ui-btn-secondary flex-1 !min-h-[44px] sm:!min-h-[48px]" data-i18n="change_hero">
           切换职业
         </button>
       </div>
     </div>
   </div>
 
+  <!-- 弹窗 7：触屏/点击高清卡牌完整详情预览（不裁字、Esc 或点背景关闭） -->
+  <div id="card-detail-modal" class="hidden fixed inset-0 z-[85] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="card-detail-content" class="max-w-xs w-full"></div>
+  </div>
 
-  <!-- 新手引导：无全屏遮罩，不阻断换牌或职业选择 -->
+  <!-- 新手引导：固定标题 + 可滚正文 + 固定操作栏 + 窄屏可收起，无全屏遮罩 -->
   <div id="tutorial-panel" class="tutorial-panel hidden" hidden role="dialog" aria-modal="false" aria-labelledby="tutorial-title" aria-describedby="tutorial-body" aria-hidden="true">
+    <button type="button" id="btn-tutorial-expand" class="tutorial-collapsed-pill" aria-label="展开新手引导">
+      <span>📘</span><span id="tutorial-collapsed-label">引导 1/7 · 展开</span>
+    </button>
     <div class="tutorial-panel-card">
-      <div class="tutorial-toolbar" style="justify-content: space-between; margin-bottom: 0.35rem;">
-        <div>
-          <p id="tutorial-step-indicator" class="text-[11px] font-semibold text-amber-200/80 m-0">第 1 / 7 步</p>
+      <div class="tutorial-header">
+        <div class="min-w-0">
+          <p id="tutorial-step-indicator" class="text-xs font-semibold text-amber-200/80 m-0">第 1 / 7 步</p>
           <h2 id="tutorial-title" class="font-fantasy">胜利目标</h2>
         </div>
-        <button type="button" id="btn-tutorial-skip" class="tutorial-btn-skip">跳过</button>
+        <div class="tutorial-header-actions">
+          <button type="button" id="btn-tutorial-collapse" class="tutorial-btn-collapse" title="暂时收起引导以查看牌桌">收起</button>
+          <button type="button" id="btn-tutorial-skip" class="tutorial-btn-skip">跳过</button>
+        </div>
       </div>
-      <div id="tutorial-body" class="text-xs sm:text-sm text-stone-200 leading-relaxed" style="margin-bottom: 0.7rem;"></div>
+      <div id="tutorial-body" class="tutorial-body"></div>
       <div class="tutorial-actions">
         <button type="button" id="btn-tutorial-prev" class="tutorial-btn-prev">上一步</button>
         <button type="button" id="btn-tutorial-next" class="tutorial-btn-next">下一步</button>

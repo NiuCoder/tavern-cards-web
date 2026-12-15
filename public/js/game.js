@@ -872,15 +872,20 @@
     const I18N = {
       zh: {
         you: '你', lang_btn: 'EN', lang_title: '切换到 English',
-        btn_tutorial: '引导', btn_new_game: '换职/新局', btn_concede: '认输', btn_concede_confirm: '确认认输？',
-        btn_deck_builder: '组牌工坊', btn_codex: '图鉴规则', btn_log: '战报', btn_sound: '切换音效',
+        game_title: '炉石酒馆：奥术纪元', page_title: '炉石酒馆：奥术纪元 2.0 - 策略卡牌对战',
+        btn_tutorial: '引导', btn_tutorial_title: '新手引导', btn_new_game: '换职/新局', btn_concede: '认输', btn_concede_title: '认输本局', btn_concede_confirm: '确认认输？',
+        btn_deck_builder: '组牌工坊', btn_codex: '图鉴规则', btn_log: '战报', btn_sound: '切换音效', btn_more: '更多',
+        log_drawer_title: '📜 酒馆战况记录', log_close: '收起', enemy_hand_title: '敌方手牌数',
+        prop_brazier: '拨弄酒馆火盆', prop_gem: '轻敲奥术水晶', prop_mug: '畅饮炉石麦酒',
         score_wins: '胜场', dungeon_stage: '地下城第 {n} 层', enemy_deck: '敌方牌库', turn_badge: '第 {n} 回合', dungeon_badge: '🏰 地下城 {n}/3', dungeon_suffix: ' · 地下城第 {n}/3 关【{boss}】',
         difficulty_standard: '🍺 标准酒馆', difficulty_heroic: '🐉 英雄黑龙',
         sp_pill: '✨ 法伤 +{n}',
-        tip_enemy: '🐉 {boss}正在运筹出牌...', tip_target: '🎯 请点击发光边框的有效目标（按 Esc 取消）',
+        tip_enemy: '🐉 {boss}正在运筹出牌...', tip_target: '🎯 请点击高亮目标（按 Esc 取消）',
+        tip_discover: '✨ 请从三张选项中挑选一张卡牌', tip_mulligan: '🃏 请完成起手换牌',
         tip_selected: '✨ 再次点击该卡牌或点击战场中央即可打出',
         tip_default: '💡 悬停卡牌可看大图，点击或拖拽绿光牌与随从行动',
-        end_opponent: '对手回合', end_done: '回合结束 ✓', end_turn: '结束回合', end_over: '对局已结束',
+        end_opponent: '对手回合', end_mulligan: '起手换牌中', end_discover: '请选择卡牌', end_done: '回合结束 ✓', end_turn: '结束回合', end_over: '对局已结束',
+        target_default: '请选择一个有效目标', cancel_esc: '取消 (Esc)', play_drop_hint: '✨ 点击此处将卡牌打入战场 ✨',
         victory: '璀璨胜利！', victory_dungeon: '制霸地下城！', defeat: '惜败退场', draw: '同归于尽！',
         victory_desc: '精彩绝伦的博弈！你击败了{boss}，酒馆全员为你欢呼干杯！',
         victory_desc_dungeon: '不可思议！你连克三大地下城首领，夺得了酒馆最高传奇荣耀！',
@@ -894,16 +899,20 @@
         toast_discover_first: '请先完成发现选择',
         rarity_legendary: '★ 传说卡牌', rarity_epic: '◆ 史诗卡牌', rarity_rare: '● 稀有卡牌', rarity_common: '普通卡牌',
         rarity_dk: '👑死骑衍生', rarity_legendary_s: '★传说', rarity_epic_s: '史诗', rarity_rare_s: '稀有', rarity_common_s: '普通',
+        hand_legendary: '★传说', board_legendary: '🐉传说', hand_tap_play: '点击打出',
         type_minion: '随从', type_weapon: '武器', type_spell: '法术', type_secret: '奥秘',
         codex_count_suffix: '张全卡牌图鉴', freeze_suffix: '并冻结',
-        mulligan_title: '起手换牌阶段', mulligan_desc: '点击高费卡牌标上 ❌ 将换回牌库重抽，确认后立即开战！', mulligan_confirm: '确认起手 · 开始对决！',
+        mulligan_title: '起手换牌阶段', mulligan_desc: '点击不想保留的卡牌标记替换，确认后重抽并开始对局', mulligan_confirm: '确认起手',
+        mulligan_replace: '❌ 替换此牌',
         mulligan_first: '⚡ 先手开局', mulligan_second: '🪙 后手开局（确认后额外获赠 0 费幸运币）',
         discover_badge: '✨ 奥术发现 (Discover)', discover_title_spell: '挑选一张法术（法力消耗 -{n}）', discover_title_any: '挑选一张卡牌置入手牌',
-        discover_subtitle: '根据当前战局选择最理想的一张支援手牌',
-        treasure_badge: '🏰 地下城第 {n} 层突破！', treasure_title: '选择一件远古被动宝藏', treasure_subtitle: '永久强化本轮地下城征程，下一战对手：【{boss}】',
-        deck_title: '🃏 酒馆套牌构筑工坊', deck_desc: '点击左侧卡牌加入套牌，点击右侧条目移除（同名普通/稀有/史诗限2张，★传说限1张，满 22 张可开战）',
+        discover_subtitle: '根据当前战局选择最理想的一张支援手牌', discover_pick_btn: '点击收入手牌',
+        treasure_badge: '🏰 地下城第 {n} 层突破！', treasure_title: '选择一件远古被动宝藏', treasure_subtitle: '永久强化本轮地下城征程，下一战对手：【{boss}】', treasure_equip_btn: '装备宝藏 · 进入下一层',
+        deck_title: '🃏 酒馆套牌构筑工坊', deck_desc: '点击卡牌库中的卡牌加入套牌，在当前套牌中点击条目移除（同名普通/稀有/史诗限2张，★传说限1张，满 22 张可开战）',
+        deck_tab_pool: '卡牌库',
         deck_auto: '✨ 智能推荐满编', deck_clear: '清空', deck_save: '保存并用此套牌开战', deck_close: '关闭',
         deck_filter: '法力筛选:', deck_filter_all: '全部',
+        mana_f1: '0-1费', mana_f2: '2费', mana_f3: '3费', mana_f4: '4费', mana_f5: '5费', mana_f6: '6+费',
         codex_title_prefix: '📖 酒馆规则与', codex_title_suffix: '张全卡牌图鉴',
         codex_subtitle: '涵盖发现、奥秘、突袭、风怒、吸血、剧毒、战吼、亡语、沉默与地下城宝藏',
         codex_pool_title: '全收集牌池与巫妖王专属衍生牌一览：', close: '关闭',
@@ -917,14 +926,15 @@
         rule_freeze: '<strong class="text-sky-300">❄️ 冻结 / 🔇沉默：</strong>冻结跳过下次攻击；沉默抹除随从所有词条与增益。',
         newgame_title: '⚔️ 选择出战英雄与游戏模式', newgame_back: '返回牌局',
         newgame_step1: '1. 选择你的专属英雄（均配独立原画肖像与职业套牌）：', newgame_step2: '2. 选择挑战模式：', newgame_step3: '3. 先后手设置：',
+        newgame_dungeon_note: '地下城闯关需连续击败 3 名首领，前两关胜利后可三选一获得一件永久被动宝藏。',
         newgame_start: '🔥 开启全新对局',
         hero_mage_name: '大法师艾琳', hero_mage_title: '奥术法师', hero_mage_desc: '技能【火焰冲击】：2费点伤1点。擅长【远古雕文】发现减费法术、【寒冰护体】奥秘与高额法强清场。',
-        hero_paladin_name: '圣光统帅洛萨', hero_paladin_title: '圣殿骑士', hero_paladin_desc: '技能【白银援军】：2费召1/1新兵。擅长圣盾铺场、【石丘防御者】发现嘲讽、【齐利亚斯】磁力吸血与圣剑。',
+        hero_paladin_name: '圣光统帅洛萨', hero_paladin_title: '圣殿骑士', hero_paladin_desc: '技能【白银援军】：2费召1/1新兵。擅长圣盾铺场、【石丘防御者】发现嘲讽、【奇利亚斯】吸血嘲讽与圣剑。',
         hero_hunter_name: '荒野游侠雷恩', hero_hunter_title: '丛林猎手', hero_hunter_desc: '技能【稳固射击】：2费对敌英雄打2。擅长【爆炸陷阱】奥秘、【雷霆战锤】风怒双砍、剧毒与冲锋抢血。',
         diff_normal: '🍺 标准酒馆 (30血)', diff_heroic: '🐉 英雄黑龙 (40血+5甲)', diff_dungeon: '🏰 地下城闯关 (3连战+宝藏)',
         order_first: '⚡ 先手 (3张牌)', order_second: '🪙 后手 (4张+幸运币)',
-        deck_current: '当前套牌', deck_curve: '法力曲线 (Mana Curve)',
-        deck_full: '套牌已满 22 张！可点击右侧卡牌移除后再添加。', deck_limit_legendary: '传说卡牌每套牌限带 1 张！', deck_limit_copy: '同名卡牌每套牌最多携带 2 张！',
+        deck_current: '当前套牌', deck_curve: '📊 法力曲线 (Mana Curve)',
+        deck_full: '套牌已满 22 张！可先在当前套牌中移除后再添加。', deck_limit_legendary: '传说卡牌每套牌限带 1 张！', deck_limit_copy: '同名卡牌每套牌最多携带 2 张！',
         deck_need_22: '套牌需要恰好 22 张卡牌（当前 {n}/22），也可点“智能推荐满编”！', deck_saved: '✅ 专属套牌已保存，立即开启新对局！',
         toast_secret_mounted: '同名奥秘已挂载或奥秘栏已满！', toast_recruit_full: '战场随从已满，无法召唤新兵！', toast_mirror: '❓ 奥秘触发：镜像实体复制了【{name}】！',
         cards_unit: '张', deck_label: '牌库', hand_label: '手牌', deck_tooltip: '牌库抽空后每次抽牌将受到递增的疲劳伤害',
@@ -939,19 +949,24 @@
         tip_deck_remove: '点击移除 1 张', tip_enemy_hp: '敌方英雄技能：熔岩龙息（2费：造成1点伤害并获得1点护甲）', tip_hp_cost: '（当前消耗 {n} 费）',
         tip_secret_own: '已挂载奥秘：【{name}】', tip_secret_enemy: '敌方奥秘：触发特定条件时揭晓！', tip_windfury: ' · 风怒',
         tip_weapon_empty: '武器栏：打出武器牌后英雄可亲自发起攻击', board_empty_friendly: '— 我方战线（最多 7 名随从）—', board_empty_enemy: '— 敌方战线 —',
-        your_hero: '你的英雄'
+        your_hero: '你的英雄', card_inspect: '查看完整说明', tap_to_close: '点击空白处或按 Esc 关闭'
       },
       en: {
         you: 'You', lang_btn: '中文', lang_title: 'Switch to 中文',
-        btn_tutorial: 'Guide', btn_new_game: 'New Game', btn_concede: 'Concede', btn_concede_confirm: 'Confirm Concede?',
-        btn_deck_builder: 'Deck Builder', btn_codex: 'Codex & Rules', btn_log: 'Battle Log', btn_sound: 'Toggle sound',
+        game_title: 'Tavern Cards: Arcane Era', page_title: 'Tavern Cards: Arcane Era - Card Battle',
+        btn_tutorial: 'Guide', btn_tutorial_title: 'Beginner Guide', btn_new_game: 'New Game', btn_concede: 'Concede', btn_concede_title: 'Concede this match', btn_concede_confirm: 'Confirm Concede?',
+        btn_deck_builder: 'Deck Builder', btn_codex: 'Codex & Rules', btn_log: 'Battle Log', btn_sound: 'Toggle sound', btn_more: 'More',
+        log_drawer_title: '📜 Battle Log', log_close: 'Hide', enemy_hand_title: 'Enemy hand size',
+        prop_brazier: 'Poke tavern brazier', prop_gem: 'Tap arcane crystal', prop_mug: 'Drink tavern ale',
         score_wins: 'Wins', dungeon_stage: 'Dungeon Floor {n}', enemy_deck: 'Enemy Deck', turn_badge: 'Turn {n}', dungeon_badge: '🏰 Dungeon {n}/3', dungeon_suffix: ' · Dungeon Floor {n}/3 【{boss}】',
         difficulty_standard: '🍺 Standard Tavern', difficulty_heroic: '🐉 Heroic Dragon',
         sp_pill: '✨ Spell Damage +{n}',
-        tip_enemy: '🐉 {boss} is plotting their moves...', tip_target: '🎯 Click a glowing valid target (Esc to cancel)',
-        tip_selected: '✨ Click the card again or click the middle of the board to play it',
+        tip_enemy: '🐉 {boss} is plotting their moves...', tip_target: '🎯 Click a highlighted target (Esc to cancel)',
+        tip_discover: '✨ Choose one of the three cards', tip_mulligan: '🃏 Finish your opening mulligan',
+        tip_selected: '✨ Click the card again or click the center prompt to play it',
         tip_default: '💡 Hover a card for a big preview; click or drag glowing cards and minions to act',
-        end_opponent: "Opponent's Turn", end_done: 'End Turn ✓', end_turn: 'End Turn', end_over: 'Game Over',
+        end_opponent: "Opponent's Turn", end_mulligan: 'Mulligan', end_discover: 'Choose a Card', end_done: 'End Turn ✓', end_turn: 'End Turn', end_over: 'Game Over',
+        target_default: 'Choose a valid target', cancel_esc: 'Cancel (Esc)', play_drop_hint: '✨ Click here to play onto the board ✨',
         victory: 'Glorious Victory!', victory_dungeon: 'Dungeon Conquered!', defeat: 'Defeat', draw: 'Mutual Destruction!',
         victory_desc: 'A brilliant duel! You defeated {boss} — the whole tavern cheers for you!',
         victory_desc_dungeon: 'Unbelievable! You conquered all three dungeon bosses and claimed the tavern\'s highest legendary honor!',
@@ -965,16 +980,20 @@
         toast_discover_first: 'Please finish your Discover pick first',
         rarity_legendary: '★ Legendary', rarity_epic: '◆ Epic', rarity_rare: '● Rare', rarity_common: 'Common',
         rarity_dk: '👑 Death Knight', rarity_legendary_s: '★ Legendary', rarity_epic_s: 'Epic', rarity_rare_s: 'Rare', rarity_common_s: 'Common',
+        hand_legendary: '★Legend', board_legendary: '🐉Legend', hand_tap_play: 'Tap to Play',
         type_minion: 'Minion', type_weapon: 'Weapon', type_spell: 'Spell', type_secret: 'Secret',
         codex_count_suffix: 'cards in the Codex', freeze_suffix: ' and Freeze it',
-        mulligan_title: 'Mulligan Phase', mulligan_desc: 'Click expensive cards to mark ❌ — they will be shuffled back and redrawn. Confirm to start the duel!', mulligan_confirm: 'Confirm Hand · Start the Duel!',
+        mulligan_title: 'Mulligan Phase', mulligan_desc: 'Tap cards to mark for replacement, then confirm to start', mulligan_confirm: 'Confirm Hand',
+        mulligan_replace: '❌ Replace',
         mulligan_first: '⚡ Going first', mulligan_second: '🪙 Going second (you get a free 0-cost Lucky Coin after confirming)',
         discover_badge: '✨ Arcane Discover', discover_title_spell: 'Pick a spell (costs {n} less)', discover_title_any: 'Pick a card to add to your hand',
-        discover_subtitle: 'Choose the best support card for the current board',
-        treasure_badge: '🏰 Dungeon Floor {n} cleared!', treasure_title: 'Choose an ancient passive treasure', treasure_subtitle: 'Permanently empower this dungeon run. Next opponent: 【{boss}】',
-        deck_title: '🃏 Tavern Deck Builder', deck_desc: 'Click a card on the left to add it; click an entry on the right to remove it (max 2 copies, 1 for Legendaries; 22 cards to start a match)',
+        discover_subtitle: 'Choose the best support card for the current board', discover_pick_btn: 'Add to Hand',
+        treasure_badge: '🏰 Dungeon Floor {n} cleared!', treasure_title: 'Choose an ancient passive treasure', treasure_subtitle: 'Permanently empower this dungeon run. Next opponent: 【{boss}】', treasure_equip_btn: 'Equip · Next Floor',
+        deck_title: '🃏 Tavern Deck Builder', deck_desc: 'Tap cards in the pool to add; tap entries in Current Deck to remove (max 2 copies, 1 Legendary; 22 cards total)',
+        deck_tab_pool: 'Card Pool',
         deck_auto: '✨ Auto-Fill (Recommended)', deck_clear: 'Clear', deck_save: 'Save & Play This Deck', deck_close: 'Close',
         deck_filter: 'Mana filter:', deck_filter_all: 'All',
+        mana_f1: '0-1', mana_f2: '2', mana_f3: '3', mana_f4: '4', mana_f5: '5', mana_f6: '6+',
         codex_title_prefix: '📖 Tavern Rules &', codex_title_suffix: 'cards in the Codex',
         codex_subtitle: 'Covers Discover, Secrets, Rush, Windfury, Lifesteal, Poisonous, Battlecry, Deathrattle, Silence & dungeon treasures',
         codex_pool_title: 'Full collectible pool & Lich King exclusive cards:', close: 'Close',
@@ -988,14 +1007,15 @@
         rule_freeze: '<strong class="text-sky-300">❄️ Freeze / 🔇Silence:</strong> Frozen minions skip their next attack; Silence removes all keywords and buffs.',
         newgame_title: '⚔️ Choose Your Hero & Game Mode', newgame_back: 'Back to Game',
         newgame_step1: '1. Choose your hero (each with unique art and a class deck):', newgame_step2: '2. Choose a game mode:', newgame_step3: '3. Turn order:',
+        newgame_dungeon_note: 'Dungeon Run challenges 3 bosses in a row, awarding a passive treasure pick after each of the first two wins.',
         newgame_start: '🔥 Start a New Match',
         hero_mage_name: 'Archmage Eileen', hero_mage_title: 'Arcane Mage', hero_mage_desc: 'Hero Power 【Fireblast】: 2 mana, deal 1 damage. Excels at 【Primordial Glyph】 Discover discounts, 【Ice Barrier】 Secrets and big Spell Damage clears.',
         hero_paladin_name: 'Marshal Lothar', hero_paladin_title: 'Paladin', hero_paladin_desc: 'Hero Power 【Reinforce】: 2 mana, summon a 1/1 Recruit. Excels at Divine Shield boards, 【Stonehill Defender】 Taunt Discover, 【Zilliax】 Lifesteal and holy blades.',
         hero_hunter_name: 'Ranger Wren', hero_hunter_title: 'Hunter', hero_hunter_desc: 'Hero Power 【Steady Shot】: 2 mana, deal 2 damage to the enemy hero. Excels at 【Explosive Trap】 Secrets, 【Doomhammer】 Windfury double strikes, Poisonous and Charge burst.',
         diff_normal: '🍺 Standard Tavern (30 HP)', diff_heroic: '🐉 Heroic Dragon (40 HP + 5 Armor)', diff_dungeon: '🏰 Dungeon Run (3 battles + treasures)',
         order_first: '⚡ First (3 cards)', order_second: '🪙 Second (4 cards + The Coin)',
-        deck_current: 'Current Deck', deck_curve: 'Mana Curve',
-        deck_full: 'Deck is full (22 cards)! Remove a card on the right first.', deck_limit_legendary: 'Legendary cards: max 1 copy per deck!', deck_limit_copy: 'Max 2 copies of the same card per deck!',
+        deck_current: 'Current Deck', deck_curve: '📊 Mana Curve',
+        deck_full: 'Deck is full (22 cards)! Remove a card from Current Deck first.', deck_limit_legendary: 'Legendary cards: max 1 copy per deck!', deck_limit_copy: 'Max 2 copies of the same card per deck!',
         deck_need_22: 'Your deck needs exactly 22 cards (currently {n}/22). You can also tap "Auto-Fill"!', deck_saved: '✅ Your custom deck is saved — starting a new match!',
         toast_secret_mounted: 'That Secret is already active or your Secret slots are full!', toast_recruit_full: 'The board is full — cannot summon a Recruit!', toast_mirror: '❓ Secret triggered: Mirror Entity copied 【{name}】!',
         cards_unit: 'cards', deck_label: 'Deck', hand_label: 'Hand', deck_tooltip: 'When your deck is empty, each draw deals increasing fatigue damage',
@@ -1010,7 +1030,7 @@
         tip_deck_remove: 'Click to remove 1 copy', tip_enemy_hp: 'Enemy Hero Power: Molten Dragon Breath (2 mana: deal 1 damage and gain 1 Armor)', tip_hp_cost: ' (Current cost: {n} mana)',
         tip_secret_own: 'Active Secret: 【{name}】', tip_secret_enemy: 'Enemy Secret: reveals when its condition is met!', tip_windfury: ' · Windfury',
         tip_weapon_empty: 'Weapon slot: play a weapon card and your hero can attack directly', board_empty_friendly: '— Your board (max 7 minions) —', board_empty_enemy: '— Enemy board —',
-        your_hero: 'Your hero'
+        your_hero: 'Your hero', card_inspect: 'Inspect full text', tap_to_close: 'Tap outside or press Esc to close'
       }
     };
     function t(key, vars) {
@@ -1173,6 +1193,8 @@
 
     // 静态文案（data-i18n）应用到当前语言；动态文案由 renderAll / checkGameOver 等用 t() 实时取。
     function applyUILanguage() {
+      document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
+      document.title = t('page_title');
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         el.textContent = t(key);
@@ -1190,6 +1212,25 @@
         langBtn.querySelector('span:last-child').textContent = t('lang_btn');
         langBtn.title = t('lang_title');
       }
+      const menuLangLabel = document.getElementById('menu-lang-label');
+      if (menuLangLabel) {
+        menuLangLabel.textContent = currentLang === 'en' ? '切换到中文' : 'English';
+      }
+    }
+
+    function getCardTypeLabel(tpl) {
+      if (tpl.secretType) return t('type_secret');
+      if (tpl.type === 'minion') return t('type_minion');
+      if (tpl.type === 'weapon') return t('type_weapon');
+      return t('type_spell');
+    }
+
+    function getRarityShortLabel(tpl) {
+      if (tpl.id && tpl.id.startsWith('dk_')) return t('rarity_dk');
+      if (tpl.rarity === 'legendary') return t('rarity_legendary_s');
+      if (tpl.rarity === 'epic') return t('rarity_epic_s');
+      if (tpl.rarity === 'rare') return t('rarity_rare_s');
+      return t('rarity_common_s');
     }
 
     function setLanguage(lang) {
@@ -1197,7 +1238,23 @@
       try { localStorage.setItem('hs_tavern_lang', currentLang); } catch (e) {}
       applyCardLanguage(currentLang);
       applyUILanguage();
+      if (window.TutorialGuide && typeof window.TutorialGuide.setLanguage === 'function') {
+        window.TutorialGuide.setLanguage(currentLang);
+      }
       populateCodexModal();
+      if (Game.phase === 'mulligan' && !document.getElementById('mulligan-modal').classList.contains('hidden')) {
+        renderMulliganModal();
+      }
+      if (!document.getElementById('deckbuilder-modal').classList.contains('hidden')) {
+        renderDeckBuilder();
+      }
+      if (Game.activeDiscover && !document.getElementById('discover-modal').classList.contains('hidden')) {
+        renderActiveDiscoverModal();
+      }
+      if (Game.lastGameOver && !document.getElementById('gameover-modal').classList.contains('hidden')) {
+        renderGameOverTexts();
+      }
+      updateTargetingText();
       renderAll();
     }
 
@@ -1298,6 +1355,14 @@
       customDecks: {},
       builderDraft: [],
       builderFilter: 'all',
+      builderTab: 'pool',
+      builderCurveOpen: null,
+
+      // 弹窗与未提交状态保护
+      pendingNewGame: null,
+      activeDiscover: null,
+      lastGameOver: null,
+      modalStack: [],
 
       // 地下城闯关进度
       dungeonStage: 0, // 0, 1, 2
@@ -1442,34 +1507,42 @@
       });
     }
 
+    function buildCardDetailMarkup(tpl, currentCost = null, sp = 0, curAtk = null, curHp = null) {
+      const costVal = currentCost !== null ? currentCost : tpl.cost;
+      const rarityName = tpl.rarity === 'legendary' ? t('rarity_legendary') : tpl.rarity === 'epic' ? t('rarity_epic') : tpl.rarity === 'rare' ? t('rarity_rare') : t('rarity_common');
+      return `
+        <div class="hs-card-frame rounded-2xl border-2 ${tpl.rarity === 'legendary' ? 'border-amber-400' : tpl.rarity === 'epic' ? 'border-purple-400' : tpl.rarity === 'rare' ? 'border-sky-400' : 'border-stone-400'} p-3 shadow-2xl">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="w-8 h-8 rounded-full mana-crystal-orb border-2 border-sky-100 text-white font-black text-base flex items-center justify-center">${costVal}</span>
+            <span class="text-xs font-bold text-amber-200">${rarityName}</span>
+          </div>
+          <div class="h-28 rounded-xl overflow-hidden border border-amber-700/70 shadow-inner">${tpl.art}</div>
+          <div class="hs-ribbon py-1 px-2 rounded my-2 text-center font-fantasy font-black text-amber-100 text-sm">${tpl.name}</div>
+          <div class="hs-parchment rounded-lg p-3 text-xs sm:text-sm font-semibold text-center leading-relaxed min-h-[72px] flex items-center justify-center">
+            <div>${formatCardDesc(tpl, sp, true)}</div>
+          </div>
+          <div class="flex justify-between items-center mt-2.5 px-1 min-h-[26px]">
+            ${tpl.type !== 'spell'
+              ? `<span class="px-2.5 py-0.5 rounded-full atk-sword-orb text-stone-950 font-black text-xs border border-amber-950">⚔️ ${curAtk !== null ? curAtk : tpl.atk}</span>`
+              : '<span></span>'}
+            <span class="text-xs text-amber-200/85 font-bold">${getCardTypeLabel(tpl)}</span>
+            ${tpl.type === 'minion'
+              ? `<span class="px-2.5 py-0.5 rounded-full hp-blood-orb text-white border-red-950 font-black text-xs border">❤️ ${curHp !== null ? curHp : tpl.hp}</span>`
+              : tpl.type === 'weapon'
+                ? `<span class="px-2.5 py-0.5 rounded-full bg-stone-600 text-white border-stone-300 font-black text-xs border">🛡️ ${tpl.durability}</span>`
+                : '<span></span>'}
+          </div>
+        </div>
+      `;
+    }
+
     function showCardZoom(tpl, currentCost = null, sp = 0, curAtk = null, curHp = null) {
       const box = document.getElementById('card-zoom-preview');
       if (!tpl || window.innerWidth < 768) {
         box.classList.add('hidden');
         return;
       }
-      const costVal = currentCost !== null ? currentCost : tpl.cost;
-      const rarityName = tpl.rarity === 'legendary' ? t('rarity_legendary') : tpl.rarity === 'epic' ? t('rarity_epic') : tpl.rarity === 'rare' ? t('rarity_rare') : t('rarity_common');
-      box.innerHTML = `
-        <div class="hs-card-frame rounded-2xl border-2 ${tpl.rarity === 'legendary' ? 'border-amber-400' : tpl.rarity === 'epic' ? 'border-purple-400' : tpl.rarity === 'rare' ? 'border-sky-400' : 'border-stone-400'} p-2.5 shadow-2xl">
-          <div class="flex items-center justify-between mb-1">
-            <span class="w-8 h-8 rounded-full mana-crystal-orb border-2 border-sky-100 text-white font-black text-base flex items-center justify-center">${costVal}</span>
-            <span class="text-[11px] font-bold text-amber-200">${rarityName}</span>
-          </div>
-          <div class="h-28 rounded-xl overflow-hidden border-2 border-amber-700/70 shadow-inner">${tpl.art}</div>
-          <div class="hs-ribbon py-1 px-2 rounded my-1.5 text-center font-fantasy font-black text-amber-100 text-sm">${tpl.name}</div>
-          <div class="hs-parchment rounded-lg p-2.5 text-xs font-semibold text-center leading-relaxed min-h-[64px] flex items-center justify-center">
-            <div>${formatCardDesc(tpl, sp, true)}</div>
-          </div>
-          ${tpl.type !== 'spell' ? `
-            <div class="flex justify-between items-center mt-2 px-1">
-              <span class="px-2.5 py-0.5 rounded-full atk-sword-orb text-stone-950 font-black text-xs border border-amber-950">⚔️ ${curAtk !== null ? curAtk : tpl.atk}</span>
-              <span class="text-[11px] text-amber-200/80 font-bold">${tpl.type === 'minion' ? t('type_minion') : t('type_weapon')}</span>
-              <span class="px-2.5 py-0.5 rounded-full ${tpl.type === 'minion' ? 'hp-blood-orb text-white border-red-950' : 'bg-stone-600 text-white border-stone-300'} font-black text-xs border">${tpl.type === 'minion' ? `❤️ ${curHp !== null ? curHp : tpl.hp}` : `🛡️ ${tpl.durability}`}</span>
-            </div>
-          ` : ''}
-        </div>
-      `;
+      box.innerHTML = buildCardDetailMarkup(tpl, currentCost, sp, curAtk, curHp);
       box.classList.remove('hidden');
       box.classList.add('flex');
     }
@@ -1478,6 +1551,23 @@
       const box = document.getElementById('card-zoom-preview');
       box.classList.add('hidden');
       box.classList.remove('flex');
+    }
+
+    function openCardDetailModal(tpl, currentCost = null, sp = 0, curAtk = null, curHp = null) {
+      const modal = document.getElementById('card-detail-modal');
+      const content = document.getElementById('card-detail-content');
+      if (!modal || !content || !tpl) return;
+      hideCardZoom();
+      content.innerHTML = `
+        ${buildCardDetailMarkup(tpl, currentCost, sp, curAtk, curHp)}
+        <div class="text-center mt-2.5 text-xs text-stone-300">${t('tap_to_close')}</div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeCardDetailModal() {
+      const modal = document.getElementById('card-detail-modal');
+      if (modal) modal.classList.add('hidden');
     }
 
     let toastTimer = null;
@@ -1565,7 +1655,7 @@
 
     function getEnemyBossName() {
       if (Game.enemy && Game.enemy.bossCfg) return Game.enemy.bossCfg.name;
-      return '黑曜龙王';
+      return currentLang === 'en' ? 'Obsidian Dragonlord' : '黑曜龙王';
     }
 
     // =========================================================================
@@ -1819,6 +1909,87 @@
     // =========================================================================
     // 7. 【发现（Discover）】弹窗与【地下城宝藏】三选一结算
     // =========================================================================
+    function renderActiveDiscoverModal() {
+      const state = Game.activeDiscover;
+      if (!state) return;
+      const modal = document.getElementById('discover-modal');
+      const grid = document.getElementById('discover-options');
+      grid.innerHTML = '';
+
+      if (state.mode === 'card') {
+        document.getElementById('discover-badge').textContent = t('discover_badge');
+        document.getElementById('discover-title').textContent = state.costDiscount > 0
+          ? t('discover_title_spell', { n: state.costDiscount })
+          : t('discover_title_any');
+        document.getElementById('discover-subtitle').textContent = t('discover_subtitle');
+
+        state.cardIds.forEach(cid => {
+          const tpl = CARD_DB[cid];
+          const finalCost = Math.max(0, tpl.cost - state.costDiscount);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'hs-card-frame card-grid-shell card-grid-discover rounded-2xl border border-amber-500/60 hover:border-amber-300 p-3 text-left transition hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(250,204,21,0.45)]';
+          btn.innerHTML = `
+            <div class="w-full flex items-center justify-between">
+              <span class="w-7 h-7 rounded-full mana-crystal-orb border-2 border-white text-white font-black text-sm flex items-center justify-center">${finalCost}</span>
+              <span class="text-xs font-bold text-amber-200">${getRarityShortLabel(tpl)} · ${getCardTypeLabel(tpl)}</span>
+            </div>
+            <div class="w-full h-full rounded-xl overflow-hidden border border-amber-700/70">${tpl.art}</div>
+            <div class="w-full hs-ribbon px-2 rounded flex items-center justify-center font-fantasy font-black text-amber-100 text-sm truncate">${tpl.name}</div>
+            <div class="w-full hs-parchment card-desc-box rounded-lg px-2.5 py-2 text-xs font-semibold leading-snug">
+              <div>${formatCardDesc(tpl, getSpellPower(Game.player), true)}</div>
+            </div>
+            <div class="w-full flex justify-between items-center text-xs font-black">
+              ${tpl.type !== 'spell' ? `<span class="px-2 py-0.5 rounded-full atk-sword-orb text-stone-950">⚔️ ${tpl.atk}</span>` : '<span class="w-10"></span>'}
+              <span class="text-amber-200 font-bold">${t('discover_pick_btn')}</span>
+              ${tpl.type === 'minion' ? `<span class="px-2 py-0.5 rounded-full hp-blood-orb text-white">❤️ ${tpl.hp}</span>` : tpl.type === 'weapon' ? `<span class="px-2 py-0.5 rounded-full bg-stone-600 text-white">🛡️ ${tpl.durability}</span>` : '<span class="w-10"></span>'}
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            SoundFX.cardDraw();
+            if (Game.player.hand.length < 10) {
+              Game.player.hand.push(createCardInstance(tpl.id, finalCost));
+              addLog(logT('discover_pick', { name: tpl.name }), 'player', '✨');
+            } else {
+              showSpeechToast(t('toast_hand_full'));
+            }
+            Game.activeDiscover = null;
+            modal.classList.add('hidden');
+            Game.phase = state.prevPhase === 'discover' ? 'player' : state.prevPhase;
+            renderAll();
+          });
+          grid.appendChild(btn);
+        });
+      } else if (state.mode === 'treasure') {
+        document.getElementById('discover-badge').textContent = t('treasure_badge', { n: Game.dungeonStage });
+        document.getElementById('discover-title').textContent = t('treasure_title');
+        document.getElementById('discover-subtitle').textContent = t('treasure_subtitle', { boss: DUNGEON_BOSSES[Game.dungeonStage].name });
+
+        state.treasureIds.forEach(tid => {
+          const tr = PASSIVE_TREASURES.find(x => x.id === tid);
+          if (!tr) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'hs-card-frame rounded-2xl border border-amber-500/60 hover:border-emerald-300 p-4 text-center transition hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(52,211,153,0.45)] flex flex-col items-center justify-between gap-3';
+          btn.innerHTML = `
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/30 to-purple-900/60 border border-amber-300/80 flex items-center justify-center text-4xl shadow-lg">${tr.icon}</div>
+            <div class="font-fantasy font-black text-base text-amber-200">${tr.name}</div>
+            <div class="hs-parchment rounded-xl p-3 text-xs font-semibold leading-relaxed w-full flex-1 flex items-center justify-center">${tr.desc}</div>
+            <span class="px-4 py-1.5 rounded-xl bg-amber-500 text-stone-950 font-black text-xs">${t('treasure_equip_btn')}</span>
+          `;
+          btn.addEventListener('click', () => {
+            Game.activeTreasures.push(tr.id);
+            Game.activeDiscover = null;
+            modal.classList.add('hidden');
+            startCurrentBattle();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      modal.classList.remove('hidden');
+    }
+
     function openDiscoverCardModal(poolType, costDiscount = 0) {
       const prevPhase = Game.phase;
       Game.phase = 'discover';
@@ -1833,90 +2004,57 @@
         candidates = candidates.filter(c => c.rarity === 'legendary' || c.rarity === 'epic');
       }
 
-      // 随机洗出 3 张不重复卡牌
       const shuffled = [...candidates].sort(() => Math.random() - 0.5).slice(0, 3);
+      Game.activeDiscover = {
+        mode: 'card',
+        cardIds: shuffled.map(c => c.id),
+        costDiscount,
+        prevPhase
+      };
 
-      const modal = document.getElementById('discover-modal');
-      document.getElementById('discover-badge').textContent = t('discover_badge');
-      document.getElementById('discover-title').textContent = costDiscount > 0 ? t('discover_title_spell', { n: costDiscount }) : t('discover_title_any');
-      document.getElementById('discover-subtitle').textContent = t('discover_subtitle');
-
-      const grid = document.getElementById('discover-options');
-      grid.innerHTML = '';
-
-      shuffled.forEach(tpl => {
-        const finalCost = Math.max(0, tpl.cost - costDiscount);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'hs-card-frame rounded-2xl border-2 border-amber-400 hover:border-yellow-200 p-3 text-left transition hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(250,204,21,0.65)] flex flex-col justify-between';
-        btn.innerHTML = `
-          <div class="w-full flex items-center justify-between mb-1.5">
-            <span class="w-8 h-8 rounded-full mana-crystal-orb border-2 border-white text-white font-black text-base flex items-center justify-center">${finalCost}</span>
-            <span class="text-xs font-bold text-amber-300">${tpl.rarity === 'legendary' ? '★ 传说' : tpl.rarity === 'epic' ? '◆ 史诗' : tpl.rarity === 'rare' ? '● 稀有' : '普通'}</span>
-          </div>
-          <div class="w-full h-28 rounded-xl overflow-hidden border-2 border-amber-700/70 mb-2">${tpl.art}</div>
-          <div class="w-full hs-ribbon py-1 px-2 rounded text-center font-fantasy font-black text-amber-100 text-sm mb-1.5">${tpl.name}</div>
-          <div class="w-full hs-parchment rounded-lg p-2.5 text-xs font-semibold text-center leading-snug min-h-[56px] flex items-center justify-center">
-            <div>${formatCardDesc(tpl, getSpellPower(Game.player), true)}</div>
-          </div>
-          <div class="w-full flex justify-between items-center mt-2 text-xs font-black">
-            ${tpl.type !== 'spell' ? `<span class="px-2 py-0.5 rounded-full atk-sword-orb text-stone-950">⚔️ ${tpl.atk}</span>` : '<span></span>'}
-            <span class="text-amber-200">点击收入手牌</span>
-            ${tpl.type === 'minion' ? `<span class="px-2 py-0.5 rounded-full hp-blood-orb text-white">❤️ ${tpl.hp}</span>` : tpl.type === 'weapon' ? `<span class="px-2 py-0.5 rounded-full bg-stone-600 text-white">🛡️ ${tpl.durability}</span>` : '<span></span>'}
-          </div>
-        `;
-        btn.addEventListener('click', () => {
-          SoundFX.cardDraw();
-          if (Game.player.hand.length < 10) {
-            Game.player.hand.push(createCardInstance(tpl.id, finalCost));
-            addLog(logT('discover_pick', { name: tpl.name }), 'player', '✨');
-          } else {
-            showSpeechToast(t('toast_hand_full'));
-          }
-          modal.classList.add('hidden');
-          Game.phase = prevPhase === 'discover' ? 'player' : prevPhase;
-          renderAll();
-        });
-        grid.appendChild(btn);
-      });
-
-      modal.classList.remove('hidden');
+      renderActiveDiscoverModal();
+      renderAll();
     }
 
     function openDungeonTreasureModal() {
       Game.phase = 'discover';
       SoundFX.victory();
 
-      const available = PASSIVE_TREASURES.filter(t => !Game.activeTreasures.includes(t.id));
+      const available = PASSIVE_TREASURES.filter(tr => !Game.activeTreasures.includes(tr.id));
       const choices = [...available].sort(() => Math.random() - 0.5).slice(0, 3);
+      Game.activeDiscover = {
+        mode: 'treasure',
+        treasureIds: choices.map(tr => tr.id),
+        prevPhase: 'player'
+      };
 
-      const modal = document.getElementById('discover-modal');
-      document.getElementById('discover-badge').textContent = t('treasure_badge', { n: Game.dungeonStage });
-      document.getElementById('discover-title').textContent = t('treasure_title');
-      document.getElementById('discover-subtitle').textContent = t('treasure_subtitle', { boss: DUNGEON_BOSSES[Game.dungeonStage].name });
+      renderActiveDiscoverModal();
+      renderAll();
+    }
 
-      const grid = document.getElementById('discover-options');
-      grid.innerHTML = '';
-
-      choices.forEach(tr => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'hs-card-frame rounded-2xl border-2 border-amber-400 hover:border-emerald-300 p-4 text-center transition hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(52,211,153,0.65)] flex flex-col items-center justify-between gap-3';
-        btn.innerHTML = `
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/30 to-purple-900/60 border-2 border-amber-300 flex items-center justify-center text-4xl shadow-lg">${tr.icon}</div>
-          <div class="font-fantasy font-black text-base text-amber-200">${tr.name}</div>
-          <div class="hs-parchment rounded-xl p-3 text-xs font-semibold leading-relaxed w-full">${tr.desc}</div>
-          <span class="px-4 py-1 rounded-full bg-amber-500 text-stone-950 font-black text-xs">装备宝藏 · 进入下一层</span>
-        `;
-        btn.addEventListener('click', () => {
-          Game.activeTreasures.push(tr.id);
-          modal.classList.add('hidden');
-          startCurrentBattle();
-        });
-        grid.appendChild(btn);
-      });
-
-      modal.classList.remove('hidden');
+    function renderGameOverTexts() {
+      if (!Game.lastGameOver) return;
+      const icon = document.getElementById('gameover-icon');
+      const title = document.getElementById('gameover-title');
+      const desc = document.getElementById('gameover-desc');
+      if (Game.lastGameOver === 'victory') {
+        icon.textContent = '🏆';
+        title.textContent = Game.difficulty === 'dungeon' ? t('victory_dungeon') : t('victory');
+        title.className = 'ui-modal-title !text-amber-300 mb-2';
+        desc.textContent = Game.difficulty === 'dungeon'
+          ? t('victory_desc_dungeon')
+          : t('victory_desc', { boss: getEnemyBossName() });
+      } else if (Game.lastGameOver === 'draw') {
+        icon.textContent = '⚖️';
+        title.textContent = t('draw');
+        title.className = 'ui-modal-title !text-sky-300 mb-2';
+        desc.textContent = t('draw_desc');
+      } else {
+        icon.textContent = '💀';
+        title.textContent = t('defeat');
+        title.className = 'ui-modal-title !text-red-400 mb-2';
+        desc.textContent = t('defeat_desc', { boss: getEnemyBossName() });
+      }
     }
 
     function checkGameOver() {
@@ -1942,33 +2080,20 @@
       renderAll();
 
       const modal = document.getElementById('gameover-modal');
-      const icon = document.getElementById('gameover-icon');
-      const title = document.getElementById('gameover-title');
-      const desc = document.getElementById('gameover-desc');
 
       if (eDead && !pDead) {
         Game.wins += 1;
         savePersistentData();
         SoundFX.victory();
-        icon.textContent = '🏆';
-        title.textContent = Game.difficulty === 'dungeon' ? t('victory_dungeon') : t('victory');
-        title.className = 'font-fantasy text-2xl sm:text-3xl font-black text-amber-300 mb-2';
-        desc.textContent = Game.difficulty === 'dungeon'
-          ? t('victory_desc_dungeon')
-          : t('victory_desc', { boss: getEnemyBossName() });
+        Game.lastGameOver = 'victory';
       } else if (pDead && eDead) {
         SoundFX.defeat();
-        icon.textContent = '⚖️';
-        title.textContent = t('draw');
-        title.className = 'font-fantasy text-2xl sm:text-3xl font-black text-sky-300 mb-2';
-        desc.textContent = t('draw_desc');
+        Game.lastGameOver = 'draw';
       } else {
         SoundFX.defeat();
-        icon.textContent = '💀';
-        title.textContent = t('defeat');
-        title.className = 'font-fantasy text-2xl sm:text-3xl font-black text-red-400 mb-2';
-        desc.textContent = t('defeat_desc', { boss: getEnemyBossName() });
+        Game.lastGameOver = 'defeat';
       }
+      renderGameOverTexts();
 
       document.getElementById('stat-turns').textContent = String(Game.turnNumber);
       document.getElementById('stat-cards').textContent = String(Game.cardsPlayedCount);
@@ -2034,6 +2159,27 @@
       const em = Game.enemy.board.find(m => m.uid === targetId);
       if (em) return { kind: 'minion', minion: em, side: Game.enemy, id: em.uid, label: `【${em.name}】` };
       return null;
+    }
+
+    function updateTargetingText() {
+      if (!Game.pendingAction) return;
+      const el = document.getElementById('targeting-text');
+      if (!el) return;
+      if (Game.pendingAction.kind === 'card') {
+        const card = Game.player && Game.player.hand.find(c => c.uid === Game.pendingAction.cardUid);
+        const tpl = card ? CARD_DB[card.cardId] : null;
+        el.textContent = tpl ? t('target_spell', { name: tpl.name }) : t('target_default');
+      } else if (Game.pendingAction.kind === 'heropower') {
+        const cfg = HERO_CLASSES[Game.heroClass];
+        el.textContent = t('target_hero_power', { name: cfg.skillName });
+      } else if (Game.pendingAction.kind === 'attack') {
+        const atkMinion = Game.pendingAction.sourceUid === 'player-hero'
+          ? null
+          : (Game.player && Game.player.board.find(x => x.uid === Game.pendingAction.sourceUid));
+        el.textContent = atkMinion && atkMinion.summonedThisTurn && atkMinion.rush && !atkMinion.charge
+          ? t('target_rush')
+          : t('target_attack');
+      }
     }
 
     function clearPendingSelection() {
@@ -2997,6 +3143,8 @@
       Game.minionsDestroyed = 0;
       Game.phase = 'mulligan';
       Game.mulliganChoices = [];
+      Game.activeDiscover = null;
+      Game.lastGameOver = null;
       Game.historyItems = [];
       renderHistoryStrip();
 
@@ -3008,6 +3156,8 @@
       document.getElementById('newgame-modal').classList.add('hidden');
       document.getElementById('deckbuilder-modal').classList.add('hidden');
       document.getElementById('discover-modal').classList.add('hidden');
+      closeCardDetailModal();
+      Game.modalStack = [];
 
       const extraDraw = Game.activeTreasures.includes('astral_crystal') ? 1 : 0;
       const startCount = (Game.turnOrder === 'second' ? 4 : 3) + extraDraw;
@@ -3034,21 +3184,33 @@
         const tpl = CARD_DB[card.cardId];
         const marked = Game.mulliganChoices.includes(idx);
         const cardEl = document.createElement('div');
-        cardEl.className = `hs-card-frame relative w-28 sm:w-32 h-42 sm:h-48 rounded-xl border-2 ${marked ? 'border-red-500 opacity-75' : 'border-amber-400'} p-1.5 flex flex-col justify-between cursor-pointer transition hover:scale-105 shadow-xl`;
+        cardEl.className = `hs-card-frame card-grid-shell card-grid-mulligan relative rounded-xl border-2 ${marked ? 'border-red-500/90 opacity-85' : 'border-amber-500/65 hover:border-amber-300'} p-2 cursor-pointer transition-transform hover:-translate-y-1 shadow-xl text-left`;
         cardEl.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="w-6 h-6 rounded-full mana-crystal-orb border border-sky-100 text-white font-black text-xs flex items-center justify-center">${card.cost}</span>
-            <span class="text-[10px] text-amber-200 font-semibold">${tpl.type === 'minion' ? '随从' : tpl.type === 'weapon' ? '武器' : '法术'}</span>
+          <div class="flex items-center justify-between gap-1">
+            <span class="w-6 h-6 rounded-full mana-crystal-orb border border-sky-100 text-white font-black text-xs flex items-center justify-center shrink-0">${card.cost}</span>
+            <span class="text-[11px] text-amber-200 font-semibold truncate">${getCardTypeLabel(tpl)}</span>
+            <button type="button" class="mulligan-inspect-btn w-6 h-6 rounded-md bg-stone-900/80 hover:bg-stone-700 text-amber-200 text-[11px] flex items-center justify-center border border-stone-600/60 shrink-0" title="${t('card_inspect')}" aria-label="${t('card_inspect')}">🔍</button>
           </div>
-          <div class="h-16 rounded-lg overflow-hidden border border-amber-700/60 my-1">${tpl.art}</div>
-          <div class="hs-ribbon py-0.5 px-1 rounded font-bold text-[11px] text-amber-100 truncate">${tpl.name}</div>
-          <div class="hs-parchment rounded p-1 text-[10px] font-semibold leading-tight line-clamp-2 h-8 flex items-center justify-center"><div>${formatCardDesc(tpl, 0, true)}</div></div>
-          <div class="flex justify-between items-center text-xs font-extrabold mt-0.5">
-            ${tpl.type !== 'spell' ? `<span class="px-1.5 rounded-full atk-sword-orb text-stone-950">⚔️${tpl.atk}</span>` : '<span></span>'}
-            ${tpl.type === 'minion' ? `<span class="px-1.5 rounded-full hp-blood-orb text-white">❤️${tpl.hp}</span>` : tpl.type === 'weapon' ? `<span class="px-1.5 rounded-full bg-stone-600 text-white">🛡️${tpl.durability}</span>` : '<span></span>'}
+          <div class="h-full rounded-lg overflow-hidden border border-amber-700/60">${tpl.art}</div>
+          <div class="hs-ribbon px-1.5 rounded font-bold text-xs text-amber-100 flex items-center justify-center truncate">${tpl.name}</div>
+          <div class="hs-parchment card-desc-box rounded px-1.5 py-1 text-[11px] font-semibold leading-snug">
+            <div>${formatCardDesc(tpl, 0, true)}</div>
           </div>
-          ${marked ? `<div class="absolute inset-0 bg-black/60 rounded-xl flex items-center justify-center"><span class="px-2.5 py-1 rounded-full bg-red-600 text-white font-black text-xs border border-red-200 shadow-lg">❌ 替换此牌</span></div>` : ''}
+          <div class="flex justify-between items-center text-xs font-extrabold">
+            ${tpl.type !== 'spell' ? `<span class="px-1.5 py-0.5 rounded-full atk-sword-orb text-stone-950 leading-none">⚔️${tpl.atk}</span>` : '<span class="opacity-0 select-none">⚔️0</span>'}
+            ${tpl.type === 'minion' ? `<span class="px-1.5 py-0.5 rounded-full hp-blood-orb text-white leading-none">❤️${tpl.hp}</span>` : tpl.type === 'weapon' ? `<span class="px-1.5 py-0.5 rounded-full bg-stone-600 text-white leading-none">🛡️${tpl.durability}</span>` : '<span class="opacity-0 select-none">❤️0</span>'}
+          </div>
+          ${marked ? `<div class="absolute inset-0 bg-black/60 rounded-xl flex items-center justify-center pointer-events-none"><span class="px-2.5 py-1 rounded-full bg-red-600 text-white font-black text-xs border border-red-200 shadow-lg">${t('mulligan_replace')}</span></div>` : ''}
         `;
+        const inspectBtn = cardEl.querySelector('.mulligan-inspect-btn');
+        if (inspectBtn) {
+          inspectBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            openCardDetailModal(tpl, card.cost, 0);
+          });
+        }
+        cardEl.addEventListener('mouseenter', () => showCardZoom(tpl, card.cost, 0));
+        cardEl.addEventListener('mouseleave', hideCardZoom);
         cardEl.addEventListener('click', () => {
           SoundFX.cardDraw();
           if (Game.mulliganChoices.includes(idx)) {
@@ -3062,6 +3224,7 @@
       });
 
       modal.classList.remove('hidden');
+      document.body.classList.add('mulligan-open');
     }
 
     function confirmMulligan() {
@@ -3089,25 +3252,66 @@
       }
 
       document.getElementById('mulligan-modal').classList.add('hidden');
+      document.body.classList.remove('mulligan-open');
+      hideCardZoom();
       addLog(logT('game_start', { hero: HERO_CLASSES[Game.heroClass].name, boss: getEnemyBossName() }), 'event', '🍺');
       startPlayerTurn();
+    }
+
+    function setDeckBuilderTab(tab) {
+      Game.builderTab = tab === 'deck' ? 'deck' : 'pool';
+      const modal = document.getElementById('deckbuilder-modal');
+      if (modal) modal.dataset.activeTab = Game.builderTab;
+      const poolBtn = document.getElementById('btn-tab-pool');
+      const deckBtn = document.getElementById('btn-tab-deck');
+      if (poolBtn && deckBtn) {
+        const isPool = Game.builderTab === 'pool';
+        poolBtn.className = `flex-1 min-h-[38px] rounded-lg text-xs transition ${isPool ? 'bg-amber-500 text-stone-950 font-extrabold' : 'bg-stone-800 text-stone-200 font-bold border border-stone-700'}`;
+        deckBtn.className = `flex-1 min-h-[38px] rounded-lg text-xs transition ${!isPool ? 'bg-amber-500 text-stone-950 font-extrabold' : 'bg-stone-800 text-stone-200 font-bold border border-stone-700'}`;
+      }
+    }
+
+    function syncDeckBuilderCurveVisibility() {
+      const isCompact = window.innerWidth < 768 || window.innerHeight < 560;
+      const isOpen = Game.builderCurveOpen === null ? !isCompact : Boolean(Game.builderCurveOpen);
+      const wrap = document.getElementById('builder-curve-wrap');
+      const arrow = document.getElementById('curve-toggle-arrow');
+      const btn = document.getElementById('btn-toggle-curve');
+      if (wrap) wrap.classList.toggle('hidden', !isOpen);
+      if (arrow) arrow.textContent = isOpen ? '▴' : '▾';
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
     // 组牌工坊渲染与交互
     function openDeckBuilder() {
       Game.builderDraft = getPlayerDeckCardIds(Game.heroClass);
+      Game.builderTab = 'pool';
+      Game.builderCurveOpen = null;
+      setDeckBuilderTab('pool');
+      syncDeckBuilderCurveVisibility();
       renderDeckBuilder();
-      document.getElementById('deckbuilder-modal').classList.remove('hidden');
+      pushModal('deckbuilder-modal');
     }
 
     function renderDeckBuilder() {
       const poolGrid = document.getElementById('builder-pool-grid');
       const deckList = document.getElementById('builder-deck-list');
       const counter = document.getElementById('builder-deck-counter');
+      const counterTop = document.getElementById('builder-deck-counter-top');
+      const tabCount = document.getElementById('builder-tab-count');
       const curveBox = document.getElementById('builder-mana-curve');
 
-      counter.textContent = `${Game.builderDraft.length} / 22`;
-      counter.className = `px-2.5 py-0.5 rounded-full text-xs font-extrabold ${Game.builderDraft.length === 22 ? 'bg-emerald-800 text-emerald-100 border border-emerald-400' : 'bg-amber-900/80 text-amber-200 border border-amber-500'}`;
+      const countText = `${Game.builderDraft.length} / 22`;
+      const countClass = `px-2.5 py-0.5 rounded-full text-xs font-extrabold ${Game.builderDraft.length === 22 ? 'bg-emerald-800 text-emerald-100 border border-emerald-400' : 'bg-amber-900/80 text-amber-200 border border-amber-500'}`;
+      if (counter) {
+        counter.textContent = countText;
+        counter.className = countClass;
+      }
+      if (counterTop) {
+        counterTop.textContent = countText;
+        counterTop.className = countClass;
+      }
+      if (tabCount) tabCount.textContent = String(Game.builderDraft.length);
 
       // 统计每张牌已选张数
       const counts = {};
@@ -3134,7 +3338,7 @@
         curveBox.appendChild(col);
       });
 
-      // 渲染左侧收藏池
+      // 渲染收藏池（统一 5 行对齐）
       poolGrid.innerHTML = '';
       Object.values(CARD_DB)
         .filter(c => c.collectible)
@@ -3152,20 +3356,28 @@
           const full = owned >= limit || Game.builderDraft.length >= 22;
 
           const card = document.createElement('div');
-          card.className = `hs-card-frame p-2 rounded-xl border-2 ${owned > 0 ? 'border-amber-400' : 'border-stone-700'} flex flex-col justify-between gap-1 cursor-pointer transition hover:scale-[1.03] ${full && owned >= limit ? 'opacity-65' : ''}`;
+          card.className = `hs-card-frame card-grid-shell card-grid-catalog p-2 rounded-xl border ${owned > 0 ? 'border-amber-400/90 ring-1 ring-amber-400/35' : 'border-stone-700'} cursor-pointer transition-transform hover:-translate-y-0.5 ${full && owned >= limit ? 'opacity-65' : ''}`;
           card.innerHTML = `
-            <div class="flex items-center justify-between">
-              <span class="w-6 h-6 rounded-full mana-crystal-orb text-white font-black text-xs flex items-center justify-center border border-sky-200">${tpl.cost}</span>
+            <div class="flex items-center justify-between gap-1">
+              <span class="w-6 h-6 rounded-full mana-crystal-orb text-white font-black text-xs flex items-center justify-center border border-sky-200 shrink-0">${tpl.cost}</span>
               <span class="px-1.5 py-0.5 rounded bg-stone-950 text-[10px] font-bold ${owned > 0 ? 'text-emerald-300' : 'text-stone-400'}">${owned}/${limit}</span>
+              <button type="button" class="catalog-inspect-btn w-6 h-6 rounded-md bg-stone-900/80 hover:bg-stone-700 text-amber-200 text-[11px] flex items-center justify-center border border-stone-600/60 shrink-0" title="${t('card_inspect')}" aria-label="${t('card_inspect')}">🔍</button>
             </div>
-            <div class="h-14 rounded-lg overflow-hidden border border-amber-800/60">${tpl.art}</div>
-            <div class="hs-ribbon py-0.5 px-1 rounded text-center font-bold text-amber-100 text-xs truncate">${tpl.name}</div>
-            <div class="hs-parchment rounded p-1.5 text-[10px] font-semibold text-center leading-tight min-h-[38px] flex items-center justify-center"><div>${formatCardDesc(tpl, 0, true)}</div></div>
-            <div class="flex justify-between text-[10px] font-extrabold text-amber-200 pt-0.5">
-              <span>${tpl.type === 'minion' ? `⚔️${tpl.atk} ❤️${tpl.hp}` : tpl.type === 'weapon' ? `⚔️${tpl.atk} 🛡️${tpl.durability}` : '✨ 法术'}</span>
-              <span>${tpl.rarity === 'legendary' ? '★传说' : tpl.rarity === 'epic' ? '史诗' : tpl.rarity === 'rare' ? '稀有' : '普通'}</span>
+            <div class="h-full rounded-lg overflow-hidden border border-amber-800/60">${tpl.art}</div>
+            <div class="hs-ribbon px-1 rounded flex items-center justify-center font-bold text-amber-100 text-xs truncate">${tpl.name}</div>
+            <div class="hs-parchment card-desc-box rounded p-1.5 text-[10.5px] font-semibold leading-snug"><div>${formatCardDesc(tpl, 0, true)}</div></div>
+            <div class="flex justify-between items-center text-[10px] font-extrabold text-amber-200">
+              <span>${tpl.type === 'minion' ? `⚔️${tpl.atk} ❤️${tpl.hp}` : tpl.type === 'weapon' ? `⚔️${tpl.atk} 🛡️${tpl.durability}` : `✨ ${getCardTypeLabel(tpl)}`}</span>
+              <span class="truncate">${getRarityShortLabel(tpl)}</span>
             </div>
           `;
+          const inspectBtn = card.querySelector('.catalog-inspect-btn');
+          if (inspectBtn) {
+            inspectBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              openCardDetailModal(tpl, tpl.cost, 0);
+            });
+          }
           card.addEventListener('click', () => {
             if (Game.builderDraft.length >= 22) {
               SoundFX.errorWarn();
@@ -3184,7 +3396,7 @@
           poolGrid.appendChild(card);
         });
 
-      // 渲染右侧已选条形清单
+      // 渲染已选条形清单
       deckList.innerHTML = '';
       Object.keys(counts)
         .map(cid => CARD_DB[cid])
@@ -3192,14 +3404,14 @@
         .forEach(tpl => {
           const qty = counts[tpl.id];
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between px-2 py-1 rounded bg-stone-900 hover:bg-red-950/60 border border-stone-700 cursor-pointer transition';
+          row.className = 'flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-red-950/60 border border-stone-700/80 cursor-pointer transition';
           row.title = t('tip_deck_remove');
           row.innerHTML = `
             <div class="flex items-center gap-2 truncate">
               <span class="w-5 h-5 rounded-full mana-crystal-orb text-white font-black text-[10px] flex items-center justify-center shrink-0">${tpl.cost}</span>
               <span class="font-semibold text-amber-100 truncate">${tpl.name}</span>
             </div>
-            <span class="text-amber-300 font-black ml-2">${tpl.rarity === 'legendary' ? '★' : qty > 1 ? `×${qty}` : '×1'}</span>
+            <span class="text-amber-300 font-black ml-2 shrink-0">${tpl.rarity === 'legendary' ? '★' : qty > 1 ? `×${qty}` : '×1'}</span>
           `;
           row.addEventListener('click', () => {
             const removeIdx = Game.builderDraft.indexOf(tpl.id);
@@ -3261,7 +3473,9 @@
 
       const tipEl = document.getElementById('status-tip-text');
       if (Game.phase === 'enemy') tipEl.textContent = t('tip_enemy', { boss: getEnemyBossName() });
-      else if (Game.pendingAction) tipEl.textContent = t('tip_target');
+      else if (Game.phase === 'discover') tipEl.textContent = t('tip_discover');
+      else if (Game.phase === 'mulligan') tipEl.textContent = t('tip_mulligan');
+      else if (Game.pendingAction) tipEl.textContent = '';
       else if (Game.selectedHandUid) tipEl.textContent = t('tip_selected');
       else tipEl.textContent = t('tip_default');
 
@@ -3328,20 +3542,33 @@
         gemsBox.appendChild(gem);
       }
 
-      // 结束回合按钮状态
+      // 结束回合按钮状态（明确区分结算、换牌、发现、对手回合、我方行动）
       const endBtn = document.getElementById('btn-end-turn');
+      const endBtnBase = 'relative z-10 shrink-0 px-3.5 sm:px-5 h-8 sm:h-9 rounded-full font-fantasy font-black text-xs sm:text-sm tracking-wider border-2 whitespace-nowrap';
       if (Game.phase === 'gameover') {
+        endBtn.disabled = true;
         endBtn.textContent = t('end_over');
-        endBtn.className = 'absolute right-0 sm:right-1 -translate-y-0.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full font-fantasy font-black text-xs sm:text-sm tracking-wider border-2 bg-stone-700 text-stone-400 border-stone-500 cursor-not-allowed opacity-60';
-      } else if (Game.phase !== 'player') {
+        endBtn.className = `${endBtnBase} bg-stone-700 text-stone-400 border-stone-500 cursor-not-allowed opacity-60`;
+      } else if (Game.phase === 'mulligan') {
+        endBtn.disabled = true;
+        endBtn.textContent = t('end_mulligan');
+        endBtn.className = `${endBtnBase} bg-stone-800 text-amber-200/80 border-stone-600 cursor-not-allowed`;
+      } else if (Game.phase === 'discover') {
+        endBtn.disabled = true;
+        endBtn.textContent = t('end_discover');
+        endBtn.className = `${endBtnBase} bg-purple-950/90 text-purple-200 border-purple-400/70 cursor-not-allowed`;
+      } else if (Game.phase === 'enemy') {
+        endBtn.disabled = true;
         endBtn.textContent = t('end_opponent');
-        endBtn.className = 'absolute right-0 sm:right-1 -translate-y-0.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full font-fantasy font-black text-xs sm:text-sm tracking-wider border-2 bg-stone-700 text-stone-400 border-stone-500 cursor-not-allowed';
+        endBtn.className = `${endBtnBase} bg-stone-700 text-stone-400 border-stone-500 cursor-not-allowed`;
       } else if (!hasAnyPlayableAction()) {
+        endBtn.disabled = false;
         endBtn.textContent = t('end_done');
-        endBtn.className = 'absolute right-0 sm:right-1 -translate-y-0.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full font-fantasy font-black text-xs sm:text-sm tracking-wider border-2 bg-emerald-500 hover:bg-emerald-400 text-stone-950 border-emerald-100 ready-glow transition active:scale-95';
+        endBtn.className = `${endBtnBase} bg-emerald-500 hover:bg-emerald-400 text-stone-950 border-emerald-100 ready-glow transition active:scale-95 cursor-pointer`;
       } else {
+        endBtn.disabled = false;
         endBtn.textContent = t('end_turn');
-        endBtn.className = 'absolute right-0 sm:right-1 -translate-y-0.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full font-fantasy font-black text-xs sm:text-sm tracking-wider border-2 bg-amber-500 hover:bg-amber-400 text-stone-950 border-amber-200 shadow-xl transition active:scale-95';
+        endBtn.className = `${endBtnBase} bg-amber-500 hover:bg-amber-400 text-stone-950 border-amber-200 shadow-xl transition active:scale-95 cursor-pointer`;
       }
 
       renderBoardRow(e.board, document.getElementById('enemy-board-row'), false, validSet);
@@ -3478,7 +3705,7 @@
           ${m.divineShield ? `<div class="absolute inset-0 divine-shield-overlay rounded-[inherit] pointer-events-none"></div>` : ''}
           ${m.frozen ? `<div class="absolute inset-0 frozen-overlay rounded-[inherit] pointer-events-none"></div>` : ''}
           ${m.exhausted && !m.cantAttack ? `<span class="zzz-anim absolute -top-2 right-0 text-[11px] font-black text-sky-200 drop-shadow pointer-events-none">Zzz</span>` : ''}
-          ${tpl.rarity === 'legendary' ? `<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-[9px] font-black text-stone-950 border border-white shadow whitespace-nowrap">🐉传说</span>` : ''}
+          ${tpl.rarity === 'legendary' ? `<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-[9px] font-black text-stone-950 border border-white shadow whitespace-nowrap">${t('board_legendary')}</span>` : ''}
           <div class="relative z-10 mt-auto bg-gradient-to-t from-black/90 via-black/75 to-transparent px-3 pb-1.5 pt-0.5 text-center rounded-b-[inherit]">
             <div class="text-[8px] sm:text-[9px] leading-tight font-bold text-amber-100">${m.name}</div>
             ${badges.length > 0 ? `<div class="text-[9px] leading-none">${badges.join('')}</div>` : ''}
@@ -3527,6 +3754,23 @@
         legendary: 'bg-amber-400'
       };
 
+      const isCompactH = window.innerHeight <= 620;
+      const isUltraCompactH = window.innerHeight <= 440;
+      const cardW = isUltraCompactH ? 78 : isCompactH ? 86 : (window.innerWidth >= 640 ? 116 : 96);
+      const availW = Math.max(260, (row.parentElement ? row.parentElement.clientWidth : window.innerWidth) - 24);
+      let overlapPx = 6;
+      if (total > 1) {
+        const neededStep = (availW - cardW) / (total - 1);
+        if (neededStep < cardW) {
+          // 适度重叠，但保证每张牌至少露出 44px 可点击，超出手牌区时可横向独立滚动浏览
+          const minExposed = isUltraCompactH ? 46 : 52;
+          const clampedStep = Math.max(minExposed, Math.floor(neededStep));
+          overlapPx = Math.max(4, cardW - clampedStep);
+        } else {
+          overlapPx = -4;
+        }
+      }
+
       p.hand.forEach((card, idx) => {
         const tpl = CARD_DB[card.cardId];
         const canAfford = Game.phase === 'player' && canPlayCardNow(card, p, Game.enemy);
@@ -3534,32 +3778,33 @@
         const discounted = card.cost < tpl.cost;
 
         const mid = (total - 1) / 2;
-        const deg = total > 1 ? (idx - mid) * Math.min(3.4, 20 / total) : 0;
-        const yOff = Math.abs(idx - mid) * 2.5;
+        const deg = (!isCompactH && total > 1) ? (idx - mid) * Math.min(2.6, 16 / total) : 0;
+        const yOff = (!isCompactH && total > 1) ? Math.abs(idx - mid) * 1.6 : 0;
 
         const el = document.createElement('div');
         el.dataset.cardUid = card.uid;
         el.style.transform = `translateY(${yOff}px) rotate(${deg}deg)`;
         el.style.zIndex = String(10 + idx);
-        el.className = `hand-card hs-card-frame relative w-[92px] sm:w-[116px] h-[132px] sm:h-[164px] rounded-xl border-2 ${rarityBorder[tpl.rarity] || 'border-stone-400'} p-1 sm:p-1.5 flex flex-col justify-between cursor-pointer shrink-0 ${canAfford ? 'ready-glow' : ''} ${isSelected ? 'card-selected' : ''}`;
+        if (idx > 0) el.style.marginLeft = `${-overlapPx}px`;
+        el.className = `hand-card hs-card-frame card-grid-shell card-grid-hand relative rounded-xl border-2 ${rarityBorder[tpl.rarity] || 'border-stone-400'} p-1 sm:p-1.5 cursor-pointer shrink-0 ${canAfford ? 'ready-glow' : ''} ${isSelected ? 'card-selected' : ''}`;
 
         el.innerHTML = `
-          ${tpl.rarity === 'legendary' ? `<div class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-[8px] font-black text-stone-950 border border-white shadow z-20">★传说</div>` : ''}
+          ${tpl.rarity === 'legendary' ? `<div class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-[8px] font-black text-stone-950 border border-white shadow z-20 whitespace-nowrap">${t('hand_legendary')}</div>` : ''}
           <div class="flex items-center justify-between relative z-10">
-            <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full mana-crystal-orb border border-sky-100 ${discounted ? 'text-emerald-300' : 'text-white'} font-black text-[11px] sm:text-xs flex items-center justify-center">${card.cost}</span>
-            <span class="w-2.5 h-2.5 rounded-full ${rarityGem[tpl.rarity] || 'bg-stone-300'} border border-black/60 shadow"></span>
+            <span class="w-5 h-5 rounded-full mana-crystal-orb border border-sky-100 ${discounted ? 'text-emerald-300' : 'text-white'} font-black text-[11px] flex items-center justify-center shrink-0">${card.cost}</span>
+            <span class="w-2.5 h-2.5 rounded-full ${rarityGem[tpl.rarity] || 'bg-stone-300'} border border-black/60 shadow shrink-0"></span>
           </div>
-          <div class="h-11 sm:h-14 rounded-lg overflow-hidden border border-amber-700/70 my-0.5 shadow-inner">${tpl.art}</div>
-          <div class="hs-ribbon py-0.5 px-1 rounded text-[9px] sm:text-[10px] font-bold text-amber-100 text-center truncate leading-tight">${tpl.name}</div>
-          <div class="hs-parchment rounded px-1 py-0.5 text-[8.5px] sm:text-[9.5px] font-semibold text-center leading-tight line-clamp-2 h-7 sm:h-8 flex items-center justify-center">
-            <div>${formatCardDesc(tpl, sp, true)}</div>
+          <div class="h-full rounded-lg overflow-hidden border border-amber-700/70 shadow-inner">${tpl.art}</div>
+          <div class="hs-ribbon px-1 rounded text-[9px] sm:text-[10px] font-bold text-amber-100 flex items-center justify-center truncate leading-tight">${tpl.name}</div>
+          <div class="hs-parchment card-desc-box rounded px-1 py-0.5 text-[8.5px] sm:text-[9.5px] font-semibold leading-tight">
+            <div class="line-clamp-3">${formatCardDesc(tpl, sp, true)}</div>
           </div>
-          <div class="flex items-center justify-between text-[10px] sm:text-xs font-black mt-0.5">
-            ${tpl.type !== 'spell' ? `<span class="w-5 h-5 rounded-full atk-sword-orb text-stone-950 flex items-center justify-center border border-amber-950">${tpl.atk}</span>` : '<span></span>'}
-            <span class="text-[8px] sm:text-[9px] text-amber-200/80">${tpl.secretType ? '奥秘' : tpl.type === 'minion' ? '随从' : tpl.type === 'weapon' ? '武器' : '法术'}</span>
-            ${tpl.type === 'minion' ? `<span class="w-5 h-5 rounded-full hp-blood-orb text-white flex items-center justify-center border border-red-950">${tpl.hp}</span>` : tpl.type === 'weapon' ? `<span class="w-5 h-5 rounded-full bg-stone-600 text-white flex items-center justify-center border border-stone-300">${tpl.durability}</span>` : '<span></span>'}
+          <div class="flex items-center justify-between text-[10px] font-black">
+            ${tpl.type !== 'spell' ? `<span class="w-5 h-5 rounded-full atk-sword-orb text-stone-950 flex items-center justify-center border border-amber-950 shrink-0">${tpl.atk}</span>` : '<span class="w-5 h-5 opacity-0 shrink-0">0</span>'}
+            <span class="text-[8px] sm:text-[9px] text-amber-200/85 truncate">${getCardTypeLabel(tpl)}</span>
+            ${tpl.type === 'minion' ? `<span class="w-5 h-5 rounded-full hp-blood-orb text-white flex items-center justify-center border border-red-950 shrink-0">${tpl.hp}</span>` : tpl.type === 'weapon' ? `<span class="w-5 h-5 rounded-full bg-stone-600 text-white flex items-center justify-center border border-stone-300 shrink-0">${tpl.durability}</span>` : '<span class="w-5 h-5 opacity-0 shrink-0">0</span>'}
           </div>
-          ${isSelected && (!Game.pendingAction || Game.pendingAction.validTargets.length === 0) ? `<div class="absolute -top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-500 text-stone-950 font-black text-[10px] whitespace-nowrap shadow-lg border border-white">点击打出</div>` : ''}
+          ${isSelected && (!Game.pendingAction || Game.pendingAction.validTargets.length === 0) ? `<div class="absolute -top-5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-500 text-stone-950 font-black text-[9.5px] whitespace-nowrap shadow-lg border border-white">${t('hand_tap_play')}</div>` : ''}
         `;
 
         el.addEventListener('mouseenter', () => showCardZoom(tpl, card.cost, sp));
@@ -3597,20 +3842,21 @@
       codexList
         .forEach(tpl => {
           const card = document.createElement('div');
-          card.className = 'hs-card-frame p-2 rounded-xl border border-amber-700/50 flex flex-col justify-between gap-1';
+          card.className = 'hs-card-frame card-grid-shell card-grid-catalog p-2 rounded-xl border border-stone-700 hover:border-amber-500/70 cursor-pointer transition-transform hover:-translate-y-0.5';
           card.innerHTML = `
-            <div class="flex items-center justify-between">
-              <span class="w-5 h-5 rounded-full mana-crystal-orb text-white font-bold text-[10px] flex items-center justify-center">${tpl.cost}</span>
-              <span class="text-[10px] text-amber-300 font-bold">${tpl.id.startsWith('dk_') ? t('rarity_dk') : tpl.rarity === 'legendary' ? t('rarity_legendary_s') : tpl.rarity === 'epic' ? t('rarity_epic_s') : tpl.rarity === 'rare' ? t('rarity_rare_s') : t('rarity_common_s')}</span>
+            <div class="flex items-center justify-between gap-1">
+              <span class="w-5 h-5 rounded-full mana-crystal-orb text-white font-bold text-[10px] flex items-center justify-center shrink-0">${tpl.cost}</span>
+              <span class="text-[10px] text-amber-300 font-bold truncate">${getRarityShortLabel(tpl)}</span>
             </div>
-            <div class="h-14 rounded-lg overflow-hidden border border-amber-800/60">${tpl.art}</div>
-            <div class="hs-ribbon py-0.5 px-1 rounded text-center font-bold text-amber-100 text-xs truncate">${tpl.name}</div>
-            <div class="hs-parchment rounded p-1.5 text-[10px] font-semibold text-center leading-snug min-h-[42px] flex items-center justify-center"><div>${formatCardDesc(tpl, 0, true)}</div></div>
-            <div class="text-[10px] font-bold text-amber-200/80 flex justify-between pt-0.5">
-              <span>${tpl.secretType ? t('type_secret') : tpl.type === 'minion' ? t('type_minion') : tpl.type === 'weapon' ? t('type_weapon') : t('type_spell')}</span>
+            <div class="h-full rounded-lg overflow-hidden border border-amber-800/60">${tpl.art}</div>
+            <div class="hs-ribbon px-1 rounded flex items-center justify-center font-bold text-amber-100 text-xs truncate">${tpl.name}</div>
+            <div class="hs-parchment card-desc-box rounded p-1.5 text-[10.5px] font-semibold leading-snug"><div>${formatCardDesc(tpl, 0, true)}</div></div>
+            <div class="text-[10px] font-bold text-amber-200/85 flex justify-between items-center">
+              <span>${getCardTypeLabel(tpl)}</span>
               <span>${tpl.type === 'minion' ? `⚔️${tpl.atk} ❤️${tpl.hp}` : tpl.type === 'weapon' ? `⚔️${tpl.atk} 🛡️${tpl.durability}` : ''}</span>
             </div>
           `;
+          card.addEventListener('click', () => openCardDetailModal(tpl, tpl.cost, 0));
           grid.appendChild(card);
         });
     }
@@ -3618,8 +3864,88 @@
     // =========================================================================
     // 12. 全局事件绑定（拖拽释放、快捷键、组牌工坊、彩蛋机关）
     // =========================================================================
+    function pushModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      Game.modalStack = Game.modalStack.filter(m => m !== id);
+      Game.modalStack.push(id);
+    }
+
+    function popModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+      Game.modalStack = Game.modalStack.filter(m => m !== id);
+      if (id === 'newgame-modal') {
+        Game.pendingNewGame = null;
+      }
+    }
+
+    function syncNewGameSelectionUI() {
+      const draft = Game.pendingNewGame || { heroClass: Game.heroClass, difficulty: Game.difficulty, turnOrder: Game.turnOrder };
+      document.querySelectorAll('.hero-pick-btn').forEach(b => {
+        const active = b.dataset.hero === draft.heroClass;
+        b.className = `hero-pick-btn p-3 rounded-xl ${active ? 'bg-sky-950/60 border-2 border-amber-400' : 'bg-stone-800/75 border border-stone-700'} text-left transition flex flex-col gap-2`;
+      });
+      document.querySelectorAll('.diff-pick-btn').forEach(b => {
+        const active = b.dataset.diff === draft.difficulty;
+        b.className = `diff-pick-btn min-h-[42px] py-2 px-3 rounded-xl text-xs font-bold ${active ? 'bg-amber-800/80 text-white border-2 border-amber-400' : 'bg-stone-800/80 text-stone-300 border border-stone-700'}`;
+      });
+      document.querySelectorAll('.order-pick-btn').forEach(b => {
+        const active = b.dataset.order === draft.turnOrder;
+        b.className = `order-pick-btn min-h-[40px] py-2 px-3 rounded-xl text-xs font-bold ${active ? 'bg-amber-800/80 text-white border-2 border-amber-400' : 'bg-stone-800/80 text-stone-300 border border-stone-700'}`;
+      });
+    }
+
+    function openNewGameModal() {
+      Game.pendingNewGame = {
+        heroClass: Game.heroClass,
+        difficulty: Game.difficulty,
+        turnOrder: Game.turnOrder
+      };
+      syncNewGameSelectionUI();
+      pushModal('newgame-modal');
+    }
+
     function bindEvents() {
-      window.addEventListener('resize', () => FXEngine.resize());
+      window.addEventListener('resize', () => {
+        FXEngine.resize();
+        if (Game.player) renderPlayerHand(Game.player, getSpellPower(Game.player));
+        if (!document.getElementById('deckbuilder-modal').classList.contains('hidden')) {
+          syncDeckBuilderCurveVisibility();
+        }
+      });
+
+      const moreBtn = document.getElementById('btn-header-more');
+      const moreMenu = document.getElementById('header-more-menu');
+      const closeMoreMenu = () => {
+        if (!moreMenu || moreMenu.classList.contains('hidden')) return false;
+        moreMenu.classList.add('hidden');
+        if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
+        return true;
+      };
+      if (moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const opening = moreMenu.classList.contains('hidden');
+          moreMenu.classList.toggle('hidden', !opening);
+          moreBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        });
+        document.addEventListener('click', (ev) => {
+          if (!moreMenu.classList.contains('hidden') && !moreMenu.contains(ev.target) && !moreBtn.contains(ev.target)) {
+            closeMoreMenu();
+          }
+        });
+      }
+
+      const cardDetailModal = document.getElementById('card-detail-modal');
+      if (cardDetailModal) {
+        cardDetailModal.addEventListener('click', (ev) => {
+          if (ev.target === cardDetailModal || ev.target.closest('#card-detail-content')) {
+            closeCardDetailModal();
+          }
+        });
+      }
 
       window.addEventListener('pointermove', (ev) => {
         if (!Game.pendingAction) {
@@ -3660,12 +3986,115 @@
         }
       });
 
+      const logDrawer = document.getElementById('battle-log-drawer');
+      const toggleLogDrawer = () => {
+        const visible = window.getComputedStyle(logDrawer).display !== 'none';
+        if (visible) {
+          logDrawer.className = 'hidden';
+        } else {
+          logDrawer.className = 'fixed right-0 top-11 bottom-0 flex flex-col w-64 bg-stone-950/95 border-l border-stone-700/70 z-[45] shadow-2xl';
+        }
+      };
+
+      // 认输：两段式确认（首次点击进入确认态，3 秒内再次点击生效；无进行中对局时不做任何事）
+      let concedeArmed = false;
+      let concedeTimer = null;
+      const concedeBtn = document.getElementById('btn-concede');
+      const concedeLabel = concedeBtn ? concedeBtn.querySelector('span:last-child') : null;
+      const menuConcedeBtn = document.getElementById('menu-concede-btn');
+      const menuConcedeLabel = document.getElementById('menu-concede-label');
+      const disarmConcede = () => {
+        concedeArmed = false;
+        if (concedeTimer) { clearTimeout(concedeTimer); concedeTimer = null; }
+        if (concedeLabel) concedeLabel.textContent = t('btn_concede');
+        if (menuConcedeLabel) menuConcedeLabel.textContent = t('btn_concede');
+        if (concedeBtn) concedeBtn.classList.remove('bg-red-800', 'border-red-400', 'animate-pulse');
+        if (menuConcedeBtn) menuConcedeBtn.classList.remove('bg-red-900/80');
+      };
+      const triggerConcedeClick = () => {
+        if (Game.phase === 'gameover' || Game.phase === 'mulligan') return;
+        if (Game.phase === 'discover') { showSpeechToast(t('toast_discover_first')); return; }
+        if (!concedeArmed) {
+          concedeArmed = true;
+          if (concedeLabel) concedeLabel.textContent = t('btn_concede_confirm');
+          if (menuConcedeLabel) menuConcedeLabel.textContent = t('btn_concede_confirm');
+          if (concedeBtn) concedeBtn.classList.add('bg-red-800', 'border-red-400', 'animate-pulse');
+          if (menuConcedeBtn) menuConcedeBtn.classList.add('bg-red-900/80');
+          concedeTimer = setTimeout(disarmConcede, 3000);
+          return;
+        }
+        disarmConcede();
+        closeMoreMenu();
+        clearPendingSelection();
+        hideCardZoom();
+        addLog(logT('concede'), 'bad', '🏳️');
+        Game.player.hp = 0;
+        checkGameOver();
+      };
+
+      // 统一 Esc 分层返回：仅关闭最上层可取消层，保留局面与未提交状态，不跳过强制换牌/发现
       window.addEventListener('keydown', (ev) => {
-        if (ev.key === 'Escape') {
+        if (ev.key !== 'Escape') return;
+
+        // 1. 顶栏更多菜单
+        if (closeMoreMenu()) return;
+
+        // 2. 卡牌详情预览弹窗
+        const detailEl = document.getElementById('card-detail-modal');
+        if (detailEl && !detailEl.classList.contains('hidden')) {
+          closeCardDetailModal();
+          return;
+        }
+
+        // 3. 最上层可取消弹窗（组牌工坊 / 图鉴 / 换职新局）
+        const cancelableModals = ['deckbuilder-modal', 'codex-modal', 'newgame-modal'];
+        for (let i = Game.modalStack.length - 1; i >= 0; i--) {
+          const mid = Game.modalStack[i];
+          if (cancelableModals.includes(mid)) {
+            const el = document.getElementById(mid);
+            if (el && !el.classList.contains('hidden')) {
+              popModal(mid);
+              return;
+            }
+          }
+        }
+        for (const mid of cancelableModals) {
+          const el = document.getElementById(mid);
+          if (el && !el.classList.contains('hidden')) {
+            popModal(mid);
+            return;
+          }
+        }
+
+        // 4. 窄屏浮层战报抽屉
+        if (logDrawer && logDrawer.classList.contains('fixed') && window.getComputedStyle(logDrawer).display !== 'none') {
+          logDrawer.className = 'hidden';
+          return;
+        }
+
+        // 5. 瞄准/已选手牌取消（若非强制弹窗阻挡）
+        const mandatoryOpen = !document.getElementById('mulligan-modal').classList.contains('hidden')
+          || !document.getElementById('discover-modal').classList.contains('hidden');
+        if (!mandatoryOpen && (Game.pendingAction || Game.selectedHandUid)) {
           clearPendingSelection();
           hideCardZoom();
           renderAll();
+          return;
         }
+
+        // 6. 新手引导浮层
+        if (window.TutorialGuide && typeof window.TutorialGuide.isOpen === 'function' && window.TutorialGuide.isOpen()) {
+          window.TutorialGuide.close();
+          return;
+        }
+
+        // 7. 解除待确认认输态
+        if (concedeArmed) {
+          disarmConcede();
+          return;
+        }
+
+        hideCardZoom();
       });
 
       document.getElementById('enemy-hero-el').addEventListener('click', (ev) => {
@@ -3735,77 +4164,70 @@
 
       document.getElementById('btn-confirm-mulligan').addEventListener('click', confirmMulligan);
 
-      // 职业/模式/先后手弹窗
+      // 职业/模式/先后手弹窗（使用暂存草稿，取消或 Esc 不改动当前对局状态）
       document.getElementById('btn-new-game').addEventListener('click', () => {
-        document.getElementById('newgame-modal').classList.remove('hidden');
+        closeMoreMenu();
+        openNewGameModal();
       });
-      // 认输：两段式确认（首次点击进入确认态，3 秒内再次点击生效；无进行中对局时不做任何事）
-      let concedeArmed = false;
-      let concedeTimer = null;
-      const concedeBtn = document.getElementById('btn-concede');
-      const concedeLabel = concedeBtn.querySelector('span:last-child');
-      const disarmConcede = () => {
-        concedeArmed = false;
-        if (concedeTimer) { clearTimeout(concedeTimer); concedeTimer = null; }
-        concedeLabel.textContent = t('btn_concede');
-        concedeBtn.classList.remove('bg-red-800', 'border-red-400', 'animate-pulse');
-      };
-      concedeBtn.addEventListener('click', () => {
-        if (Game.phase === 'gameover' || Game.phase === 'mulligan') return;
-        if (Game.phase === 'discover') { showSpeechToast(t('toast_discover_first')); return; }
-        if (!concedeArmed) {
-          concedeArmed = true;
-          concedeLabel.textContent = t('btn_concede_confirm');
-          concedeBtn.classList.add('bg-red-800', 'border-red-400', 'animate-pulse');
-          concedeTimer = setTimeout(disarmConcede, 3000);
-          return;
-        }
-        disarmConcede();
-        clearPendingSelection();
-        hideCardZoom();
-        addLog(logT('concede'), 'bad', '🏳️');
-        Game.player.hp = 0;
-        checkGameOver();
-      });
+      if (concedeBtn) concedeBtn.addEventListener('click', triggerConcedeClick);
       document.getElementById('btn-close-newgame').addEventListener('click', () => {
-        document.getElementById('newgame-modal').classList.add('hidden');
+        popModal('newgame-modal');
       });
 
       document.querySelectorAll('.hero-pick-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          Game.heroClass = btn.dataset.hero;
-          document.querySelectorAll('.hero-pick-btn').forEach(b => {
-            const active = b.dataset.hero === Game.heroClass;
-            b.className = `hero-pick-btn p-3 rounded-xl ${active ? 'bg-sky-950/70 border-amber-400' : 'bg-stone-800/80 border-stone-700'} border-2 text-left transition flex flex-col gap-1.5`;
-          });
+          if (!Game.pendingNewGame) Game.pendingNewGame = { heroClass: Game.heroClass, difficulty: Game.difficulty, turnOrder: Game.turnOrder };
+          Game.pendingNewGame.heroClass = btn.dataset.hero;
+          syncNewGameSelectionUI();
         });
       });
       document.querySelectorAll('.diff-pick-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          Game.difficulty = btn.dataset.diff;
-          document.querySelectorAll('.diff-pick-btn').forEach(b => {
-            const active = b.dataset.diff === Game.difficulty;
-            b.className = `diff-pick-btn py-2 px-2.5 rounded-lg text-xs font-bold border ${active ? 'bg-amber-700 text-white border-amber-400' : 'bg-stone-800 text-stone-300 border-stone-700'}`;
-          });
+          if (!Game.pendingNewGame) Game.pendingNewGame = { heroClass: Game.heroClass, difficulty: Game.difficulty, turnOrder: Game.turnOrder };
+          Game.pendingNewGame.difficulty = btn.dataset.diff;
+          syncNewGameSelectionUI();
         });
       });
       document.querySelectorAll('.order-pick-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          Game.turnOrder = btn.dataset.order;
-          document.querySelectorAll('.order-pick-btn').forEach(b => {
-            const active = b.dataset.order === Game.turnOrder;
-            b.className = `order-pick-btn py-1.5 px-2 rounded-lg text-xs font-bold border ${active ? 'bg-amber-700 text-white border-amber-400' : 'bg-stone-800 text-stone-300 border-stone-700'}`;
-          });
+          if (!Game.pendingNewGame) Game.pendingNewGame = { heroClass: Game.heroClass, difficulty: Game.difficulty, turnOrder: Game.turnOrder };
+          Game.pendingNewGame.turnOrder = btn.dataset.order;
+          syncNewGameSelectionUI();
         });
       });
 
-      document.getElementById('btn-start-match').addEventListener('click', initNewMatch);
+      document.getElementById('btn-start-match').addEventListener('click', () => {
+        if (Game.pendingNewGame) {
+          Game.heroClass = Game.pendingNewGame.heroClass;
+          Game.difficulty = Game.pendingNewGame.difficulty;
+          Game.turnOrder = Game.pendingNewGame.turnOrder;
+          Game.pendingNewGame = null;
+        }
+        initNewMatch();
+      });
 
       // 组牌工坊绑定
-      document.getElementById('btn-deck-builder').addEventListener('click', openDeckBuilder);
-      document.getElementById('btn-close-deckbuilder').addEventListener('click', () => {
-        document.getElementById('deckbuilder-modal').classList.add('hidden');
+      document.getElementById('btn-deck-builder').addEventListener('click', () => {
+        closeMoreMenu();
+        openDeckBuilder();
       });
+      document.getElementById('btn-close-deckbuilder').addEventListener('click', () => {
+        popModal('deckbuilder-modal');
+      });
+      document.querySelectorAll('[data-builder-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setDeckBuilderTab(btn.dataset.builderTab);
+        });
+      });
+      const toggleCurveBtn = document.getElementById('btn-toggle-curve');
+      if (toggleCurveBtn) {
+        toggleCurveBtn.addEventListener('click', () => {
+          const wrap = document.getElementById('builder-curve-wrap');
+          const currentlyOpen = wrap && !wrap.classList.contains('hidden');
+          Game.builderCurveOpen = !currentlyOpen;
+          syncDeckBuilderCurveVisibility();
+        });
+      }
       document.getElementById('btn-auto-deck').addEventListener('click', () => {
         SoundFX.manaGem();
         Game.builderDraft = getRecommendedCardIds(Game.heroClass);
@@ -3833,7 +4255,7 @@
           Game.builderFilter = btn.dataset.manaFilter;
           document.querySelectorAll('.mana-filter-btn').forEach(b => {
             const active = b.dataset.manaFilter === Game.builderFilter;
-            b.className = `mana-filter-btn px-2.5 py-0.5 rounded-full ${active ? 'bg-amber-600 text-white font-bold' : 'bg-stone-800 text-stone-300'}`;
+            b.className = `mana-filter-btn px-2.5 py-1 rounded-full shrink-0 ${active ? 'bg-amber-600 text-white font-bold' : 'bg-stone-800 text-stone-300'}`;
           });
           renderDeckBuilder();
         });
@@ -3841,39 +4263,55 @@
 
       // 图鉴与战报抽屉
       document.getElementById('btn-codex').addEventListener('click', () => {
-        document.getElementById('codex-modal').classList.remove('hidden');
+        closeMoreMenu();
+        pushModal('codex-modal');
       });
       document.getElementById('btn-close-codex').addEventListener('click', () => {
-        document.getElementById('codex-modal').classList.add('hidden');
+        popModal('codex-modal');
       });
 
-      const logDrawer = document.getElementById('battle-log-drawer');
       document.getElementById('btn-log-toggle').addEventListener('click', () => {
-        // 用计算样式判断可见性：抽屉在 xl 屏默认由 xl:flex 显示，classList 含 hidden 也会误判为隐藏
-        const visible = window.getComputedStyle(logDrawer).display !== 'none';
-        if (visible) {
-          logDrawer.className = 'hidden';
-        } else {
-          logDrawer.className = 'fixed right-0 top-11 bottom-0 flex flex-col w-64 bg-stone-950/95 border-l border-amber-600/60 z-[45] shadow-2xl';
-        }
+        closeMoreMenu();
+        toggleLogDrawer();
       });
       document.getElementById('btn-close-log').addEventListener('click', () => {
         logDrawer.className = 'hidden';
       });
 
-      document.getElementById('btn-sound-toggle').addEventListener('click', (ev) => {
+      const toggleSoundAction = () => {
         const isMuted = SoundFX.toggleMute();
-        ev.currentTarget.textContent = isMuted ? '🔇' : '🔊';
-      });
+        const icon = isMuted ? '🔇' : '🔊';
+        const btn = document.getElementById('btn-sound-toggle');
+        if (btn) btn.textContent = icon;
+        const menuIcon = document.getElementById('menu-sound-icon');
+        if (menuIcon) menuIcon.textContent = icon;
+      };
+      document.getElementById('btn-sound-toggle').addEventListener('click', toggleSoundAction);
 
       document.getElementById('btn-lang-toggle').addEventListener('click', () => {
         setLanguage(currentLang === 'en' ? 'zh' : 'en');
       });
 
+      // 顶栏窄屏收纳菜单动作
+      if (moreMenu) {
+        moreMenu.querySelectorAll('[data-menu-action]').forEach(item => {
+          item.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const act = item.dataset.menuAction;
+            if (act === 'deck') { closeMoreMenu(); openDeckBuilder(); }
+            else if (act === 'codex') { closeMoreMenu(); pushModal('codex-modal'); }
+            else if (act === 'log') { closeMoreMenu(); toggleLogDrawer(); }
+            else if (act === 'sound') { toggleSoundAction(); }
+            else if (act === 'lang') { setLanguage(currentLang === 'en' ? 'zh' : 'en'); closeMoreMenu(); }
+            else if (act === 'concede') { triggerConcedeClick(); }
+          });
+        });
+      }
+
       document.getElementById('btn-play-again').addEventListener('click', initNewMatch);
       document.getElementById('btn-change-hero-end').addEventListener('click', () => {
         document.getElementById('gameover-modal').classList.add('hidden');
-        document.getElementById('newgame-modal').classList.remove('hidden');
+        openNewGameModal();
       });
     }
 

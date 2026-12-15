@@ -7,58 +7,135 @@
   'use strict';
 
   var STORAGE_KEY = 'hs_tavern_guide_v1';
+
   var STEPS = [
     {
       id: 'goal',
       title: '胜利目标',
       spotlight: null,
-      body: '把对方英雄的生命降到 0，你就赢了；如果双方同时倒下，则是平局。标准对局里双方都是 30 点生命。\n\n第一次打开游戏会直接开始一局：默认职业是奥术法师（大法师艾琳）、标准酒馆难度、先手，并使用该职业自带的 22 张推荐套牌，不必先去「组牌工坊」。想换英雄或模式，点顶栏「换职/新局」。若选择地下城闯关，需要连续击败 3 名首领，前两关胜利后可以三选一获得一件被动宝藏。'
+      body: '把对方英雄的生命降到 0，你就赢了；如果双方同时倒下，则是平局。\n标准对局中，双方初始均为 30 点生命。'
     },
     {
       id: 'setup',
       title: '选职业、默认套牌和难度',
       spotlight: 'btn-new-game',
-      body: '三位英雄都已配好推荐套牌，选好就可以开战：\n\n• 大法师艾琳（奥术法师）：英雄技能「火焰冲击」，花费 2 点法力，对你指定的任意目标造成 1 点伤害。\n• 圣光统帅洛萨（圣殿骑士）：「白银援军」，花费 2 点法力，召唤一个 1/1 的白银之手新兵。\n• 荒野游侠雷恩（丛林猎手）：「稳固射击」，花费 2 点法力，对敌方英雄造成 2 点伤害。\n\n难度可选「标准酒馆」（对手 30 血）、「英雄黑龙」（对手 40 血并带 5 点护甲）或「地下城闯关」。先后手只影响起手牌数量和幸运币：先手抽 3 张，后手抽 4 张，确认换牌后后手会得到一张 0 费「幸运币」。无论先手后手，换完牌后都由你先行动。'
+      body: '首次进入默认使用奥术法师（大法师艾琳）、标准酒馆难度、先手，并自带 22 张推荐套牌，不必先去「组牌工坊」。\n点顶栏「换职/新局」可随时切换三位英雄与模式：\n• 大法师艾琳（奥术法师）：2 费「火焰冲击」，对任意目标造成 1 点伤害。\n• 圣光统帅洛萨（圣殿骑士）：2 费「白银援军」，召唤 1/1 白银之手新兵。\n• 荒野游侠雷恩（丛林猎手）：2 费「稳固射击」，对敌方英雄造成 2 点伤害。\n难度支持「标准酒馆」「英雄黑龙」与「地下城闯关」（具体规则见模式选择页）。先手抽 3 张，后手抽 4 张并在确认后获得 0 费「幸运币」；无论先后手，换完牌后都由你先行动。'
     },
     {
       id: 'mulligan',
       title: '起手换牌',
       spotlight: null,
-      body: '对局开始时会进入「起手换牌阶段」。点击不想留的牌，牌面上会标「替换此牌」，再点一次可取消标记。点「确认起手 · 开始对决！」后，被标记的牌会放回牌库并洗匀，同时补上等量新牌；也可以一张都不换。\n\n确认之后你会再抽 1 张牌，第一回合拥有 1 点法力。本引导不会挡住换牌或选择职业，可以边看边操作。'
+      body: '对局开始时会进入「起手换牌阶段」。点击不想留的牌，牌面会标「替换此牌」，再点一次取消。\n点击「确认起手」后，被标记的牌会洗回牌库并补抽等量新牌，也可一张不换。确认后再抽 1 张牌，第 1 回合拥有 1 点法力。'
     },
     {
       id: 'mana',
       title: '法力、可打出的手牌和目标',
       spotlight: 'player-hand-row',
-      body: '每个你的回合开始时，法力上限会增加 1 点（最多 10 点）并回满。费用足够、当前可以打出的手牌会带绿色光晕。\n\n点击一张发光的手牌：如果这张牌需要目标，画面上方会出现提示，请再点击被高亮的随从或英雄；可用提示条上的「取消」或键盘 Esc 取消。不需要目标的牌，再点击一次这张牌，或点击战场中央的打出提示即可出牌。法力不够时会提示「我没有足够的法力值！」。随从场上最多 7 个。'
+      body: '你的回合开始时，法力上限加 1（最多 10 点）并回满。费用足够、当前可打出的手牌会带绿色光晕。\n点击发光手牌：若需要目标，战场中央会出现提示，再点高亮的随从或英雄；可点「取消」或按 Esc 取消。无需目标的牌，再点一次卡牌或点击战场中央提示即可打出。场上最多 7 个随从。'
     },
     {
       id: 'minions',
       title: '随从攻击、召唤等待和嘲讽',
       spotlight: 'player-board-row',
-      body: '普通随从刚召唤的这一回合不能攻击，需要等到下一回合。带「冲锋」的随从当回合就可以攻击敌方随从或英雄；带「突袭」的随从当回合只能攻击随从，如果对面没有随从，这一回合无法出手。\n\n敌方有「嘲讽」随从时，必须先攻击这些嘲讽，不能绕过去打英雄或其他随从。轮到你可以攻击时，先点自己的随从，再点高亮的目标。'
+      body: '普通随从登场当回合不能攻击，需等下回合。带「冲锋」可直接攻击随从或英雄；带「突袭」当回合只能攻击敌方随从。\n敌方有「嘲讽」随从时必须优先攻击它。攻击时先点己方发光随从，再点高亮目标。'
     },
     {
       id: 'hero',
       title: '英雄技能和武器',
       spotlight: 'btn-hero-power',
-      body: '英雄技能默认每回合只能使用 1 次，通常花费 2 点法力，按钮就在你的英雄旁边。艾琳的「火焰冲击」点技能后再选目标；洛萨和雷恩的技能点一下就会生效。\n\n如果打出了武器，点击你的英雄再点击目标即可攻击，伤害是英雄攻击力加上武器攻击力。武器有耐久，每攻击一次耐久减 1，降到 0 会损坏。带「风怒」的武器一回合可以攻击两次。'
+      body: '英雄技能默认每回合可用 1 次（通常 2 费），按钮在己方英雄旁。艾琳的「火焰冲击」需先点技能再选目标；洛萨与雷恩的技能点击即生效。\n装备武器后，点击己方英雄再点目标即可攻击；每次攻击消耗 1 点耐久，带「风怒」的武器每回合可攻击两次。'
     },
     {
       id: 'endturn',
       title: '结束回合',
       spotlight: 'btn-end-turn',
-      body: '这一回合想出的牌和攻击都完成后，点击棋盘右侧的「结束回合」，就会轮到对手行动。如果你已经没有可打出的牌、也没有可发动的攻击或技能，这个按钮会变成更醒目的绿色，提醒你可以结束回合。\n\n对手行动结束后会回到你的回合，法力再增加 1 点（直到 10）。以后可以随时在顶栏点「新手引导」再看一遍。祝你旗开得胜！'
+      body: '本回合出牌与攻击完成后，点棋盘右侧「结束回合」交给对手。若已无可执行操作，按钮会亮起绿光提醒。\n对手行动结束后回到你的回合，法力再加 1 点。随时可在顶栏点「引导」重看本教程。'
     }
   ];
+
+  var STEPS_EN = [
+    {
+      id: 'goal',
+      title: 'How to Win',
+      spotlight: null,
+      body: 'Reduce the enemy hero to 0 Health to win. If both heroes fall at once, the match ends in a draw.\nIn a standard match, both heroes start with 30 Health.'
+    },
+    {
+      id: 'setup',
+      title: 'Heroes, Starter Decks & Modes',
+      spotlight: 'btn-new-game',
+      body: 'Your first match starts right away as Arcane Mage (Archmage Eileen) on Standard Tavern difficulty going first, using a ready-made 22-card deck — no Deck Builder needed first.\nOpen "New Game" in the top bar anytime to switch hero or mode:\n• Archmage Eileen (Mage): 2-Mana Fireblast deals 1 damage to any target.\n• Marshal Lothar (Paladin): 2-Mana Reinforce summons a 1/1 Recruit.\n• Ranger Wren (Hunter): 2-Mana Steady Shot deals 2 damage to the enemy hero.\nChoose Standard Tavern, Heroic Dragon, or Dungeon Run (details in New Game). Going first draws 3 cards; going second draws 4 plus a 0-Mana Lucky Coin. You always act first after mulligan.'
+    },
+    {
+      id: 'mulligan',
+      title: 'Opening Mulligan',
+      spotlight: null,
+      body: 'Each match begins with the Mulligan phase. Tap any card you want to replace to mark it; tap again to keep it.\nClick "Confirm Hand" to shuffle marked cards back and draw replacements (or keep all). You then draw 1 card and start Turn 1 with 1 Mana.'
+    },
+    {
+      id: 'mana',
+      title: 'Mana, Playable Cards & Targets',
+      spotlight: 'player-hand-row',
+      body: 'Each turn, your max Mana grows by 1 (up to 10) and refills. Cards you can play right now glow green.\nTap a glowing card: if it needs a target, follow the center prompt and click a highlighted character (or click Cancel / press Esc). Otherwise tap the card again or the board prompt to play it. Max 7 minions on board.'
+    },
+    {
+      id: 'minions',
+      title: 'Minion Combat & Taunt',
+      spotlight: 'player-board-row',
+      body: 'Regular minions wait one turn before attacking. Charge minions can attack anything immediately; Rush minions can only attack enemy minions on their first turn.\nIf the enemy has a Taunt minion, you must attack it first. Click your glowing minion, then click a highlighted target.'
+    },
+    {
+      id: 'hero',
+      title: 'Hero Power & Weapons',
+      spotlight: 'btn-hero-power',
+      body: 'Your Hero Power can be used once per turn (usually 2 Mana) next to your hero portrait. Eileen chooses a target; Lothar and Wren trigger right away.\nWith a weapon equipped, click your hero and then a target to strike. Each swing uses 1 Durability; Windfury weapons can attack twice per turn.'
+    },
+    {
+      id: 'endturn',
+      title: 'End Turn',
+      spotlight: 'btn-end-turn',
+      body: 'When you finish your plays and attacks, click "End Turn" on the right side of the board. When no actions remain, the button glows green.\nAfter the opponent finishes, your next turn begins with +1 Mana. Click "Guide" in the top bar anytime to reopen this walkthrough.'
+    }
+  ];
+
+  var UI_TEXT = {
+    zh: {
+      step: function (i, n) { return '第 ' + i + ' / ' + n + ' 步'; },
+      collapsed: function (i, n) { return '引导 ' + i + '/' + n + ' · 展开'; },
+      collapse: '收起',
+      skip: '跳过',
+      prev: '上一步',
+      next: '下一步',
+      done: '完成'
+    },
+    en: {
+      step: function (i, n) { return 'Step ' + i + ' / ' + n; },
+      collapsed: function (i, n) { return 'Guide ' + i + '/' + n + ' · Show'; },
+      collapse: 'Hide',
+      skip: 'Skip',
+      prev: 'Back',
+      next: 'Next',
+      done: 'Done'
+    }
+  };
 
   var state = {
     index: 0,
     open: false,
+    collapsed: false,
+    lang: 'zh',
     dismissedThisSession: false,
     bound: false,
     initialized: false
   };
+
+  function getSteps() {
+    return state.lang === 'en' ? STEPS_EN : STEPS;
+  }
+
+  function getUi() {
+    return UI_TEXT[state.lang] || UI_TEXT.zh;
+  }
 
   function storageAvailable() {
     try {
@@ -105,6 +182,13 @@
     }
   }
 
+  function syncBodyClasses() {
+    var doc = root.document;
+    if (!doc || !doc.body || !doc.body.classList) return;
+    doc.body.classList.toggle('tutorial-open', Boolean(state.open));
+    doc.body.classList.toggle('tutorial-collapsed', Boolean(state.open && state.collapsed));
+  }
+
   function isPanelOpen() {
     var panel = el('tutorial-panel');
     if (!panel) return state.open;
@@ -115,37 +199,50 @@
     var panel = el('tutorial-panel');
     if (!panel) return;
 
-    var step = STEPS[state.index] || STEPS[0];
+    var steps = getSteps();
+    var ui = getUi();
+    var step = steps[state.index] || steps[0];
     var title = el('tutorial-title');
     var body = el('tutorial-body');
     var indicator = el('tutorial-step-indicator');
     var prev = el('btn-tutorial-prev');
     var next = el('btn-tutorial-next');
+    var skipBtn = el('btn-tutorial-skip');
+    var collapseBtn = el('btn-tutorial-collapse');
+    var collapsedLabel = el('tutorial-collapsed-label');
 
     if (title) title.textContent = step.title;
     if (body) {
       body.textContent = '';
-      var parts = step.body.split('\n');
-      parts.forEach(function (line, i) {
-        if (i > 0) body.appendChild(root.document.createElement('br'));
-        body.appendChild(root.document.createTextNode(line));
+      var lines = step.body.split('\n').filter(function (l) { return l.trim().length > 0; });
+      lines.forEach(function (line) {
+        var p = root.document.createElement('p');
+        p.appendChild(root.document.createTextNode(line));
+        body.appendChild(p);
       });
+      body.scrollTop = 0;
     }
-    if (indicator) indicator.textContent = '第 ' + (state.index + 1) + ' / ' + STEPS.length + ' 步';
+    if (indicator) indicator.textContent = ui.step(state.index + 1, steps.length);
+    if (collapsedLabel) collapsedLabel.textContent = ui.collapsed(state.index + 1, steps.length);
+    if (skipBtn) skipBtn.textContent = ui.skip;
+    if (collapseBtn) collapseBtn.textContent = ui.collapse;
 
     if (prev) {
+      prev.textContent = ui.prev;
       prev.disabled = state.index <= 0;
       prev.setAttribute('aria-disabled', prev.disabled ? 'true' : 'false');
     }
     if (next) {
-      var last = state.index >= STEPS.length - 1;
-      next.textContent = last ? '完成' : '下一步';
+      var last = state.index >= steps.length - 1;
+      next.textContent = last ? ui.done : ui.next;
       next.setAttribute('data-action', last ? 'complete' : 'next');
     }
 
+    panel.classList.toggle('is-collapsed', Boolean(state.collapsed));
     setHidden(panel, !state.open);
     panel.setAttribute('aria-hidden', state.open ? 'false' : 'true');
-    updateSpotlight(state.open ? step.spotlight : null);
+    syncBodyClasses();
+    updateSpotlight(state.open && !state.collapsed ? step.spotlight : null);
   }
 
   function ensureSpotlight() {
@@ -163,6 +260,8 @@
 
   function updateSpotlight(targetId) {
     var spot = ensureSpotlight();
+    var panel = el('tutorial-panel');
+    if (panel) panel.classList.remove('anchor-bottom');
     if (!spot) return;
     if (!targetId) {
       setHidden(spot, true);
@@ -190,27 +289,49 @@
     spot.style.width = (rect.width + pad * 2) + 'px';
     spot.style.height = (rect.height + pad * 2) + 'px';
     setHidden(spot, false);
+
+    // 若高亮目标在屏幕上半区且非换牌并排模式，把引导卡移到底部以免遮挡目标
+    var vh = root.innerHeight || 0;
+    var doc = root.document;
+    var mulliganOpen = doc && doc.body && doc.body.classList && doc.body.classList.contains('mulligan-open');
+    if (panel && vh > 0 && !mulliganOpen && rect.top < vh * 0.4) {
+      panel.classList.add('anchor-bottom');
+    }
   }
 
   function open(opts) {
     opts = opts || {};
-    state.index = typeof opts.index === 'number' ? Math.max(0, Math.min(STEPS.length - 1, opts.index)) : 0;
+    var steps = getSteps();
+    state.index = typeof opts.index === 'number' ? Math.max(0, Math.min(steps.length - 1, opts.index)) : 0;
     state.open = true;
+    state.collapsed = false;
     render();
-    var next = el('btn-tutorial-next');
-    if (next && typeof next.focus === 'function' && !opts.skipFocus) {
-      try { next.focus(); } catch (err) {}
+    var nextBtn = el('btn-tutorial-next');
+    if (nextBtn && typeof nextBtn.focus === 'function' && !opts.skipFocus) {
+      try { nextBtn.focus(); } catch (err) {}
     }
   }
 
   function close() {
     state.open = false;
+    state.collapsed = false;
+    render();
+  }
+
+  function setCollapsed(flag) {
+    if (!state.open) return;
+    state.collapsed = Boolean(flag);
+    render();
+  }
+
+  function setLanguage(lang) {
+    state.lang = lang === 'en' ? 'en' : 'zh';
     render();
   }
 
   function next() {
     if (!state.open) return;
-    if (state.index >= STEPS.length - 1) {
+    if (state.index >= getSteps().length - 1) {
       complete();
       return;
     }
@@ -241,8 +362,8 @@
   }
 
   function onResize() {
-    if (state.open) {
-      var step = STEPS[state.index];
+    if (state.open && !state.collapsed) {
+      var step = getSteps()[state.index];
       updateSpotlight(step && step.spotlight);
     }
   }
@@ -255,6 +376,8 @@
     var skipBtn = el('btn-tutorial-skip');
     var prevBtn = el('btn-tutorial-prev');
     var nextBtn = el('btn-tutorial-next');
+    var collapseBtn = el('btn-tutorial-collapse');
+    var expandBtn = el('btn-tutorial-expand');
     var panel = el('tutorial-panel');
 
     if (openBtn) {
@@ -267,6 +390,18 @@
       skipBtn.addEventListener('click', function (ev) {
         if (ev && ev.stopPropagation) ev.stopPropagation();
         skip();
+      });
+    }
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', function (ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        setCollapsed(true);
+      });
+    }
+    if (expandBtn) {
+      expandBtn.addEventListener('click', function (ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        setCollapsed(false);
       });
     }
     if (prevBtn) {
@@ -283,7 +418,7 @@
     }
     if (panel) {
       panel.addEventListener('keydown', function (ev) {
-        if (!ev || !state.open) return;
+        if (!ev || !state.open || state.collapsed) return;
         if (ev.key === 'ArrowRight') {
           ev.preventDefault();
           next();
@@ -319,22 +454,28 @@
   function resetForTests() {
     state.index = 0;
     state.open = false;
+    state.collapsed = false;
+    state.lang = 'zh';
     state.dismissedThisSession = false;
     state.initialized = false;
-    // keep bound as-is if DOM reused; tests may set bound false
+    syncBodyClasses();
   }
 
   var TutorialGuide = {
     STORAGE_KEY: STORAGE_KEY,
     STEPS: STEPS,
+    STEPS_EN: STEPS_EN,
     init: init,
     open: open,
     close: close,
+    setCollapsed: setCollapsed,
+    setLanguage: setLanguage,
     next: next,
     prev: prev,
     skip: skip,
     complete: complete,
     isOpen: isPanelOpen,
+    isCollapsed: function () { return state.open && state.collapsed; },
     isComplete: function () {
       return state.dismissedThisSession || readDone();
     },

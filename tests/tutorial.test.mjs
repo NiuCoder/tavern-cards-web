@@ -110,6 +110,7 @@ function loadGuide(options = {}) {
   const ids = [
     'tutorial-panel', 'tutorial-title', 'tutorial-body', 'tutorial-step-indicator',
     'btn-tutorial', 'btn-tutorial-skip', 'btn-tutorial-prev', 'btn-tutorial-next',
+    'btn-tutorial-collapse', 'btn-tutorial-expand', 'tutorial-collapsed-label',
     'btn-new-game', 'player-hand-row', 'player-board-row', 'btn-hero-power', 'btn-end-turn'
   ];
   for (const id of ids) {
@@ -179,7 +180,8 @@ describe('newbie tutorial', () => {
     }
     assert.match(blob, /不必先去「组牌工坊」/);
     assert.match(blob, /换完牌后都由你先行动/);
-    assert.match(blob, /确认起手 · 开始对决/);
+    assert.match(blob, /确认起手/);
+    assert.doesNotMatch(Guide.STEPS[0].body, /地下城|组牌工坊/);
   });
 
   it('auto-opens on first visit when storage is empty', () => {
@@ -273,13 +275,32 @@ describe('newbie tutorial', () => {
     assert.match(css, /\.tutorial-panel\s*\{/);
     assert.match(css, /z-index:\s*80/);
     assert.match(css, /pointer-events:\s*none/);
-    assert.match(css, /max-height:\s*min\(42vh,\s*22rem\)/);
+    assert.match(css, /\.tutorial-panel-card\s*\{[\s\S]*display:\s*flex[\s\S]*flex-direction:\s*column/);
+    assert.match(css, /\.tutorial-body\s*\{[\s\S]*overflow-y:\s*auto/);
     assert.match(css, /min-height:\s*44px/);
     assert.match(css, /@media \(min-width: 640px\)/);
     assert.ok(!css.includes('pointer-events: none') || /tutorial-panel[\s\S]*pointer-events:\s*none/.test(css));
     // card itself must accept taps
     assert.match(css, /\.tutorial-panel-card\s*\{[\s\S]*pointer-events:\s*auto/);
-    assert.match(css, /overflow-y:\s*auto/);
+  });
+
+  it('supports collapse/expand and EN/ZH switching', () => {
+    const { Guide, elements } = loadGuide();
+    Guide.init({ skipFocus: true });
+    assert.equal(Guide.isCollapsed(), false);
+    elements['btn-tutorial-collapse'].click();
+    assert.equal(Guide.isCollapsed(), true);
+    assert.ok(elements['tutorial-panel'].classList.contains('is-collapsed'));
+    elements['btn-tutorial-expand'].click();
+    assert.equal(Guide.isCollapsed(), false);
+
+    Guide.setLanguage('en');
+    assert.equal(elements['tutorial-title'].textContent, 'How to Win');
+    assert.equal(elements['tutorial-step-indicator'].textContent, 'Step 1 / 7');
+    assert.equal(elements['btn-tutorial-next'].textContent, 'Next');
+    Guide.setLanguage('zh');
+    assert.equal(elements['tutorial-title'].textContent, '胜利目标');
+    assert.equal(elements['tutorial-step-indicator'].textContent, '第 1 / 7 步');
   });
 
   it('does not touch Game state or write the original save keys', () => {
