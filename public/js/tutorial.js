@@ -25,7 +25,7 @@
       id: 'mulligan',
       title: '起手换牌',
       spotlight: null,
-      body: '对局开始时会进入「起手换牌阶段」。点击不想留的牌，牌面会标「替换此牌」，再点一次取消。\n点击「确认起手」后，被标记的牌会洗回牌库并补抽等量新牌，也可一张不换。确认后再抽 1 张牌，第 1 回合拥有 1 点法力。'
+      body: '对局开始时会进入「起手换牌阶段」。点击不想留的牌会盖上「待替换」印章，再点一次即可保留。\n选好后点击底部「替换已选 N 张并开局」（或直接点「保留全部并开局」），被标记的牌会洗回牌库并补抽等量新牌。确认后再抽 1 张牌，第 1 回合拥有 1 点法力。'
     },
     {
       id: 'mana',
@@ -70,7 +70,7 @@
       id: 'mulligan',
       title: 'Opening Mulligan',
       spotlight: null,
-      body: 'Each match begins with the Mulligan phase. Tap any card you want to replace to mark it; tap again to keep it.\nClick "Confirm Hand" to shuffle marked cards back and draw replacements (or keep all). You then draw 1 card and start Turn 1 with 1 Mana.'
+      body: 'Each match begins with the Mulligan phase. Tap any card you want to redraw to stamp it "WILL REPLACE"; tap again to keep it.\nClick the bottom confirm button ("Replace N & Start" or "Keep All & Start") to shuffle marked cards back and draw replacements. You then draw 1 card and start Turn 1 with 1 Mana.'
     },
     {
       id: 'mana',

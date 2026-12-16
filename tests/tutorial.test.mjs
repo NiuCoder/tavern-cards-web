@@ -180,7 +180,8 @@ describe('newbie tutorial', () => {
     }
     assert.match(blob, /不必先去「组牌工坊」/);
     assert.match(blob, /换完牌后都由你先行动/);
-    assert.match(blob, /确认起手/);
+    assert.match(blob, /待替换/);
+    assert.match(blob, /保留全部并开局/);
     assert.doesNotMatch(Guide.STEPS[0].body, /地下城|组牌工坊/);
   });
 

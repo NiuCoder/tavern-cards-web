@@ -395,7 +395,80 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 }
 
 .hs-card-frame.mulligan-marked {
-  border-color: rgba(239, 68, 68, 0.9);
+  border-color: rgba(248, 113, 113, 0.92);
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35), inset 0 0 0 1px rgba(254, 202, 202, 0.25);
+  transform: scale(0.97);
+}
+
+.hs-card-frame.mulligan-marked:hover {
+  transform: translateY(-2px) scale(0.985);
+}
+
+.mulligan-stamp-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  background: radial-gradient(circle at center, rgba(69, 10, 10, 0.56) 0%, rgba(12, 10, 9, 0.72) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.mulligan-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 2px dashed rgba(254, 202, 202, 0.9);
+  background: rgba(127, 29, 29, 0.88);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(248, 113, 113, 0.35);
+  transform: rotate(-7deg);
+  animation: mulliganStampPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mulligan-stamp-title {
+  color: #fef2f2;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+}
+
+.mulligan-stamp-sub {
+  color: #fecaca;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.15;
+  opacity: 0.92;
+}
+
+@keyframes mulliganStampPop {
+  from {
+    opacity: 0;
+    transform: rotate(-11deg) scale(1.16);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-7deg) scale(1);
+  }
+}
+
+.ui-btn-primary.mulligan-confirm-ready {
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.28), 0 8px 24px rgba(245, 158, 11, 0.52);
+  animation: mulliganConfirmPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes mulliganConfirmPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25), 0 8px 22px rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.42), 0 10px 28px rgba(245, 158, 11, 0.65);
+  }
 }
 
 .card-dragon-crest {

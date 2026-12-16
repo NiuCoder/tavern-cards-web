@@ -1027,8 +1027,9 @@
         hand_legendary: '★传说', board_legendary: '🐉传说', hand_tap_play: '点击打出',
         type_minion: '随从', type_weapon: '武器', type_spell: '法术', type_secret: '奥秘',
         codex_count_suffix: '张全卡牌图鉴', freeze_suffix: '并冻结',
-        mulligan_title: '起手换牌阶段', mulligan_desc: '点击不想保留的卡牌标记替换，确认后重抽并开始对局', mulligan_confirm: '确认起手',
-        mulligan_replace: '❌ 替换此牌',
+        mulligan_title: '起手换牌阶段', mulligan_desc: '点击卡牌标为「待替换」（再点可取消），选好后点下方按钮重抽开局',
+        mulligan_confirm: '保留全部并开局', mulligan_confirm_replace: '替换已选 {n} 张并开局', mulligan_clear: '取消全选',
+        mulligan_replace: '待替换', mulligan_replace_sub: '再点保留',
         mulligan_first: '⚡ 先手开局', mulligan_second: '🪙 后手开局（确认后额外获赠 0 费幸运币）',
         discover_badge: '✨ 奥术发现 (Discover)', discover_title_spell: '挑选一张法术（法力消耗 -{n}）', discover_title_any: '挑选一张卡牌置入手牌',
         discover_subtitle: '根据当前战局选择最理想的一张支援手牌', discover_pick_btn: '点击收入手牌',
@@ -1129,8 +1130,9 @@
         hand_legendary: '★Legend', board_legendary: '🐉Legend', hand_tap_play: 'Tap to Play',
         type_minion: 'Minion', type_weapon: 'Weapon', type_spell: 'Spell', type_secret: 'Secret',
         codex_count_suffix: 'cards in the Codex', freeze_suffix: ' and Freeze it',
-        mulligan_title: 'Mulligan Phase', mulligan_desc: 'Tap cards to mark for replacement, then confirm to start', mulligan_confirm: 'Confirm Hand',
-        mulligan_replace: '❌ Replace',
+        mulligan_title: 'Mulligan Phase', mulligan_desc: 'Tap cards to mark for redraw (tap again to keep), then confirm below',
+        mulligan_confirm: 'Keep All & Start', mulligan_confirm_replace: 'Replace {n} & Start', mulligan_clear: 'Keep All',
+        mulligan_replace: 'WILL REPLACE', mulligan_replace_sub: 'Tap to keep',
         mulligan_first: '⚡ Going first', mulligan_second: '🪙 Going second (you get a free 0-cost Lucky Coin after confirming)',
         discover_badge: '✨ Arcane Discover', discover_title_spell: 'Pick a spell (costs {n} less)', discover_title_any: 'Pick a card to add to your hand',
         discover_subtitle: 'Choose the best support card for the current board', discover_pick_btn: 'Add to Hand',
@@ -3629,7 +3631,10 @@
         const tpl = CARD_DB[card.cardId];
         const marked = Game.mulliganChoices.includes(idx);
         const cardEl = document.createElement('div');
-        cardEl.className = `hs-card-frame ${marked ? 'mulligan-marked border-red-500/90 opacity-85' : `${getCardRarityClass(tpl)} hover:border-amber-300`} card-grid-shell card-grid-mulligan relative rounded-xl border-2 p-2 cursor-pointer transition-transform hover:-translate-y-1 shadow-xl text-left`;
+        cardEl.className = `hs-card-frame ${marked ? 'mulligan-marked border-red-500/90 opacity-90' : `${getCardRarityClass(tpl)} hover:border-amber-300`} card-grid-shell card-grid-mulligan relative rounded-xl border-2 p-2 cursor-pointer transition-transform hover:-translate-y-1 shadow-xl text-left`;
+        cardEl.setAttribute('role', 'button');
+        cardEl.setAttribute('tabindex', '0');
+        cardEl.setAttribute('aria-pressed', marked ? 'true' : 'false');
         cardEl.innerHTML = `
           ${getDragonCrestHtml(tpl, false)}
           <div class="flex items-center justify-between gap-1">
@@ -3646,7 +3651,7 @@
             ${tpl.type !== 'spell' ? `<span class="px-1.5 py-0.5 rounded-full atk-sword-orb text-stone-950 leading-none">⚔️${tpl.atk}</span>` : '<span class="opacity-0 select-none">⚔️0</span>'}
             ${tpl.type === 'minion' ? `<span class="px-1.5 py-0.5 rounded-full hp-blood-orb text-white leading-none">❤️${tpl.hp}</span>` : tpl.type === 'weapon' ? `<span class="px-1.5 py-0.5 rounded-full bg-stone-600 text-white leading-none">🛡️${tpl.durability}</span>` : '<span class="opacity-0 select-none">❤️0</span>'}
           </div>
-          ${marked ? `<div class="absolute inset-0 bg-black/60 rounded-xl flex items-center justify-center pointer-events-none"><span class="px-2.5 py-1 rounded-full bg-red-600 text-white font-black text-xs border border-red-200 shadow-lg">${t('mulligan_replace')}</span></div>` : ''}
+          ${marked ? `<div class="mulligan-stamp-overlay"><div class="mulligan-stamp"><span class="mulligan-stamp-title">${t('mulligan_replace')}</span><span class="mulligan-stamp-sub">${t('mulligan_replace_sub')}</span></div></div>` : ''}
         `;
         const inspectBtn = cardEl.querySelector('.mulligan-inspect-btn');
         if (inspectBtn) {
@@ -3655,9 +3660,7 @@
             openCardDetailModal(tpl, card.cost, 0);
           });
         }
-        cardEl.addEventListener('mouseenter', () => showCardZoom(tpl, card.cost, 0));
-        cardEl.addEventListener('mouseleave', hideCardZoom);
-        cardEl.addEventListener('click', () => {
+        const toggleMark = () => {
           SoundFX.cardDraw();
           if (Game.mulliganChoices.includes(idx)) {
             Game.mulliganChoices = Game.mulliganChoices.filter(i => i !== idx);
@@ -3665,9 +3668,31 @@
             Game.mulliganChoices.push(idx);
           }
           renderMulliganModal();
+        };
+        cardEl.addEventListener('mouseenter', () => showCardZoom(tpl, card.cost, 0));
+        cardEl.addEventListener('mouseleave', hideCardZoom);
+        cardEl.addEventListener('click', toggleMark);
+        cardEl.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            toggleMark();
+          }
         });
         container.appendChild(cardEl);
       });
+
+      const replaceCount = Game.mulliganChoices.length;
+      const confirmBtn = document.getElementById('btn-confirm-mulligan');
+      if (confirmBtn) {
+        confirmBtn.textContent = replaceCount > 0
+          ? t('mulligan_confirm_replace', { n: replaceCount })
+          : t('mulligan_confirm');
+        confirmBtn.classList.toggle('mulligan-confirm-ready', replaceCount > 0);
+      }
+      const clearBtn = document.getElementById('btn-clear-mulligan');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', replaceCount === 0);
+      }
 
       modal.classList.remove('hidden');
       document.body.classList.add('mulligan-open');
@@ -4661,6 +4686,15 @@
       });
 
       document.getElementById('btn-confirm-mulligan').addEventListener('click', confirmMulligan);
+      const clearMulliganBtn = document.getElementById('btn-clear-mulligan');
+      if (clearMulliganBtn) {
+        clearMulliganBtn.addEventListener('click', () => {
+          if (Game.phase !== 'mulligan' || Game.mulliganChoices.length === 0) return;
+          SoundFX.cardDraw();
+          Game.mulliganChoices = [];
+          renderMulliganModal();
+        });
+      }
 
       // 职业/模式/先后手弹窗（使用暂存草稿，取消或 Esc 不改动当前对局状态）
       document.getElementById('btn-new-game').addEventListener('click', () => {
