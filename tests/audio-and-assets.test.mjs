@@ -138,7 +138,9 @@ function createMockAudioEnv() {
     }
     createGain() {
       stats.gainsCreated += 1;
-      return { gain: makeParam(1), connect() {}, disconnect() {} };
+      const gain = makeParam(1);
+      (this.gains ??= []).push(gain);
+      return { gain, connect() {}, disconnect() {} };
     }
     createDynamicsCompressor() {
       stats.compressorsCreated += 1;
@@ -216,6 +218,7 @@ function loadAudioInVm(options = {}) {
 
   const windowObj = {
     localStorage: storage.api,
+    fetch: options.fetch,
     document,
     setInterval(fn, ms) {
       timerCounts.intervalsStarted += 1;
@@ -372,6 +375,7 @@ describe('TavernAudio Node VM (no Web Audio)', () => {
     assert.deepEqual({ ...TavernAudio.getSettings() }, {
       bgmVol: 0.35,
       sfxVol: 0.75,
+      voiceVol: 0.8,
       hearth: true,
       muted: false
     });
@@ -414,7 +418,7 @@ describe('TavernAudio Node VM (no Web Audio)', () => {
     assert.equal(TavernAudio.toggleMute(), true);
 
     const persisted = JSON.parse(storage.store.get('hs_tavern_audio_v1'));
-    assert.deepEqual(persisted, { bgmVol: 1, sfxVol: 1, hearth: true, muted: true });
+    assert.deepEqual(persisted, { bgmVol: 1, sfxVol: 1, voiceVol: 0.8, hearth: true, muted: true });
 
     // Corrupt JSON and out-of-range stored values fall back/clamp safely
     for (const bad of ['{broken-json', '[]', 'null']) {
@@ -422,6 +426,7 @@ describe('TavernAudio Node VM (no Web Audio)', () => {
       assert.deepEqual({ ...env.TavernAudio.getSettings() }, {
         bgmVol: 0.35,
         sfxVol: 0.75,
+        voiceVol: 0.8,
         hearth: true,
         muted: false
       });
@@ -436,6 +441,7 @@ describe('TavernAudio Node VM (no Web Audio)', () => {
     assert.deepEqual({ ...clampedOnLoad.TavernAudio.getSettings() }, {
       bgmVol: 1,
       sfxVol: 0,
+      voiceVol: 0.8,
       hearth: false,
       muted: false
     });
@@ -445,6 +451,7 @@ describe('TavernAudio Node VM (no Web Audio)', () => {
     assert.deepEqual({ ...throwing.TavernAudio.getSettings() }, {
       bgmVol: 0.35,
       sfxVol: 0.75,
+      voiceVol: 0.8,
       hearth: true,
       muted: false
     });
@@ -455,6 +462,7 @@ describe('TavernAudio Node VM (no Web Audio)', () => {
     assert.deepEqual({ ...throwing.TavernAudio.getSettings() }, {
       bgmVol: 0.6,
       sfxVol: 0.4,
+      voiceVol: 0.8,
       hearth: false,
       muted: true
     });
@@ -707,5 +715,93 @@ describe('HTML & standalone bundle integrity', () => {
     assert.equal(standaloneHtml.includes('src="js/'), false, 'standalone.html must not reference src="js/');
     assert.equal(standaloneHtml.includes('assets/cards/'), false, 'standalone.html must not reference assets/cards/');
     assert.equal(standaloneHtml.includes('assets/portraits/'), false, 'standalone.html must not reference assets/portraits/');
+  });
+});
+
+describe('Mandarin character voices', () => {
+  const response = { ok: true, arrayBuffer: async () => new ArrayBuffer(8) };
+
+  function setup(fetch) {
+    const { MockAudioContext, getInstance } = createMockAudioEnv();
+    const env = loadAudioInVm({ AudioContext: MockAudioContext, fetch });
+    const api = env.TavernAudio;
+    api.unlock();
+    const ctx = getInstance();
+    ctx.decodeAudioData = async () => ({ duration: 1 });
+    const sources = [];
+    const createSource = ctx.createBufferSource.bind(ctx);
+    ctx.createBufferSource = () => {
+      const source = createSource();
+      source.stop = () => { source.stopped = true; };
+      sources.push(source);
+      return source;
+    };
+    return { ...env, api, sources, ctx };
+  }
+
+  it('uses only shipped clips and embeds all 100 for offline play', () => {
+    const clips = Object.values(extractConstObject(audioSource, 'VOICES')).flat();
+    assert.equal(new Set(clips).size, 100);
+    assert.equal(clips.length, 100);
+    for (const clip of clips) {
+      const data = fs.readFileSync(path.join(root, 'public', clip));
+      assert.ok(data.length > 1000 && standaloneHtml.includes('data:audio/mpeg;base64,' + data.toString('base64')), clip);
+    }
+    assert.ok(!standaloneHtml.includes('assets/voices/'));
+  });
+
+  it('alternates clips, throttles repeats and reserves interruption for higher priorities', async () => {
+    const requests = [];
+    const { api, sources, setNow } = setup(async url => { requests.push(url); return response; });
+    assert.equal(await api.playVoice('unknown'), false);
+    assert.equal(await api.playVoice('host'), true);
+    assert.equal(await api.playVoice('mana', 0), false);
+    assert.equal(await api.playVoice('mage-win', 3), true);
+    assert.ok(sources[0].stopped);
+    sources[1].onended();
+    assert.equal(await api.playVoice('host'), false);
+    setNow(20000);
+    assert.equal(await api.playVoice('host'), true);
+    assert.notEqual(requests[0], requests[2]);
+  });
+
+  it('ducks the current music volume and restores the latest slider setting', async () => {
+    const { api, sources, ctx } = setup(async () => response);
+    api.setBgmVolume(0.37);
+    const music = ctx.gains.find(g => g.value === 0.37);
+    assert.ok(music);
+    await api.playVoice('mage-skill');
+    assert.equal(music.value, 0.37 * 0.4);
+    api.setBgmVolume(0.25);
+    assert.equal(music.value, 0.1);
+    sources[0].onended();
+    assert.equal(music.value, 0.25);
+  });
+
+  it('drops delayed or failed downloads, respects mute, volume and visibility', async () => {
+    let resolve;
+    const { api, sources, document, storage } = setup(url => {
+      if (url.includes('host')) return new Promise(done => { resolve = done; });
+      return url.includes('mana') ? { ok: false } : response;
+    });
+    const pending = api.playVoice('host');
+    api.setMuted(true);
+    resolve(response);
+    assert.equal(await pending, false);
+    assert.equal(await api.playVoice('mage-open'), false);
+    api.setMuted(false);
+    assert.equal(await api.playVoice('mana'), false);
+    assert.equal(await api.playVoice('mage-open'), true);
+    document.hidden = true;
+    document.dispatch('visibilitychange');
+    assert.ok(sources.at(-1).stopped);
+    assert.equal(await api.playVoice('mage-skill'), false);
+    document.hidden = false;
+    document.dispatch('visibilitychange');
+    assert.equal(api.setVoiceVolume(-1), 0);
+    assert.equal(await api.playVoice('mage-skill'), false);
+    assert.equal(api.setVoiceVolume(1.5), 1);
+    const restored = loadAudioInVm({ initialStorage: [...storage.store] });
+    assert.equal(restored.TavernAudio.getSettings().voiceVol, 1);
   });
 });

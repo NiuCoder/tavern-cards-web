@@ -1075,7 +1075,7 @@
         tip_secret_own: '已挂载奥秘：【{name}】', tip_secret_enemy: '敌方奥秘：触发特定条件时揭晓！', tip_windfury: ' · 风怒',
         tip_weapon_empty: '武器栏：打出武器牌后英雄可亲自发起攻击', board_empty_friendly: '— 我方战线（最多 7 名随从）—', board_empty_enemy: '— 敌方战线 —',
         your_hero: '你的英雄', card_inspect: '查看完整说明', tap_to_close: '点击空白处或按 Esc 关闭',
-        audio_title: '🔊 音效与氛围', audio_bgm: '酒馆配乐', audio_sfx: '战斗音效', audio_hearth: '壁炉柴火氛围',
+        audio_title: '🔊 音效与氛围', audio_bgm: '酒馆配乐', audio_sfx: '战斗音效', audio_voice: '中文配音', audio_hearth: '壁炉柴火氛围',
         audio_mute: '全部静音', audio_unmute: '取消静音',
         turn_banner_player: '你的回合', turn_banner_enemy: '{boss} 的回合', turn_banner_sub: '第 {n} 回合 · 运筹帷幄',
         ai_reveal_label: '对手打出',
@@ -1177,7 +1177,7 @@
         tip_secret_own: 'Active Secret: 【{name}】', tip_secret_enemy: 'Enemy Secret: reveals when its condition is met!', tip_windfury: ' · Windfury',
         tip_weapon_empty: 'Weapon slot: play a weapon card and your hero can attack directly', board_empty_friendly: '— Your board (max 7 minions) —', board_empty_enemy: '— Enemy board —',
         your_hero: 'Your hero', card_inspect: 'Inspect full text', tap_to_close: 'Tap outside or press Esc to close',
-        audio_title: '🔊 Sound & Ambiance', audio_bgm: 'Tavern Music', audio_sfx: 'Sound Effects', audio_hearth: 'Hearth Crackle',
+        audio_title: '🔊 Sound & Ambiance', audio_bgm: 'Tavern Music', audio_sfx: 'Sound Effects', audio_voice: 'Mandarin Voices', audio_hearth: 'Hearth Crackle',
         audio_mute: 'Mute All', audio_unmute: 'Unmute',
         turn_banner_player: 'Your Turn', turn_banner_enemy: "{boss}'s Turn", turn_banner_sub: 'Turn {n} · Make your move',
         ai_reveal_label: 'Opponent Played',
@@ -1421,6 +1421,10 @@
       const sfxVal = document.getElementById('audio-sfx-val');
       if (sfxSlider) sfxSlider.value = String(sfxPct);
       if (sfxVal) sfxVal.textContent = `${sfxPct}%`;
+
+      const voicePct = Math.round((s.voiceVol ?? 0.8) * 100);
+      document.getElementById('audio-voice-slider').value = String(voicePct);
+      document.getElementById('audio-voice-val').textContent = `${voicePct}%`;
 
       const hearthBtn = document.getElementById('audio-hearth-toggle');
       if (hearthBtn) hearthBtn.setAttribute('aria-checked', s.hearth ? 'true' : 'false');
@@ -1798,7 +1802,20 @@
     }
 
     let toastTimer = null;
-    function showSpeechToast(text) {
+    // Only speak on committed actions, never during UI redraws.
+    let firstGreeting = true;
+    let frostReplyTurn = 0;
+    function bossVoice() {
+      const mode = Game.enemy.bossCfg?.mode;
+      return mode === 'hunter' ? 'shadow' : mode === 'frost' ? 'ice' : 'dragon';
+    }
+
+    function speak(key, priority = 1) {
+      window.TavernAudio?.playVoice(key, priority);
+    }
+
+    function showSpeechToast(text, voice) {
+      if (voice) speak(voice, 0);
       const el = document.getElementById('speech-toast');
       el.textContent = text;
       el.classList.remove('opacity-0');
@@ -2205,6 +2222,7 @@
         const allDead = [...deadPlayer, ...deadEnemy];
         if (allDead.length > 0) SoundFX.minionDeath();
         for (const m of allDead) {
+          speak(m.cardId + '-death', 0);
           addLog(logT('minion_died', { name: m.name }), 'info', '💀');
           if (!m.silenced && m.deathrattle) {
             triggerDeathrattle(m);
@@ -2393,6 +2411,11 @@
     }
 
     function openDungeonTreasureModal() {
+      // Give the defeated boss time to finish. Skip if the player already chose.
+      const stage = Game.dungeonStage;
+      setTimeout(() => {
+        if (Game.dungeonStage === stage && Game.activeDiscover?.mode === 'treasure') speak('treasure');
+      }, 2600);
       Game.phase = 'discover';
       SoundFX.victory();
 
@@ -2445,6 +2468,7 @@
 
       // 地下城闯关连战推进逻辑
       if (eDead && !pDead && Game.difficulty === 'dungeon' && Game.dungeonStage < DUNGEON_BOSSES.length - 1) {
+        speak(bossVoice() + '-loss', 3);
         Game.wins += 1;
         savePersistentData();
         Game.dungeonStage += 1;
@@ -2455,6 +2479,7 @@
 
       Game.phase = 'gameover';
       renderAll();
+      window.TavernAudio?.stopVoice();
 
       const modal = document.getElementById('gameover-modal');
 
@@ -2463,12 +2488,15 @@
         savePersistentData();
         SoundFX.victory();
         Game.lastGameOver = 'victory';
+        speak(Game.difficulty === 'dungeon' ? 'clear' :
+          (Math.random() < 0.3 ? 'dragon-loss' : Game.heroClass + '-win'), 3);
       } else if (pDead && eDead) {
         SoundFX.defeat();
         Game.lastGameOver = 'draw';
       } else {
         SoundFX.defeat();
         Game.lastGameOver = 'defeat';
+        speak(Game.heroClass + '-loss', 3);
       }
       renderGameOverTexts();
 
@@ -2620,13 +2648,13 @@
 
       if (card.cost > p.mana) {
         SoundFX.errorWarn();
-        showSpeechToast(t('toast_no_mana'));
+        showSpeechToast(t('toast_no_mana'), 'mana');
         renderAll();
         return;
       }
       if (tpl.type === 'minion' && p.board.length >= 7) {
         SoundFX.errorWarn();
-        showSpeechToast(t('toast_board_full'));
+        showSpeechToast(t('toast_board_full'), 'full');
         renderAll();
         return;
       }
@@ -2640,7 +2668,7 @@
       const validTargets = getValidTargetsForCard(tpl, p, Game.enemy);
       if (tpl.type === 'spell' && tpl.targetType && validTargets.length === 0) {
         SoundFX.errorWarn();
-        showSpeechToast(t('toast_no_spell_target'));
+        showSpeechToast(t('toast_no_spell_target'), 'target');
         renderAll();
         return;
       }
@@ -2721,6 +2749,7 @@
       // 召唤随从
       if (tpl.type === 'minion') {
         SoundFX.summon(tpl.rarity === 'legendary');
+        speak(tpl.id + '-enter', tpl.rarity === 'legendary' ? 2 : 1);
         const minion = createMinionInstance(tpl.id, side.isPlayer ? 'player' : 'enemy');
         side.board.push(minion);
         markJustSummoned(minion.uid);
@@ -2931,6 +2960,16 @@
           const fromPos = getEntityCenter(side.isPlayer ? 'player-hero' : 'enemy-hero');
           const toPos = getEntityCenter(desc.id);
           const color = tpl.freezeTarget ? '#38bdf8' : tpl.id === 'dk_death_coil' ? '#10b981' : '#f97316';
+          if (tpl.id === 'frostbolt') {
+            if (!side.isPlayer && targetId === 'player-hero') {
+              frostReplyTurn = Game.turnNumber + 1;
+              if (bossVoice() === 'dragon') speak('dragon-frost', 2);
+            } else if (side.isPlayer && Game.heroClass === 'mage' &&
+                       targetId === 'enemy-hero' && frostReplyTurn === Game.turnNumber) {
+              speak('mage-reply', 2);
+              frostReplyTurn = 0;
+            }
+          }
           if (tpl.freezeTarget) SoundFX.spellFrost();
           else SoundFX.spellFire();
 
@@ -2962,17 +3001,17 @@
 
       if (p.heroPowerUsesThisTurn >= maxUses) {
         SoundFX.errorWarn();
-        showSpeechToast(t('toast_hp_used'));
+        showSpeechToast(t('toast_hp_used'), 'used');
         return;
       }
       if (p.mana < cost) {
         SoundFX.errorWarn();
-        showSpeechToast(t('toast_hp_mana'));
+        showSpeechToast(t('toast_hp_mana'), 'mana');
         return;
       }
       if (cfg.id === 'paladin' && p.board.length >= 7) {
         SoundFX.errorWarn();
-        showSpeechToast(t('toast_recruit_full'));
+        showSpeechToast(t('toast_recruit_full'), 'full');
         return;
       }
 
@@ -2989,6 +3028,7 @@
 
       p.mana -= cost;
       p.heroPowerUsesThisTurn += 1;
+      speak(Game.heroClass + '-skill');
       if (cfg.id === 'paladin') {
         SoundFX.summon(false);
         const recruit = createMinionInstance('silver_recruit', 'player');
@@ -3018,6 +3058,7 @@
 
       p.mana -= cost;
       p.heroPowerUsesThisTurn += 1;
+      speak(Game.heroClass + '-skill');
       clearPendingSelection();
 
       const fromPos = getEntityCenter('player-hero');
@@ -3039,8 +3080,8 @@
 
       if (attackerId === 'player-hero') {
         if (!canHeroAttack(p)) {
-          if (p.frozen) showSpeechToast(t('toast_hero_frozen'));
-          else showSpeechToast(t('toast_hero_exhausted'));
+          if (p.frozen) showSpeechToast(t('toast_hero_frozen'), 'frozen');
+          else showSpeechToast(t('toast_hero_exhausted'), 'tired');
           return;
         }
       } else {
@@ -3049,11 +3090,11 @@
         if (!canMinionAttack(atkMinion, Game.enemy)) {
           SoundFX.errorWarn();
           if (atkMinion.cantAttack) showSpeechToast(t('toast_cant_attack'));
-          else if (atkMinion.frozen) showSpeechToast(t('toast_minion_frozen'));
+          else if (atkMinion.frozen) showSpeechToast(t('toast_minion_frozen'), 'frozen');
           else if (atkMinion.summonedThisTurn && atkMinion.rush && Game.enemy.board.length === 0) {
             showSpeechToast(t('toast_rush_minion_only'));
-          } else if (atkMinion.exhausted) showSpeechToast(t('toast_summoning_sick'));
-          else showSpeechToast(t('toast_minion_exhausted'));
+          } else if (atkMinion.exhausted) showSpeechToast(t('toast_summoning_sick'), 'tired');
+          else showSpeechToast(t('toast_minion_exhausted'), 'tired');
           return;
         }
       }
@@ -3083,7 +3124,7 @@
           if (atkMinion && atkMinion.summonedThisTurn && atkMinion.rush && !atkMinion.charge && targetId === 'enemy-hero') {
             showSpeechToast(t('toast_rush_no_hero'));
           } else {
-            showSpeechToast(t('toast_taunt_first'));
+            showSpeechToast(t('toast_taunt_first'), 'taunt');
           }
         }
         if (onComplete) onComplete();
@@ -3092,6 +3133,7 @@
 
       clearPendingSelection();
 
+      if (atkMinion) speak(atkMinion.cardId + '-attack', 0);
       animateLunge(attackerId, targetId, () => {
         // 如果攻击目标是敌方英雄，先结算防御方的奥秘（如爆炸陷阱可能直接炸死进攻随从！）
         if (targetId === 'player-hero' || targetId === 'enemy-hero') {
@@ -3208,7 +3250,7 @@
           if (srcM && srcM.summonedThisTurn && srcM.rush && !srcM.charge && entityId === 'enemy-hero') {
             showSpeechToast(t('toast_rush_no_hero'));
           } else {
-            showSpeechToast(t('toast_taunt_first'));
+            showSpeechToast(t('toast_taunt_first'), 'taunt');
           }
           return;
         }
@@ -3341,6 +3383,7 @@
       const pl = Game.player;
       const bossName = getEnemyBossName();
       refreshSideForNewTurn(ai);
+      if (Game.turnNumber === 1) speak(bossVoice() + '-open');
       drawCard(ai);
       addLog(logT('turn_enemy', { boss: bossName, mana: ai.mana }), 'enemy', '🐉');
       showTurnBanner(false);
@@ -3408,6 +3451,7 @@
           ai.mana -= 2;
           ai.heroPowerUsesThisTurn += 1;
           const bossMode = ai.bossCfg ? ai.bossCfg.mode : 'dragon';
+          speak(bossVoice() + '-skill');
 
           if (bossMode === 'hunter') {
             const fromPos = getEntityCenter('enemy-hero');
@@ -3528,6 +3572,9 @@
     }
 
     function startCurrentBattle() {
+      window.TavernAudio?.stopVoice();
+      frostReplyTurn = 0;
+      if (Game.difficulty === 'dungeon') speak('floor' + (Game.dungeonStage + 1));
       clearPendingSelection();
       hideCardZoom();
       hideCombatOverlays();
@@ -3654,6 +3701,8 @@
       document.body.classList.remove('mulligan-open');
       hideCardZoom();
       addLog(logT('game_start', { hero: HERO_CLASSES[Game.heroClass].name, boss: getEnemyBossName() }), 'event', '🍺');
+      speak(firstGreeting && Game.difficulty !== 'dungeon' ? 'host' : Game.heroClass + '-open');
+      firstGreeting = false;
       startPlayerTurn();
     }
 
@@ -4856,6 +4905,11 @@
           syncAudioPopoverUI();
         });
       }
+
+      document.getElementById('audio-voice-slider').addEventListener('input', event => {
+        window.TavernAudio?.setVoiceVolume(Number(event.target.value) / 100);
+        syncAudioPopoverUI();
+      });
 
       const hearthToggle = document.getElementById('audio-hearth-toggle');
       if (hearthToggle) {

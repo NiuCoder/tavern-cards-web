@@ -1,6 +1,6 @@
 /**
  * Tavern Cards: Procedural Dynamic Web Audio Engine
- * Pure Web Audio API (zero external URLs, zero external assets).
+ * Pure Web Audio API (synthesized music and effects, local Mandarin character voices).
  * Persists user audio preferences exclusively to localStorage['hs_tavern_audio_v1'].
  */
 (function (root) {
@@ -11,6 +11,7 @@
   var DEFAULTS = {
     bgmVol: 0.35,
     sfxVol: 0.75,
+    voiceVol: 0.8,
     hearth: true,
     muted: false
   };
@@ -41,45 +42,26 @@
   function readSettings() {
     var ls = getStorage();
     if (!ls || typeof ls.getItem !== 'function') {
-      return {
-        bgmVol: DEFAULTS.bgmVol,
-        sfxVol: DEFAULTS.sfxVol,
-        hearth: DEFAULTS.hearth,
-        muted: DEFAULTS.muted
-      };
+      return { ...DEFAULTS };
     }
     try {
       var raw = ls.getItem(STORAGE_KEY);
       if (!raw) {
-        return {
-          bgmVol: DEFAULTS.bgmVol,
-          sfxVol: DEFAULTS.sfxVol,
-          hearth: DEFAULTS.hearth,
-          muted: DEFAULTS.muted
-        };
+        return { ...DEFAULTS };
       }
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        return {
-          bgmVol: DEFAULTS.bgmVol,
-          sfxVol: DEFAULTS.sfxVol,
-          hearth: DEFAULTS.hearth,
-          muted: DEFAULTS.muted
-        };
+        return { ...DEFAULTS };
       }
       return {
         bgmVol: clamp01(parsed.bgmVol, DEFAULTS.bgmVol),
         sfxVol: clamp01(parsed.sfxVol, DEFAULTS.sfxVol),
+        voiceVol: clamp01(parsed.voiceVol, DEFAULTS.voiceVol),
         hearth: toBool(parsed.hearth, DEFAULTS.hearth),
         muted: toBool(parsed.muted, DEFAULTS.muted)
       };
     } catch (_) {
-      return {
-        bgmVol: DEFAULTS.bgmVol,
-        sfxVol: DEFAULTS.sfxVol,
-        hearth: DEFAULTS.hearth,
-        muted: DEFAULTS.muted
-      };
+      return { ...DEFAULTS };
     }
   }
 
@@ -90,6 +72,7 @@
       ls.setItem(STORAGE_KEY, JSON.stringify({
         bgmVol: s.bgmVol,
         sfxVol: s.sfxVol,
+        voiceVol: s.voiceVol,
         hearth: s.hearth,
         muted: s.muted
       }));
@@ -114,6 +97,7 @@
   var convolver = null;
   var bgmGain = null;
   var sfxGain = null;
+  var dialogueGain = null;
   var hearthGain = null;
   var luteBus = null;
   var padBus = null;
@@ -268,6 +252,10 @@
 
     sfxGain = ac.createGain();
     sfxGain.gain.value = settings.sfxVol;
+
+    dialogueGain = ac.createGain();
+    dialogueGain.gain.value = settings.voiceVol;
+    dialogueGain.connect(masterGain);
 
     hearthGain = ac.createGain();
     hearthGain.gain.value = 0;
@@ -699,8 +687,9 @@
     if (sfxGain) {
       setParamTarget(sfxGain.gain, settings.sfxVol, 0.02);
     }
+    if (dialogueGain) setParamTarget(dialogueGain.gain, settings.voiceVol, 0.02);
     if (bgmGain && unlocked) {
-      setParamSmooth(bgmGain.gain, settings.muted ? 0 : settings.bgmVol, dur);
+      setParamSmooth(bgmGain.gain, settings.muted ? 0 : settings.bgmVol * (speech?.source ? 0.4 : 1), dur);
     }
     if (hearthGain && unlocked) {
       var hearthTarget = (settings.muted || !settings.hearth) ? 0 : (settings.bgmVol * 0.45);
@@ -751,6 +740,7 @@
       doc.addEventListener('keydown', onFirstGesture, { passive: true });
       doc.addEventListener('visibilitychange', function () {
         if (isDocHidden()) {
+          stopVoice();
           BGMPlayer.stop();
           HearthLoop.stop();
           if (ac && ac.state === 'running' && typeof ac.suspend === 'function') {
@@ -859,6 +849,7 @@
     return {
       bgmVol: settings.bgmVol,
       sfxVol: settings.sfxVol,
+      voiceVol: settings.voiceVol,
       hearth: settings.hearth,
       muted: settings.muted
     };
@@ -874,6 +865,143 @@
     currentMood = mood;
     BGMPlayer.transitionMood(mood);
     return currentMood;
+  }
+
+  const VOICES = {
+    "host": ["assets/voices/host-0.mp3", "assets/voices/host-1.mp3", "assets/voices/host-2.mp3", "assets/voices/host-3.mp3", "assets/voices/host-4.mp3"],
+    "mage-open": ["assets/voices/mage-open-0.mp3", "assets/voices/mage-open-1.mp3"],
+    "mage-skill": ["assets/voices/mage-skill-0.mp3", "assets/voices/mage-skill-1.mp3"],
+    "mage-win": ["assets/voices/mage-win-0.mp3", "assets/voices/mage-win-1.mp3"],
+    "mage-loss": ["assets/voices/mage-loss-0.mp3", "assets/voices/mage-loss-1.mp3"],
+    "paladin-open": ["assets/voices/paladin-open-0.mp3", "assets/voices/paladin-open-1.mp3"],
+    "paladin-skill": ["assets/voices/paladin-skill-0.mp3", "assets/voices/paladin-skill-1.mp3"],
+    "paladin-win": ["assets/voices/paladin-win-0.mp3", "assets/voices/paladin-win-1.mp3"],
+    "paladin-loss": ["assets/voices/paladin-loss-0.mp3", "assets/voices/paladin-loss-1.mp3"],
+    "hunter-open": ["assets/voices/hunter-open-0.mp3", "assets/voices/hunter-open-1.mp3"],
+    "hunter-skill": ["assets/voices/hunter-skill-0.mp3", "assets/voices/hunter-skill-1.mp3"],
+    "hunter-win": ["assets/voices/hunter-win-0.mp3", "assets/voices/hunter-win-1.mp3"],
+    "hunter-loss": ["assets/voices/hunter-loss-0.mp3", "assets/voices/hunter-loss-1.mp3"],
+    "dragon-frost": ["assets/voices/dragon-frost-0.mp3"],
+    "mage-reply": ["assets/voices/mage-reply-0.mp3"],
+    "dragon-open": ["assets/voices/dragon-open-0.mp3", "assets/voices/dragon-open-1.mp3"],
+    "dragon-skill": ["assets/voices/dragon-skill-0.mp3", "assets/voices/dragon-skill-1.mp3"],
+    "dragon-loss": ["assets/voices/dragon-loss-0.mp3"],
+    "shadow-open": ["assets/voices/shadow-open-0.mp3", "assets/voices/shadow-open-1.mp3"],
+    "shadow-skill": ["assets/voices/shadow-skill-0.mp3", "assets/voices/shadow-skill-1.mp3"],
+    "shadow-loss": ["assets/voices/shadow-loss-0.mp3"],
+    "ice-open": ["assets/voices/ice-open-0.mp3", "assets/voices/ice-open-1.mp3"],
+    "ice-skill": ["assets/voices/ice-skill-0.mp3", "assets/voices/ice-skill-1.mp3"],
+    "ice-loss": ["assets/voices/ice-loss-0.mp3"],
+    "elven_archer-enter": ["assets/voices/elven_archer-enter-0.mp3"],
+    "elven_archer-attack": ["assets/voices/elven_archer-attack-0.mp3"],
+    "elven_archer-death": ["assets/voices/elven_archer-death-0.mp3"],
+    "argent_squire-enter": ["assets/voices/argent_squire-enter-0.mp3"],
+    "argent_squire-attack": ["assets/voices/argent_squire-attack-0.mp3"],
+    "argent_squire-death": ["assets/voices/argent_squire-death-0.mp3"],
+    "goldshire_footman-enter": ["assets/voices/goldshire_footman-enter-0.mp3"],
+    "goldshire_footman-attack": ["assets/voices/goldshire_footman-attack-0.mp3"],
+    "goldshire_footman-death": ["assets/voices/goldshire_footman-death-0.mp3"],
+    "loot_hoarder-enter": ["assets/voices/loot_hoarder-enter-0.mp3"],
+    "loot_hoarder-attack": ["assets/voices/loot_hoarder-attack-0.mp3"],
+    "loot_hoarder-death": ["assets/voices/loot_hoarder-death-0.mp3"],
+    "kobold_geomancer-enter": ["assets/voices/kobold_geomancer-enter-0.mp3"],
+    "kobold_geomancer-attack": ["assets/voices/kobold_geomancer-attack-0.mp3"],
+    "kobold_geomancer-death": ["assets/voices/kobold_geomancer-death-0.mp3"],
+    "stonehill_defender-enter": ["assets/voices/stonehill_defender-enter-0.mp3"],
+    "stonehill_defender-attack": ["assets/voices/stonehill_defender-attack-0.mp3"],
+    "stonehill_defender-death": ["assets/voices/stonehill_defender-death-0.mp3"],
+    "shattered_sun-enter": ["assets/voices/shattered_sun-enter-0.mp3"],
+    "shattered_sun-attack": ["assets/voices/shattered_sun-attack-0.mp3"],
+    "shattered_sun-death": ["assets/voices/shattered_sun-death-0.mp3"],
+    "wolfrider-enter": ["assets/voices/wolfrider-enter-0.mp3"],
+    "wolfrider-attack": ["assets/voices/wolfrider-attack-0.mp3"],
+    "wolfrider-death": ["assets/voices/wolfrider-death-0.mp3"],
+    "astral_mystic-enter": ["assets/voices/astral_mystic-enter-0.mp3"],
+    "astral_mystic-attack": ["assets/voices/astral_mystic-attack-0.mp3"],
+    "astral_mystic-death": ["assets/voices/astral_mystic-death-0.mp3"],
+    "spellbreaker-enter": ["assets/voices/spellbreaker-enter-0.mp3"],
+    "spellbreaker-attack": ["assets/voices/spellbreaker-attack-0.mp3"],
+    "spellbreaker-death": ["assets/voices/spellbreaker-death-0.mp3"],
+    "zilliax-enter": ["assets/voices/zilliax-enter-0.mp3", "assets/voices/zilliax-enter-1.mp3"],
+    "zilliax-attack": ["assets/voices/zilliax-attack-0.mp3"],
+    "dr_boom-enter": ["assets/voices/dr_boom-enter-0.mp3", "assets/voices/dr_boom-enter-1.mp3"],
+    "dr_boom-death": ["assets/voices/dr_boom-death-0.mp3"],
+    "lich_king-enter": ["assets/voices/lich_king-enter-0.mp3", "assets/voices/lich_king-enter-1.mp3"],
+    "ragnaros-enter": ["assets/voices/ragnaros-enter-0.mp3", "assets/voices/ragnaros-enter-1.mp3"],
+    "mana": ["assets/voices/mana-0.mp3", "assets/voices/mana-1.mp3"],
+    "full": ["assets/voices/full-0.mp3"],
+    "taunt": ["assets/voices/taunt-0.mp3"],
+    "frozen": ["assets/voices/frozen-0.mp3"],
+    "tired": ["assets/voices/tired-0.mp3"],
+    "used": ["assets/voices/used-0.mp3"],
+    "target": ["assets/voices/target-0.mp3"],
+    "treasure": ["assets/voices/treasure-0.mp3", "assets/voices/treasure-1.mp3"],
+    "floor1": ["assets/voices/floor1-0.mp3"],
+    "floor2": ["assets/voices/floor2-0.mp3"],
+    "floor3": ["assets/voices/floor3-0.mp3"],
+    "clear": ["assets/voices/clear-0.mp3"]
+  };
+  let speech = null;
+  const lastSpoken = new Map();
+
+  function stopVoice() {
+    const previous = speech;
+    speech = null;
+    if (previous?.source) {
+      previous.source.onended = null;
+      previous.source.stop();
+      syncAudioBuses(0.25);
+    }
+  }
+
+  function setVoiceVolume(value) {
+    settings.voiceVol = clamp01(value, settings.voiceVol);
+    if (!settings.voiceVol) stopVoice();
+    writeSettings(settings);
+    syncAudioBuses(0.04);
+    return settings.voiceVol;
+  }
+
+  // Only decisive events interrupt. Never queue stale combat chatter.
+  async function playVoice(key, priority = 1) {
+    const clips = VOICES[key];
+    if (!Array.isArray(clips) || !ac || !unlocked || settings.muted ||
+        !settings.voiceVol || isDocHidden() || !root.fetch) return false;
+    const last = lastSpoken.get(key);
+    if (priority < 3 && last && Date.now() - last.time < 9000) return false;
+    if (speech && priority <= speech.priority && (speech.source || Date.now() - speech.time < 1800)) return false;
+
+    const choices = clips.length > 1 ? clips.filter(url => url !== last?.url) : clips;
+    const url = choices[Math.floor(Math.random() * choices.length)];
+    stopVoice();
+    const request = { priority, time: Date.now() };
+    speech = request;
+    try {
+      const response = await root.fetch(url);
+      if (!response.ok) throw new Error('Voice unavailable');
+      const buffer = await ac.decodeAudioData(await response.arrayBuffer());
+      if (speech !== request) return false;
+      if (Date.now() - request.time > 1800 || isDocHidden()) {
+        speech = null;
+        return false;
+      }
+      const source = ac.createBufferSource();
+      source.buffer = buffer;
+      source.connect(dialogueGain);
+      source.onended = () => {
+        if (speech !== request) return;
+        speech = null;
+        syncAudioBuses(0.25);
+      };
+      source.start();
+      request.source = source;
+      lastSpoken.set(key, { time: Date.now(), url });
+      syncAudioBuses(0.07);
+      return true;
+    } catch (_) {
+      if (speech === request) stopVoice();
+      return false;
+    }
   }
 
   function setBgmVolume(v) {
@@ -907,6 +1035,7 @@
     settings.muted = Boolean(flag);
     writeSettings(settings);
     if (settings.muted) {
+      stopVoice();
       syncAudioBuses(0.06);
       BGMPlayer.stop();
       HearthLoop.stop();
@@ -1098,6 +1227,7 @@
     getSettings: getSettings,
     getMood: getMood,
     setMood: setMood,
+    playVoice, stopVoice, setVoiceVolume,
     setBgmVolume: setBgmVolume,
     setSfxVolume: setSfxVolume,
     setHearthEnabled: setHearthEnabled,

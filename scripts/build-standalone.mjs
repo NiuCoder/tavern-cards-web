@@ -13,7 +13,9 @@ const publicDir = path.join(root, 'public');
 const index = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
 const tailwindCss = fs.readFileSync(path.join(root, 'scripts/standalone-tailwind.css'), 'utf8');
 const css = fs.readFileSync(path.join(publicDir, 'css/style.css'), 'utf8');
-const audio = fs.readFileSync(path.join(publicDir, 'js/audio.js'), 'utf8');
+const audio = fs.readFileSync(path.join(publicDir, 'js/audio.js'), 'utf8')
+  .replace(/assets\/voices\/[\w-]+\.mp3/g, file =>
+    'data:audio/mpeg;base64,' + fs.readFileSync(path.join(publicDir, file)).toString('base64'));
 const tutorial = fs.readFileSync(path.join(publicDir, 'js/tutorial.js'), 'utf8');
 let game = fs.readFileSync(path.join(publicDir, 'js/game.js'), 'utf8');
 
