@@ -26,6 +26,16 @@
 
 100 条原创台词使用本地 Qwen3-TTS 合成，位于 `public/assets/voices/`。网页版按需加载，单文件版通过 `npm run build:standalone` 内嵌。替换录音时保留文件名，新增或删除时同步更新 `public/js/audio.js` 的 `VOICES` 和资源测试。
 
+## 网页资源维护
+
+网页版使用本地样式和系统字体。新增 Tailwind 工具类后，在仓库根目录重新生成样式并提交产物。
+
+```bash
+npx tailwindcss@3.4.19 --content './public/index.html,./public/js/*.js' --minify -o public/css/tailwind.css
+```
+
+图片原稿保留在 `public/assets/cards` 和 `public/assets/portraits`，供单文件版内嵌。网页使用 `public/assets/art` 下的同尺寸 WebP（质量 86）。更新图片时，文件名使用「原名.SHA256 前 10 位.webp」，同步更新 `CARD_ARTS` 或 `PORTRAITS`，避免长期缓存返回旧图。最后执行 `npm run build:standalone` 和 `npm test`。
+
 ## 目录结构
 
 ```text

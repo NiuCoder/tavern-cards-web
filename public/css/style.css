@@ -33,7 +33,7 @@ body {
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
   background:
     radial-gradient(circle at 18% 18%, rgba(245, 158, 11, 0.14) 0%, transparent 42%),
     radial-gradient(circle at 82% 82%, rgba(56, 189, 248, 0.12) 0%, transparent 42%),
@@ -72,7 +72,7 @@ body[data-board-theme="dungeon-2"] {
 }
 
 .font-fantasy {
-  font-family: 'Noto Serif SC', Georgia, serif;
+  font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
 }
 
 /* ============ 统一面板、层级与按钮基准 ============ */
@@ -84,7 +84,7 @@ body[data-board-theme="dungeon-2"] {
 }
 
 .ui-modal-title {
-  font-family: 'Noto Serif SC', Georgia, serif;
+  font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
   font-size: 20px;
   line-height: 1.3;
   font-weight: 900;
@@ -134,7 +134,7 @@ body[data-board-theme="dungeon-2"] {
   background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
   color: #1c1917;
   border: 2px solid #fef08a;
-  font-family: 'Noto Serif SC', Georgia, serif;
+  font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
   font-weight: 900;
   font-size: 15px;
   cursor: pointer;
@@ -855,7 +855,7 @@ body[data-board-theme="dungeon-2"] .tavern-board {
 }
 
 .tutorial-panel-card h2 {
-  font-family: 'Noto Serif SC', Georgia, serif;
+  font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
   font-size: 17px;
   line-height: 1.3;
   margin: 2px 0 0;

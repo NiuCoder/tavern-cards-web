@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
 
 const index = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
-const tailwindCss = fs.readFileSync(path.join(root, 'scripts/standalone-tailwind.css'), 'utf8');
+const tailwindCss = fs.readFileSync(path.join(publicDir, 'css/tailwind.css'), 'utf8');
 const css = fs.readFileSync(path.join(publicDir, 'css/style.css'), 'utf8');
 const audio = fs.readFileSync(path.join(publicDir, 'js/audio.js'), 'utf8')
   .replace(/assets\/voices\/[\w-]+\.mp3/g, file =>
@@ -19,44 +19,15 @@ const audio = fs.readFileSync(path.join(publicDir, 'js/audio.js'), 'utf8')
 const tutorial = fs.readFileSync(path.join(publicDir, 'js/tutorial.js'), 'utf8');
 let game = fs.readFileSync(path.join(publicDir, 'js/game.js'), 'utf8');
 
-function inlineAssetDir(subDir, expectedJpgCount = null) {
-  const dir = path.join(publicDir, subDir);
-  const files = fs.readdirSync(dir).filter((file) => /\.(jpe?g|png|gif|webp)$/i.test(file));
-  if (expectedJpgCount !== null) {
-    const jpgCount = files.filter((file) => /\.jpg$/i.test(file)).length;
-    if (jpgCount !== expectedJpgCount) {
-      throw new Error(`Expected ${expectedJpgCount} .jpg files in public/${subDir}, found ${jpgCount}`);
-    }
-  }
-  for (const file of files) {
-    const buf = fs.readFileSync(path.join(dir, file));
-    const ext = path.extname(file).slice(1).toLowerCase().replace('jpg', 'jpeg');
-    const dataUri = `data:image/${ext};base64,${buf.toString('base64')}`;
-    const rel = `${subDir}/${file}`;
-    game = game.split(JSON.stringify(rel)).join(JSON.stringify(dataUri));
-    game = game.split(`"${rel}"`).join(`"${dataUri}"`);
-    game = game.split(`'${rel}'`).join(`'${dataUri}'`);
-  }
-}
-
-inlineAssetDir('assets/portraits');
-inlineAssetDir('assets/cards', 47);
+// Keep original JPEGs in the offline edition.
+game = game.replace(/assets\/art\/(cards|portraits)\/([\w-]+)\.[a-f0-9]+\.webp/g, (_, group, name) =>
+  'data:image/jpeg;base64,' + fs.readFileSync(path.join(publicDir, 'assets', group, name + '.jpg')).toString('base64'));
 
 let html = index;
 
-const tailwindScriptRegex = /[ \t]*<script\s+src="https:\/\/cdn\.tailwindcss\.com\/[^"]+"><\/script>\r?\n?/;
-if (!tailwindScriptRegex.test(html)) {
-  throw new Error('index.html is missing the Tailwind CDN script tag');
-}
-html = html.replace(tailwindScriptRegex, () => '');
-html = html.replace(
-  /[ \t]*<link[^>]+href="https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>\r?\n?/g,
-  () => ''
-);
-
 const tailwindTag = `<style data-tailwind-standalone>\n${tailwindCss.trim()}\n  </style>`;
 const styleTag = `<style>\n${css.trim()}\n  </style>`;
-const styleRegex = /\s*<link rel="stylesheet" href="css\/style\.css" \/>\s*/;
+const styleRegex = /\s*<link rel="stylesheet" href="css\/tailwind\.css" \/>\s*<link rel="stylesheet" href="css\/style\.css" \/>\s*/;
 if (!styleRegex.test(html)) {
   throw new Error('index.html is missing the css/style.css link');
 }
@@ -75,6 +46,7 @@ html = html.replace(
 if (
   html.includes('css/style.css') ||
   html.includes('src="js/') ||
+  html.includes('assets/art/') ||
   html.includes('assets/portraits/') ||
   html.includes('assets/cards/') ||
   /<(?:script|link)\b[^>]*\b(?:src|href)\s*=\s*["']https?:\/\//i.test(html) ||

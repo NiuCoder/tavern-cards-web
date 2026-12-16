@@ -363,61 +363,61 @@
     // 3. 英雄肖像、地下城首领、被动宝藏与多图层 SVG 卡牌原画系统
     // =========================================================================
     const PORTRAITS = {
-      mage: "assets/portraits/mage.jpg",
-      paladin: "assets/portraits/paladin.jpg",
-      hunter: "assets/portraits/hunter.jpg",
-      lich: "assets/portraits/lich.jpg",
-      dragon: "assets/portraits/dragon.jpg"
+      mage: "assets/art/portraits/mage.257dea512b.webp",
+      paladin: "assets/art/portraits/paladin.3c43230cfb.webp",
+      hunter: "assets/art/portraits/hunter.3995c2be61.webp",
+      lich: "assets/art/portraits/lich.35349d0be8.webp",
+      dragon: "assets/art/portraits/dragon.5d6734b9f7.webp"
     };
 
     const CARD_ARTS = {
-      coin: "assets/cards/coin.jpg",
-      arcane_missiles: "assets/cards/arcane_missiles.jpg",
-      elven_archer: "assets/cards/elven_archer.jpg",
-      argent_squire: "assets/cards/argent_squire.jpg",
-      goldshire_footman: "assets/cards/goldshire_footman.jpg",
-      mana_wyrm: "assets/cards/mana_wyrm.jpg",
-      primordial_glyph: "assets/cards/primordial_glyph.jpg",
-      explosive_trap: "assets/cards/explosive_trap.jpg",
-      frostbolt: "assets/cards/frostbolt.jpg",
-      loot_hoarder: "assets/cards/loot_hoarder.jpg",
-      kobold_geomancer: "assets/cards/kobold_geomancer.jpg",
-      explosive_sheep: "assets/cards/explosive_sheep.jpg",
-      stonehill_defender: "assets/cards/stonehill_defender.jpg",
-      emperor_cobra: "assets/cards/emperor_cobra.jpg",
-      acolyte_of_pain: "assets/cards/acolyte_of_pain.jpg",
-      mirror_entity: "assets/cards/mirror_entity.jpg",
-      ice_barrier: "assets/cards/ice_barrier.jpg",
-      fiery_war_axe: "assets/cards/fiery_war_axe.jpg",
-      arcane_intellect: "assets/cards/arcane_intellect.jpg",
-      harvest_golem: "assets/cards/harvest_golem.jpg",
-      shattered_sun: "assets/cards/shattered_sun.jpg",
-      wolfrider: "assets/cards/wolfrider.jpg",
-      astral_mystic: "assets/cards/astral_mystic.jpg",
-      fireball: "assets/cards/fireball.jpg",
-      polymorph: "assets/cards/polymorph.jpg",
-      senjin_shieldmasta: "assets/cards/senjin_shieldmasta.jpg",
-      truesilver_champion: "assets/cards/truesilver_champion.jpg",
-      spellbreaker: "assets/cards/spellbreaker.jpg",
-      holy_nova: "assets/cards/holy_nova.jpg",
-      doomhammer: "assets/cards/doomhammer.jpg",
-      zilliax: "assets/cards/zilliax.jpg",
-      azure_drake: "assets/cards/azure_drake.jpg",
-      sludge_belcher: "assets/cards/sludge_belcher.jpg",
-      argent_commander: "assets/cards/argent_commander.jpg",
-      siphon_soul: "assets/cards/siphon_soul.jpg",
-      flamestrike: "assets/cards/flamestrike.jpg",
-      dr_boom: "assets/cards/dr_boom.jpg",
-      lich_king: "assets/cards/lich_king.jpg",
-      ragnaros: "assets/cards/ragnaros.jpg",
-      dk_death_coil: "assets/cards/dk_death_coil.jpg",
-      dk_army_buff: "assets/cards/dk_army_buff.jpg",
-      dk_frostmourne: "assets/cards/dk_frostmourne.jpg",
-      silver_recruit: "assets/cards/silver_recruit.jpg",
-      damaged_golem: "assets/cards/damaged_golem.jpg",
-      slime_taunt: "assets/cards/slime_taunt.jpg",
-      sheep_token: "assets/cards/sheep_token.jpg",
-      boom_bot: "assets/cards/boom_bot.jpg"
+      coin: "assets/art/cards/coin.3f3bc5c141.webp",
+      arcane_missiles: "assets/art/cards/arcane_missiles.5461880dde.webp",
+      elven_archer: "assets/art/cards/elven_archer.9c4c0ce935.webp",
+      argent_squire: "assets/art/cards/argent_squire.45097e5a81.webp",
+      goldshire_footman: "assets/art/cards/goldshire_footman.7c0bafdb6e.webp",
+      mana_wyrm: "assets/art/cards/mana_wyrm.0e6a742a22.webp",
+      primordial_glyph: "assets/art/cards/primordial_glyph.e86a527ace.webp",
+      explosive_trap: "assets/art/cards/explosive_trap.6f5ec7f1be.webp",
+      frostbolt: "assets/art/cards/frostbolt.cf862d0985.webp",
+      loot_hoarder: "assets/art/cards/loot_hoarder.b5de8c5c7a.webp",
+      kobold_geomancer: "assets/art/cards/kobold_geomancer.350c5bcc85.webp",
+      explosive_sheep: "assets/art/cards/explosive_sheep.1b29fd44f7.webp",
+      stonehill_defender: "assets/art/cards/stonehill_defender.2676e71315.webp",
+      emperor_cobra: "assets/art/cards/emperor_cobra.2fb2a33434.webp",
+      acolyte_of_pain: "assets/art/cards/acolyte_of_pain.6f7016313f.webp",
+      mirror_entity: "assets/art/cards/mirror_entity.ff8d7e37d0.webp",
+      ice_barrier: "assets/art/cards/ice_barrier.18923edaa1.webp",
+      fiery_war_axe: "assets/art/cards/fiery_war_axe.269c938921.webp",
+      arcane_intellect: "assets/art/cards/arcane_intellect.85f250910c.webp",
+      harvest_golem: "assets/art/cards/harvest_golem.69124e7de7.webp",
+      shattered_sun: "assets/art/cards/shattered_sun.59f80c2d68.webp",
+      wolfrider: "assets/art/cards/wolfrider.299aa3f7dd.webp",
+      astral_mystic: "assets/art/cards/astral_mystic.28ff4f9eea.webp",
+      fireball: "assets/art/cards/fireball.f3d17ae02e.webp",
+      polymorph: "assets/art/cards/polymorph.20212d6b4c.webp",
+      senjin_shieldmasta: "assets/art/cards/senjin_shieldmasta.da9a8303bc.webp",
+      truesilver_champion: "assets/art/cards/truesilver_champion.32a115830b.webp",
+      spellbreaker: "assets/art/cards/spellbreaker.2af743db75.webp",
+      holy_nova: "assets/art/cards/holy_nova.b45279ab30.webp",
+      doomhammer: "assets/art/cards/doomhammer.033da8f912.webp",
+      zilliax: "assets/art/cards/zilliax.225791c318.webp",
+      azure_drake: "assets/art/cards/azure_drake.243c2f8044.webp",
+      sludge_belcher: "assets/art/cards/sludge_belcher.7b35a743c1.webp",
+      argent_commander: "assets/art/cards/argent_commander.f921346b66.webp",
+      siphon_soul: "assets/art/cards/siphon_soul.e788e34cdc.webp",
+      flamestrike: "assets/art/cards/flamestrike.284770d692.webp",
+      dr_boom: "assets/art/cards/dr_boom.3e33db94c0.webp",
+      lich_king: "assets/art/cards/lich_king.dfe4f5dc0f.webp",
+      ragnaros: "assets/art/cards/ragnaros.0bd4f0b7d0.webp",
+      dk_death_coil: "assets/art/cards/dk_death_coil.b9f69edbe1.webp",
+      dk_army_buff: "assets/art/cards/dk_army_buff.06fdb6bf1e.webp",
+      dk_frostmourne: "assets/art/cards/dk_frostmourne.d4ba948aa8.webp",
+      silver_recruit: "assets/art/cards/silver_recruit.6e2b042e42.webp",
+      damaged_golem: "assets/art/cards/damaged_golem.3bd3ca8997.webp",
+      slime_taunt: "assets/art/cards/slime_taunt.c2838a6c55.webp",
+      sheep_token: "assets/art/cards/sheep_token.3a35f87a54.webp",
+      boom_bot: "assets/art/cards/boom_bot.55ecfbe10f.webp"
     };
 
     const HERO_CLASSES = {
@@ -1450,7 +1450,7 @@
       if (window.TutorialGuide && typeof window.TutorialGuide.setLanguage === 'function') {
         window.TutorialGuide.setLanguage(currentLang);
       }
-      populateCodexModal();
+      if (!document.getElementById('codex-modal').classList.contains('hidden')) populateCodexModal();
       if (Game.phase === 'mulligan' && !document.getElementById('mulligan-modal').classList.contains('hidden')) {
         renderMulliganModal();
       }
@@ -3704,6 +3704,20 @@
       speak(firstGreeting && Game.difficulty !== 'dungeon' ? 'host' : Game.heroClass + '-open');
       firstGreeting = false;
       startPlayerTurn();
+      // Warm only the next draws, after the player has confirmed their hand.
+      const connection = navigator.connection;
+      if (window.requestIdleCallback && !connection?.saveData && !/2g/.test(connection?.effectiveType)) {
+        window.requestIdleCallback(() => {
+          if (Game.player !== p || Game.phase === 'gameover') return;
+          for (const card of p.deck.slice(0, 2)) {
+            const url = CARD_ARTS[card.cardId];
+            if (url.startsWith('data:')) continue;
+            const image = new Image();
+            image.fetchPriority = 'low';
+            image.src = url;
+          }
+        });
+      }
     }
 
     function setDeckBuilderTab(tab) {
@@ -3812,7 +3826,7 @@
               <span class="px-1.5 py-0.5 rounded bg-stone-950 text-[10px] font-bold ${owned > 0 ? 'text-emerald-300' : 'text-stone-400'}">${owned}/${limit}</span>
               <button type="button" class="catalog-inspect-btn w-6 h-6 rounded-md bg-stone-900/80 hover:bg-stone-700 text-amber-200 text-[11px] flex items-center justify-center border border-stone-600/60 shrink-0" title="${t('card_inspect')}" aria-label="${t('card_inspect')}">🔍</button>
             </div>
-            <div class="h-full ${getCardArtWindowClass(tpl)}">${tpl.art}</div>
+            <div class="h-full ${getCardArtWindowClass(tpl)}">${tpl.art.replace('<img ', '<img loading="lazy" ')}</div>
             <div class="hs-ribbon px-1 rounded flex items-center justify-center font-bold text-amber-100 text-xs truncate">${tpl.name}</div>
             <div class="hs-parchment card-desc-box rounded p-1.5 text-[10.5px] font-semibold leading-snug"><div>${formatCardDesc(tpl, 0, true)}</div></div>
             <div class="flex justify-between items-center text-[10px] font-extrabold text-amber-200">
@@ -4295,7 +4309,7 @@
               <span class="w-5 h-5 rounded-full mana-crystal-orb text-white font-bold text-[10px] flex items-center justify-center shrink-0">${tpl.cost}</span>
               <span class="text-[10px] text-amber-300 font-bold truncate">${getRarityShortLabel(tpl)}</span>
             </div>
-            <div class="h-full ${getCardArtWindowClass(tpl)}">${tpl.art}</div>
+            <div class="h-full ${getCardArtWindowClass(tpl)}">${tpl.art.replace('<img ', '<img loading="lazy" ')}</div>
             <div class="hs-ribbon px-1 rounded flex items-center justify-center font-bold text-amber-100 text-xs truncate">${tpl.name}</div>
             <div class="hs-parchment card-desc-box rounded p-1.5 text-[10.5px] font-semibold leading-snug"><div>${formatCardDesc(tpl, 0, true)}</div></div>
             <div class="text-[10px] font-bold text-amber-200/85 flex justify-between items-center">
@@ -4314,6 +4328,7 @@
     function pushModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
+      if (id === 'codex-modal') populateCodexModal();
       el.classList.remove('hidden');
       Game.modalStack = Game.modalStack.filter(m => m !== id);
       Game.modalStack.push(id);
@@ -4347,6 +4362,9 @@
     }
 
     function openNewGameModal() {
+      for (const id of Object.keys(HERO_CLASSES)) {
+        document.getElementById('pick-img-' + id).src = PORTRAITS[id];
+      }
       Game.pendingNewGame = {
         heroClass: Game.heroClass,
         difficulty: Game.difficulty,
@@ -4959,12 +4977,8 @@
     }
 
     window.onload = () => {
-      document.getElementById('pick-img-mage').src = PORTRAITS.mage;
-      document.getElementById('pick-img-paladin').src = PORTRAITS.paladin;
-      document.getElementById('pick-img-hunter').src = PORTRAITS.hunter;
       loadSavedData();
       FXEngine.start();
-      populateCodexModal();
       bindEvents();
       syncAudioPopoverUI();
       initNewMatch();

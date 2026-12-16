@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -602,7 +603,7 @@ describe('Card art manifest and 256x256 JPEG assets', () => {
     assert.deepEqual(artIds.slice().sort(), dbIds.slice().sort(), 'CARD_ARTS keys must match CARD_DB keys');
 
     for (const id of dbIds) {
-      assert.equal(cardArts[id], `assets/cards/${id}.jpg`);
+
       const filePath = path.join(root, 'public/assets/cards', `${id}.jpg`);
       assert.ok(fs.existsSync(filePath), `Missing card art file: ${filePath}`);
 
@@ -615,6 +616,34 @@ describe('Card art manifest and 256x256 JPEG assets', () => {
       assert.equal(dims.width, 256, `Card art ${id}.jpg width must be 256, got ${dims.width}`);
       assert.equal(dims.height, 256, `Card art ${id}.jpg height must be 256, got ${dims.height}`);
     }
+  });
+});
+
+describe('Web loading', () => {
+  it('ships local styles without external startup scripts or fonts', () => {
+    assert.doesNotMatch(indexHtml, /<(script|link)\b[^>]*(src|href)="https?:/i);
+    assert.ok(indexHtml.includes('href="css/tailwind.css"'));
+    assert.ok(fs.existsSync(path.join(root, 'public/css/tailwind.css')));
+  });
+
+  it('uses content-addressed WebP art with original dimensions and smaller total size', () => {
+    let webBytes = 0;
+    let originalBytes = 0;
+    for (const [group, manifest] of [['cards', 'CARD_ARTS'], ['portraits', 'PORTRAITS']]) {
+      for (const [id, file] of Object.entries(extractConstObject(gameSource, manifest))) {
+        const web = fs.readFileSync(path.join(root, 'public', file));
+        const original = fs.readFileSync(path.join(root, 'public/assets', group, id + '.jpg'));
+        const hash = createHash('sha256').update(web).digest('hex').slice(0, 10);
+        assert.equal(file, `assets/art/${group}/${id}.${hash}.webp`);
+        assert.equal(web.toString('ascii', 8, 16), 'WEBPVP8 ');
+        const dims = parseJpegDimensions(original);
+        assert.equal(web.readUInt16LE(26) & 0x3fff, dims.width);
+        assert.equal(web.readUInt16LE(28) & 0x3fff, dims.height);
+        webBytes += web.length;
+        originalBytes += original.length;
+      }
+    }
+    assert.ok(webBytes < originalBytes * 0.8);
   });
 });
 
